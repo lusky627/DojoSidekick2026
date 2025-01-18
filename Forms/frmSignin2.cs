@@ -4,6 +4,7 @@ using System.Drawing;
 using System.Windows.Forms;
 using System.Data.SqlClient;
 using System.Diagnostics;
+using DojoSidekick.Forms;
 
 namespace DojoSidekick
 {
@@ -16,6 +17,7 @@ namespace DojoSidekick
 
         private void frmSignin_Load(object sender, EventArgs e)
         {
+             
             // TODO: This line of code loads data into the 'DojoSidekickData.tblStudentsWithMemberTypes' table. You can move, or remove it, as needed.
             this.tblStudentsWithMemberTypesTableAdapter.Fill(this.DojoSidekickData.tblStudentsWithMemberTypes);
 
@@ -895,6 +897,23 @@ namespace DojoSidekick
         private void btnPrePayOK_Click_1(object sender, EventArgs e)
         {
             pnlPrepay.Visible = false;
+        }
+
+        private void btnSlideshow_Click(object sender, EventArgs e)
+        {
+            Form frmSlideshow = new frmWebBrowser();
+            frmSlideshow.Owner = this;
+
+            frmSlideshow.Left = -2000;
+            frmSlideshow.Top = 1000;
+            frmSlideshow.Width = 2000;
+            frmSlideshow.Height = 2000;
+
+            frmSlideshow.Show();
+
+
+            frmSlideshow.Show();
+            
         }
     }
 }

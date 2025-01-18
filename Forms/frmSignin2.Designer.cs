@@ -59,7 +59,20 @@
             this.DojoSidekickData = new DojoSidekick.DojoSidekickData();
             this.lblClass = new System.Windows.Forms.Label();
             this.dgInstructors = new System.Windows.Forms.DataGridView();
+            this.InstructorStudentIDColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.InstructorFullnameColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.InstructorKidsColumn = new System.Windows.Forms.DataGridViewCheckBoxColumn();
+            this.InstructorAdultColumn = new System.Windows.Forms.DataGridViewCheckBoxColumn();
+            this.instructorKidsIcon = new System.Windows.Forms.DataGridViewImageColumn();
+            this.instructorAdultIcon = new System.Windows.Forms.DataGridViewImageColumn();
+            this.MemberType = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dgStudents = new System.Windows.Forms.DataGridView();
+            this.StudentStudentIDColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.StudentFullNameColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.studentKidsIcon = new System.Windows.Forms.DataGridViewImageColumn();
+            this.studentAdultIcon = new System.Windows.Forms.DataGridViewImageColumn();
+            this.StudentKidsColumn = new System.Windows.Forms.DataGridViewCheckBoxColumn();
+            this.StudentAdultColumn = new System.Windows.Forms.DataGridViewCheckBoxColumn();
             this.txtStudentName = new System.Windows.Forms.TextBox();
             this.lblAdultHrs = new System.Windows.Forms.Label();
             this.txtAdultHrs = new System.Windows.Forms.TextBox();
@@ -82,6 +95,12 @@
             this.adultsClassCountTextBox = new System.Windows.Forms.TextBox();
             this.kidsClassCountTextBox = new System.Windows.Forms.TextBox();
             this.dgVisitors = new System.Windows.Forms.DataGridView();
+            this.VisitorStudentIDColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.VisitorFullNameColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.visitorKidsIcon = new System.Windows.Forms.DataGridViewImageColumn();
+            this.visitorAdultIcon = new System.Windows.Forms.DataGridViewImageColumn();
+            this.VisitorKidsColumn = new System.Windows.Forms.DataGridViewCheckBoxColumn();
+            this.VisitorAdultColumn = new System.Windows.Forms.DataGridViewCheckBoxColumn();
             this.tmrDateCheck = new System.Windows.Forms.Timer(this.components);
             this.lblTimerCheck = new System.Windows.Forms.Label();
             this.lblStatus = new System.Windows.Forms.Label();
@@ -114,25 +133,7 @@
             this.pnlPrepay = new System.Windows.Forms.Panel();
             this.btnPrePayOK = new System.Windows.Forms.Button();
             this.dgPrepay = new System.Windows.Forms.DataGridView();
-            this.StudentStudentIDColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.StudentFullNameColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.studentKidsIcon = new System.Windows.Forms.DataGridViewImageColumn();
-            this.studentAdultIcon = new System.Windows.Forms.DataGridViewImageColumn();
-            this.StudentKidsColumn = new System.Windows.Forms.DataGridViewCheckBoxColumn();
-            this.StudentAdultColumn = new System.Windows.Forms.DataGridViewCheckBoxColumn();
-            this.InstructorStudentIDColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.InstructorFullnameColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.InstructorKidsColumn = new System.Windows.Forms.DataGridViewCheckBoxColumn();
-            this.InstructorAdultColumn = new System.Windows.Forms.DataGridViewCheckBoxColumn();
-            this.instructorKidsIcon = new System.Windows.Forms.DataGridViewImageColumn();
-            this.instructorAdultIcon = new System.Windows.Forms.DataGridViewImageColumn();
-            this.MemberType = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.VisitorStudentIDColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.VisitorFullNameColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.visitorKidsIcon = new System.Windows.Forms.DataGridViewImageColumn();
-            this.visitorAdultIcon = new System.Windows.Forms.DataGridViewImageColumn();
-            this.VisitorKidsColumn = new System.Windows.Forms.DataGridViewCheckBoxColumn();
-            this.VisitorAdultColumn = new System.Windows.Forms.DataGridViewCheckBoxColumn();
+            this.btnSlideshow = new System.Windows.Forms.Button();
             lastPromotionLabel1 = new System.Windows.Forms.Label();
             adultsClassCountLabel = new System.Windows.Forms.Label();
             kidsClassCountLabel = new System.Windows.Forms.Label();
@@ -379,6 +380,67 @@
             this.dgInstructors.DataBindingComplete += new System.Windows.Forms.DataGridViewBindingCompleteEventHandler(this.dgInstructors_DataBindingComplete);
             this.dgInstructors.SelectionChanged += new System.EventHandler(this.dgInstructors_SelectionChanged);
             // 
+            // InstructorStudentIDColumn
+            // 
+            this.InstructorStudentIDColumn.DataPropertyName = "StudentID";
+            this.InstructorStudentIDColumn.HeaderText = "StudentID";
+            this.InstructorStudentIDColumn.Name = "InstructorStudentIDColumn";
+            this.InstructorStudentIDColumn.ReadOnly = true;
+            this.InstructorStudentIDColumn.Visible = false;
+            this.InstructorStudentIDColumn.Width = 200;
+            // 
+            // InstructorFullnameColumn
+            // 
+            this.InstructorFullnameColumn.DataPropertyName = "FullName";
+            this.InstructorFullnameColumn.HeaderText = "               Instructors";
+            this.InstructorFullnameColumn.Name = "InstructorFullnameColumn";
+            this.InstructorFullnameColumn.ReadOnly = true;
+            this.InstructorFullnameColumn.Width = 475;
+            // 
+            // InstructorKidsColumn
+            // 
+            this.InstructorKidsColumn.DataPropertyName = "KidsClassPresent";
+            this.InstructorKidsColumn.HeaderText = "K";
+            this.InstructorKidsColumn.Name = "InstructorKidsColumn";
+            this.InstructorKidsColumn.ReadOnly = true;
+            this.InstructorKidsColumn.Resizable = System.Windows.Forms.DataGridViewTriState.True;
+            this.InstructorKidsColumn.Visible = false;
+            this.InstructorKidsColumn.Width = 50;
+            // 
+            // InstructorAdultColumn
+            // 
+            this.InstructorAdultColumn.DataPropertyName = "AdultClassPresent";
+            this.InstructorAdultColumn.HeaderText = "A";
+            this.InstructorAdultColumn.Name = "InstructorAdultColumn";
+            this.InstructorAdultColumn.ReadOnly = true;
+            this.InstructorAdultColumn.Resizable = System.Windows.Forms.DataGridViewTriState.True;
+            this.InstructorAdultColumn.Visible = false;
+            this.InstructorAdultColumn.Width = 50;
+            // 
+            // instructorKidsIcon
+            // 
+            this.instructorKidsIcon.HeaderText = "K";
+            this.instructorKidsIcon.Name = "instructorKidsIcon";
+            this.instructorKidsIcon.ReadOnly = true;
+            this.instructorKidsIcon.Resizable = System.Windows.Forms.DataGridViewTriState.True;
+            this.instructorKidsIcon.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Automatic;
+            this.instructorKidsIcon.Width = 50;
+            // 
+            // instructorAdultIcon
+            // 
+            this.instructorAdultIcon.HeaderText = "A";
+            this.instructorAdultIcon.Name = "instructorAdultIcon";
+            this.instructorAdultIcon.ReadOnly = true;
+            this.instructorAdultIcon.Width = 50;
+            // 
+            // MemberType
+            // 
+            this.MemberType.DataPropertyName = "MemberType";
+            this.MemberType.HeaderText = "Type";
+            this.MemberType.Name = "MemberType";
+            this.MemberType.ReadOnly = true;
+            this.MemberType.Visible = false;
+            // 
             // dgStudents
             // 
             this.dgStudents.AllowUserToAddRows = false;
@@ -428,6 +490,60 @@
             this.dgStudents.TabIndex = 122;
             this.dgStudents.DataBindingComplete += new System.Windows.Forms.DataGridViewBindingCompleteEventHandler(this.dgStudents_DataBindingComplete);
             this.dgStudents.SelectionChanged += new System.EventHandler(this.dgStudents_SelectionChanged);
+            // 
+            // StudentStudentIDColumn
+            // 
+            this.StudentStudentIDColumn.DataPropertyName = "StudentID";
+            this.StudentStudentIDColumn.HeaderText = "StudentID";
+            this.StudentStudentIDColumn.Name = "StudentStudentIDColumn";
+            this.StudentStudentIDColumn.ReadOnly = true;
+            this.StudentStudentIDColumn.Visible = false;
+            // 
+            // StudentFullNameColumn
+            // 
+            this.StudentFullNameColumn.DataPropertyName = "FullName";
+            this.StudentFullNameColumn.HeaderText = "               Students";
+            this.StudentFullNameColumn.Name = "StudentFullNameColumn";
+            this.StudentFullNameColumn.ReadOnly = true;
+            this.StudentFullNameColumn.Width = 475;
+            // 
+            // studentKidsIcon
+            // 
+            this.studentKidsIcon.HeaderText = "K";
+            this.studentKidsIcon.Name = "studentKidsIcon";
+            this.studentKidsIcon.ReadOnly = true;
+            this.studentKidsIcon.Resizable = System.Windows.Forms.DataGridViewTriState.True;
+            this.studentKidsIcon.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Automatic;
+            this.studentKidsIcon.Width = 50;
+            // 
+            // studentAdultIcon
+            // 
+            this.studentAdultIcon.HeaderText = "A";
+            this.studentAdultIcon.Name = "studentAdultIcon";
+            this.studentAdultIcon.ReadOnly = true;
+            this.studentAdultIcon.Resizable = System.Windows.Forms.DataGridViewTriState.True;
+            this.studentAdultIcon.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Automatic;
+            this.studentAdultIcon.Width = 50;
+            // 
+            // StudentKidsColumn
+            // 
+            this.StudentKidsColumn.DataPropertyName = "KidsClassPresent";
+            this.StudentKidsColumn.HeaderText = "K";
+            this.StudentKidsColumn.Name = "StudentKidsColumn";
+            this.StudentKidsColumn.ReadOnly = true;
+            this.StudentKidsColumn.Resizable = System.Windows.Forms.DataGridViewTriState.True;
+            this.StudentKidsColumn.Visible = false;
+            this.StudentKidsColumn.Width = 50;
+            // 
+            // StudentAdultColumn
+            // 
+            this.StudentAdultColumn.DataPropertyName = "AdultClassPresent";
+            this.StudentAdultColumn.HeaderText = "A";
+            this.StudentAdultColumn.Name = "StudentAdultColumn";
+            this.StudentAdultColumn.ReadOnly = true;
+            this.StudentAdultColumn.Resizable = System.Windows.Forms.DataGridViewTriState.True;
+            this.StudentAdultColumn.Visible = false;
+            this.StudentAdultColumn.Width = 50;
             // 
             // txtStudentName
             // 
@@ -743,6 +859,60 @@
             this.dgVisitors.TabIndex = 141;
             this.dgVisitors.DataBindingComplete += new System.Windows.Forms.DataGridViewBindingCompleteEventHandler(this.dgVisitors_DataBindingComplete);
             this.dgVisitors.SelectionChanged += new System.EventHandler(this.dgVisitors_SelectionChanged);
+            // 
+            // VisitorStudentIDColumn
+            // 
+            this.VisitorStudentIDColumn.DataPropertyName = "StudentID";
+            this.VisitorStudentIDColumn.HeaderText = "StudentID";
+            this.VisitorStudentIDColumn.Name = "VisitorStudentIDColumn";
+            this.VisitorStudentIDColumn.ReadOnly = true;
+            this.VisitorStudentIDColumn.Visible = false;
+            // 
+            // VisitorFullNameColumn
+            // 
+            this.VisitorFullNameColumn.DataPropertyName = "FullName";
+            this.VisitorFullNameColumn.HeaderText = "                   Visitors";
+            this.VisitorFullNameColumn.Name = "VisitorFullNameColumn";
+            this.VisitorFullNameColumn.ReadOnly = true;
+            this.VisitorFullNameColumn.Width = 475;
+            // 
+            // visitorKidsIcon
+            // 
+            this.visitorKidsIcon.HeaderText = "K";
+            this.visitorKidsIcon.Name = "visitorKidsIcon";
+            this.visitorKidsIcon.ReadOnly = true;
+            this.visitorKidsIcon.Resizable = System.Windows.Forms.DataGridViewTriState.True;
+            this.visitorKidsIcon.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Automatic;
+            this.visitorKidsIcon.Width = 50;
+            // 
+            // visitorAdultIcon
+            // 
+            this.visitorAdultIcon.HeaderText = "A";
+            this.visitorAdultIcon.Name = "visitorAdultIcon";
+            this.visitorAdultIcon.ReadOnly = true;
+            this.visitorAdultIcon.Resizable = System.Windows.Forms.DataGridViewTriState.True;
+            this.visitorAdultIcon.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Automatic;
+            this.visitorAdultIcon.Width = 50;
+            // 
+            // VisitorKidsColumn
+            // 
+            this.VisitorKidsColumn.DataPropertyName = "KidsClassPresent";
+            this.VisitorKidsColumn.HeaderText = "K";
+            this.VisitorKidsColumn.Name = "VisitorKidsColumn";
+            this.VisitorKidsColumn.ReadOnly = true;
+            this.VisitorKidsColumn.Resizable = System.Windows.Forms.DataGridViewTriState.True;
+            this.VisitorKidsColumn.Visible = false;
+            this.VisitorKidsColumn.Width = 50;
+            // 
+            // VisitorAdultColumn
+            // 
+            this.VisitorAdultColumn.DataPropertyName = "AdultClassPresent";
+            this.VisitorAdultColumn.HeaderText = "A";
+            this.VisitorAdultColumn.Name = "VisitorAdultColumn";
+            this.VisitorAdultColumn.ReadOnly = true;
+            this.VisitorAdultColumn.Resizable = System.Windows.Forms.DataGridViewTriState.True;
+            this.VisitorAdultColumn.Visible = false;
+            this.VisitorAdultColumn.Width = 50;
             // 
             // tmrDateCheck
             // 
@@ -1097,174 +1267,16 @@
             this.dgPrepay.Size = new System.Drawing.Size(1167, 399);
             this.dgPrepay.TabIndex = 228;
             // 
-            // StudentStudentIDColumn
+            // btnSlideshow
             // 
-            this.StudentStudentIDColumn.DataPropertyName = "StudentID";
-            this.StudentStudentIDColumn.HeaderText = "StudentID";
-            this.StudentStudentIDColumn.Name = "StudentStudentIDColumn";
-            this.StudentStudentIDColumn.ReadOnly = true;
-            this.StudentStudentIDColumn.Visible = false;
-            // 
-            // StudentFullNameColumn
-            // 
-            this.StudentFullNameColumn.DataPropertyName = "FullName";
-            this.StudentFullNameColumn.HeaderText = "               Students";
-            this.StudentFullNameColumn.Name = "StudentFullNameColumn";
-            this.StudentFullNameColumn.ReadOnly = true;
-            this.StudentFullNameColumn.Width = 475;
-            // 
-            // studentKidsIcon
-            // 
-            this.studentKidsIcon.HeaderText = "K";
-            this.studentKidsIcon.Name = "studentKidsIcon";
-            this.studentKidsIcon.ReadOnly = true;
-            this.studentKidsIcon.Resizable = System.Windows.Forms.DataGridViewTriState.True;
-            this.studentKidsIcon.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Automatic;
-            this.studentKidsIcon.Width = 50;
-            // 
-            // studentAdultIcon
-            // 
-            this.studentAdultIcon.HeaderText = "A";
-            this.studentAdultIcon.Name = "studentAdultIcon";
-            this.studentAdultIcon.ReadOnly = true;
-            this.studentAdultIcon.Resizable = System.Windows.Forms.DataGridViewTriState.True;
-            this.studentAdultIcon.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Automatic;
-            this.studentAdultIcon.Width = 50;
-            // 
-            // StudentKidsColumn
-            // 
-            this.StudentKidsColumn.DataPropertyName = "KidsClassPresent";
-            this.StudentKidsColumn.HeaderText = "K";
-            this.StudentKidsColumn.Name = "StudentKidsColumn";
-            this.StudentKidsColumn.ReadOnly = true;
-            this.StudentKidsColumn.Resizable = System.Windows.Forms.DataGridViewTriState.True;
-            this.StudentKidsColumn.Visible = false;
-            this.StudentKidsColumn.Width = 50;
-            // 
-            // StudentAdultColumn
-            // 
-            this.StudentAdultColumn.DataPropertyName = "AdultClassPresent";
-            this.StudentAdultColumn.HeaderText = "A";
-            this.StudentAdultColumn.Name = "StudentAdultColumn";
-            this.StudentAdultColumn.ReadOnly = true;
-            this.StudentAdultColumn.Resizable = System.Windows.Forms.DataGridViewTriState.True;
-            this.StudentAdultColumn.Visible = false;
-            this.StudentAdultColumn.Width = 50;
-            // 
-            // InstructorStudentIDColumn
-            // 
-            this.InstructorStudentIDColumn.DataPropertyName = "StudentID";
-            this.InstructorStudentIDColumn.HeaderText = "StudentID";
-            this.InstructorStudentIDColumn.Name = "InstructorStudentIDColumn";
-            this.InstructorStudentIDColumn.ReadOnly = true;
-            this.InstructorStudentIDColumn.Visible = false;
-            this.InstructorStudentIDColumn.Width = 200;
-            // 
-            // InstructorFullnameColumn
-            // 
-            this.InstructorFullnameColumn.DataPropertyName = "FullName";
-            this.InstructorFullnameColumn.HeaderText = "               Instructors";
-            this.InstructorFullnameColumn.Name = "InstructorFullnameColumn";
-            this.InstructorFullnameColumn.ReadOnly = true;
-            this.InstructorFullnameColumn.Width = 475;
-            // 
-            // InstructorKidsColumn
-            // 
-            this.InstructorKidsColumn.DataPropertyName = "KidsClassPresent";
-            this.InstructorKidsColumn.HeaderText = "K";
-            this.InstructorKidsColumn.Name = "InstructorKidsColumn";
-            this.InstructorKidsColumn.ReadOnly = true;
-            this.InstructorKidsColumn.Resizable = System.Windows.Forms.DataGridViewTriState.True;
-            this.InstructorKidsColumn.Visible = false;
-            this.InstructorKidsColumn.Width = 50;
-            // 
-            // InstructorAdultColumn
-            // 
-            this.InstructorAdultColumn.DataPropertyName = "AdultClassPresent";
-            this.InstructorAdultColumn.HeaderText = "A";
-            this.InstructorAdultColumn.Name = "InstructorAdultColumn";
-            this.InstructorAdultColumn.ReadOnly = true;
-            this.InstructorAdultColumn.Resizable = System.Windows.Forms.DataGridViewTriState.True;
-            this.InstructorAdultColumn.Visible = false;
-            this.InstructorAdultColumn.Width = 50;
-            // 
-            // instructorKidsIcon
-            // 
-            this.instructorKidsIcon.HeaderText = "K";
-            this.instructorKidsIcon.Name = "instructorKidsIcon";
-            this.instructorKidsIcon.ReadOnly = true;
-            this.instructorKidsIcon.Resizable = System.Windows.Forms.DataGridViewTriState.True;
-            this.instructorKidsIcon.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Automatic;
-            this.instructorKidsIcon.Width = 50;
-            // 
-            // instructorAdultIcon
-            // 
-            this.instructorAdultIcon.HeaderText = "A";
-            this.instructorAdultIcon.Name = "instructorAdultIcon";
-            this.instructorAdultIcon.ReadOnly = true;
-            this.instructorAdultIcon.Width = 50;
-            // 
-            // MemberType
-            // 
-            this.MemberType.DataPropertyName = "MemberType";
-            this.MemberType.HeaderText = "Type";
-            this.MemberType.Name = "MemberType";
-            this.MemberType.ReadOnly = true;
-            this.MemberType.Visible = false;
-            // 
-            // VisitorStudentIDColumn
-            // 
-            this.VisitorStudentIDColumn.DataPropertyName = "StudentID";
-            this.VisitorStudentIDColumn.HeaderText = "StudentID";
-            this.VisitorStudentIDColumn.Name = "VisitorStudentIDColumn";
-            this.VisitorStudentIDColumn.ReadOnly = true;
-            this.VisitorStudentIDColumn.Visible = false;
-            // 
-            // VisitorFullNameColumn
-            // 
-            this.VisitorFullNameColumn.DataPropertyName = "FullName";
-            this.VisitorFullNameColumn.HeaderText = "                   Visitors";
-            this.VisitorFullNameColumn.Name = "VisitorFullNameColumn";
-            this.VisitorFullNameColumn.ReadOnly = true;
-            this.VisitorFullNameColumn.Width = 475;
-            // 
-            // visitorKidsIcon
-            // 
-            this.visitorKidsIcon.HeaderText = "K";
-            this.visitorKidsIcon.Name = "visitorKidsIcon";
-            this.visitorKidsIcon.ReadOnly = true;
-            this.visitorKidsIcon.Resizable = System.Windows.Forms.DataGridViewTriState.True;
-            this.visitorKidsIcon.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Automatic;
-            this.visitorKidsIcon.Width = 50;
-            // 
-            // visitorAdultIcon
-            // 
-            this.visitorAdultIcon.HeaderText = "A";
-            this.visitorAdultIcon.Name = "visitorAdultIcon";
-            this.visitorAdultIcon.ReadOnly = true;
-            this.visitorAdultIcon.Resizable = System.Windows.Forms.DataGridViewTriState.True;
-            this.visitorAdultIcon.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Automatic;
-            this.visitorAdultIcon.Width = 50;
-            // 
-            // VisitorKidsColumn
-            // 
-            this.VisitorKidsColumn.DataPropertyName = "KidsClassPresent";
-            this.VisitorKidsColumn.HeaderText = "K";
-            this.VisitorKidsColumn.Name = "VisitorKidsColumn";
-            this.VisitorKidsColumn.ReadOnly = true;
-            this.VisitorKidsColumn.Resizable = System.Windows.Forms.DataGridViewTriState.True;
-            this.VisitorKidsColumn.Visible = false;
-            this.VisitorKidsColumn.Width = 50;
-            // 
-            // VisitorAdultColumn
-            // 
-            this.VisitorAdultColumn.DataPropertyName = "AdultClassPresent";
-            this.VisitorAdultColumn.HeaderText = "A";
-            this.VisitorAdultColumn.Name = "VisitorAdultColumn";
-            this.VisitorAdultColumn.ReadOnly = true;
-            this.VisitorAdultColumn.Resizable = System.Windows.Forms.DataGridViewTriState.True;
-            this.VisitorAdultColumn.Visible = false;
-            this.VisitorAdultColumn.Width = 50;
+            this.btnSlideshow.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnSlideshow.Location = new System.Drawing.Point(1016, 20);
+            this.btnSlideshow.Name = "btnSlideshow";
+            this.btnSlideshow.Size = new System.Drawing.Size(120, 84);
+            this.btnSlideshow.TabIndex = 227;
+            this.btnSlideshow.Text = "Slideshow";
+            this.btnSlideshow.UseVisualStyleBackColor = true;
+            this.btnSlideshow.Click += new System.EventHandler(this.btnSlideshow_Click);
             // 
             // frmSignIn2
             // 
@@ -1274,6 +1286,7 @@
             this.BackColor = System.Drawing.SystemColors.GradientInactiveCaption;
             this.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.ClientSize = new System.Drawing.Size(1904, 1041);
+            this.Controls.Add(this.btnSlideshow);
             this.Controls.Add(this.dgClassesToday);
             this.Controls.Add(this.pnlPrepay);
             this.Controls.Add(this.lblCurrentWeekday);
@@ -1438,5 +1451,6 @@
         private System.Windows.Forms.DataGridViewImageColumn visitorAdultIcon;
         private System.Windows.Forms.DataGridViewCheckBoxColumn VisitorKidsColumn;
         private System.Windows.Forms.DataGridViewCheckBoxColumn VisitorAdultColumn;
+        private System.Windows.Forms.Button btnSlideshow;
     }
 }

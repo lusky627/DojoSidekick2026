@@ -1,3 +1,7 @@
-﻿partial class dbLebanonDojoDataSet
+﻿namespace DojoSidekick
+{
+}
+
+partial class dbLebanonDojoDataSet
 {
 }
