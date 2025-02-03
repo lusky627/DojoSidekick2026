@@ -4,6 +4,7 @@ using System.Drawing;
 using System.Windows.Forms;
 using System.Data.SqlClient;
 using System.Diagnostics;
+using DojoSidekick.Forms;
 
 namespace DojoSidekick
 {
@@ -906,6 +907,12 @@ namespace DojoSidekick
         private void txtStudentName_TextChanged(object sender, EventArgs e)
         {
 
+        }
+
+        private void btnSlideshow_Click(object sender, EventArgs e)
+        {
+            frmWebBrowser frmWebBrowser = new frmWebBrowser();
+            frmWebBrowser.ShowDialog(this);
         }
     }
 }

@@ -4,6 +4,7 @@ using System.Drawing;
 using System.Windows.Forms;
 using System.Data.SqlClient;
 using System.Diagnostics;
+using DojoSidekick.Forms;
 
 namespace DojoSidekick
 {
@@ -895,6 +896,12 @@ namespace DojoSidekick
         private void btnPrePayOK_Click_1(object sender, EventArgs e)
         {
             pnlPrepay.Visible = false;
+        }
+
+        private void button2_Click(object sender, EventArgs e)
+        {
+            frmWebBrowser frmWebBroser = new frmWebBrowser();
+            frmWebBroser.ShowDialog();
         }
     }
 }
