@@ -5,11 +5,22 @@ using System.Windows.Forms;
 using System.Data.SqlClient;
 using System.Diagnostics;
 using DojoSidekick.Forms;
+using System.Runtime.InteropServices;
 
 namespace DojoSidekick
 {
     public partial class frmSignIn2 : Form
     {
+        [DllImport("user32.dll", SetLastError = true)]
+        static extern IntPtr FindWindow(string lpClassName, string lpWindowName);
+
+        [DllImport("user32.dll", SetLastError = true)]
+        static extern bool SetWindowPos(IntPtr hWnd, IntPtr hWndInsertAfter, int X, int Y, int cx, int cy, uint uFlags);
+
+        const uint SWP_NOSIZE = 0x0001;
+        static readonly IntPtr HWND_TOP = IntPtr.Zero;
+
+
         public frmSignIn2()
         {
             InitializeComponent();
@@ -902,6 +913,32 @@ namespace DojoSidekick
         {
             frmWebBrowser frmWebBroser = new frmWebBrowser();
             frmWebBroser.ShowDialog();
+        }
+
+        private void kidsClassCountTextBox_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnMoveWindow_Click(object sender, EventArgs e)
+        {
+            // Replace "WindowName" with the actual title of the window you want to move
+            IntPtr hWnd = FindWindow(null, "Browser");
+
+            if (hWnd == IntPtr.Zero)
+            {
+                Console.WriteLine("Window not found");
+                return;
+            }
+
+            // Set the position (X, Y) to move the window to the second monitor
+            // Replace X and Y with the coordinates you want for the second monitor
+            int X = 600; // Example: if your primary monitor is 1920 pixels wide, this moves it to the second monitor
+            int Y = 600;
+
+            SetWindowPos(hWnd, HWND_TOP, X, Y, 0, 0, SWP_NOSIZE);
+
+            Console.WriteLine("Window moved successfully");
         }
     }
 }
