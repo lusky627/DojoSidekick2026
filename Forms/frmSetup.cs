@@ -24,6 +24,27 @@ namespace DojoSidekick
             lblExecutablePath.Text = System.IO.Path.GetDirectoryName(System.Reflection.Assembly.GetExecutingAssembly().Location);
             btnListLocalBackups_Click(sender, e);
             //lblConnectionString.Text = System.Configuration.ConfigurationManager.ConnectionStrings["DojoSidekick.Properties.Settings.dbLebanonDojoConnectionStringLocal"].ConnectionString;
+            setSlideshowConfig();
+        }
+
+        private void setSlideshowConfig()
+        {
+            Screen[] screens = Screen.AllScreens;
+            txtScreens.Text = screens.Length.ToString();
+
+            if (screens.Length > 1)
+            {
+                Screen secondScreen = screens[1];
+                // Set the form's location to the second screen's working area
+                this.StartPosition = FormStartPosition.Manual;
+                txtScreenX.Text = secondScreen.WorkingArea.Left.ToString();
+                txtScreenY.Text = secondScreen.WorkingArea.Top.ToString();
+            }
+            else
+            {
+                //MessageBox.Show("Second monitor not detected.");
+                txtScreenComment.Text = "Second Monitor Not Detected";
+            }
         }
         private void btnExportAttendance_Click(object sender, EventArgs e)
         {
@@ -660,7 +681,5 @@ namespace DojoSidekick
             MessageBox.Show("Done...");
             appGlobals.currentConnection.Close();
         }
-
-
     }
 }

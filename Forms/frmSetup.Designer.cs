@@ -64,9 +64,19 @@
             this.btnEmailTest = new System.Windows.Forms.Button();
             this.panel2 = new System.Windows.Forms.Panel();
             this.label6 = new System.Windows.Forms.Label();
-            this.button1 = new System.Windows.Forms.Button();
+            this.label7 = new System.Windows.Forms.Label();
+            this.panel3 = new System.Windows.Forms.Panel();
+            this.txtLocationY = new System.Windows.Forms.TextBox();
+            this.txtLocationX = new System.Windows.Forms.TextBox();
+            this.label8 = new System.Windows.Forms.Label();
+            this.txtScreens = new System.Windows.Forms.TextBox();
+            this.lblScreens = new System.Windows.Forms.Label();
+            this.txtScreenX = new System.Windows.Forms.TextBox();
+            this.txtScreenY = new System.Windows.Forms.TextBox();
+            this.txtScreenComment = new System.Windows.Forms.TextBox();
             this.panel1.SuspendLayout();
             this.panel2.SuspendLayout();
+            this.panel3.SuspendLayout();
             this.SuspendLayout();
             // 
             // btnExit
@@ -108,7 +118,7 @@
             "c:\\temp\\",
             "c:\\temp\\SQLBackups\\",
             "c:\\isshinryu\\SQLBackups\\"});
-            this.ddlExportLocation.Location = new System.Drawing.Point(27, 52);
+            this.ddlExportLocation.Location = new System.Drawing.Point(27, 57);
             this.ddlExportLocation.Name = "ddlExportLocation";
             this.ddlExportLocation.Size = new System.Drawing.Size(397, 41);
             this.ddlExportLocation.TabIndex = 5;
@@ -167,7 +177,7 @@
             // 
             // progBar
             // 
-            this.progBar.Location = new System.Drawing.Point(464, 108);
+            this.progBar.Location = new System.Drawing.Point(464, 113);
             this.progBar.Name = "progBar";
             this.progBar.Size = new System.Drawing.Size(208, 23);
             this.progBar.Style = System.Windows.Forms.ProgressBarStyle.Continuous;
@@ -236,7 +246,7 @@
             this.cbxUploadToFTP.Checked = true;
             this.cbxUploadToFTP.CheckState = System.Windows.Forms.CheckState.Checked;
             this.cbxUploadToFTP.ForeColor = System.Drawing.Color.White;
-            this.cbxUploadToFTP.Location = new System.Drawing.Point(522, 13);
+            this.cbxUploadToFTP.Location = new System.Drawing.Point(522, 18);
             this.cbxUploadToFTP.Name = "cbxUploadToFTP";
             this.cbxUploadToFTP.Size = new System.Drawing.Size(95, 17);
             this.cbxUploadToFTP.TabIndex = 15;
@@ -326,9 +336,9 @@
             // richTextBox1
             // 
             this.richTextBox1.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.richTextBox1.Location = new System.Drawing.Point(12, 274);
+            this.richTextBox1.Location = new System.Drawing.Point(12, 402);
             this.richTextBox1.Name = "richTextBox1";
-            this.richTextBox1.Size = new System.Drawing.Size(697, 452);
+            this.richTextBox1.Size = new System.Drawing.Size(697, 214);
             this.richTextBox1.TabIndex = 18;
             this.richTextBox1.Text = resources.GetString("richTextBox1.Text");
             // 
@@ -336,7 +346,7 @@
             // 
             this.label5.AutoSize = true;
             this.label5.Font = new System.Drawing.Font("Calibri", 21.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label5.Location = new System.Drawing.Point(22, 235);
+            this.label5.Location = new System.Drawing.Point(15, 354);
             this.label5.Name = "label5";
             this.label5.Size = new System.Drawing.Size(197, 36);
             this.label5.TabIndex = 19;
@@ -345,9 +355,9 @@
             // btnRankAnalysis
             // 
             this.btnRankAnalysis.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnRankAnalysis.Location = new System.Drawing.Point(7, 10);
+            this.btnRankAnalysis.Location = new System.Drawing.Point(7, 12);
             this.btnRankAnalysis.Name = "btnRankAnalysis";
-            this.btnRankAnalysis.Size = new System.Drawing.Size(139, 73);
+            this.btnRankAnalysis.Size = new System.Drawing.Size(104, 61);
             this.btnRankAnalysis.TabIndex = 21;
             this.btnRankAnalysis.Text = "Rank Analysis";
             this.btnRankAnalysis.UseVisualStyleBackColor = true;
@@ -356,9 +366,9 @@
             // btnRefreshAllRank
             // 
             this.btnRefreshAllRank.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnRefreshAllRank.Location = new System.Drawing.Point(7, 113);
+            this.btnRefreshAllRank.Location = new System.Drawing.Point(536, 13);
             this.btnRefreshAllRank.Name = "btnRefreshAllRank";
-            this.btnRefreshAllRank.Size = new System.Drawing.Size(139, 87);
+            this.btnRefreshAllRank.Size = new System.Drawing.Size(139, 59);
             this.btnRefreshAllRank.TabIndex = 23;
             this.btnRefreshAllRank.Text = "Refresh ALL Rank";
             this.btnRefreshAllRank.UseVisualStyleBackColor = true;
@@ -367,7 +377,7 @@
             // btnFullBackupMSSQL
             // 
             this.btnFullBackupMSSQL.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnFullBackupMSSQL.Location = new System.Drawing.Point(522, 36);
+            this.btnFullBackupMSSQL.Location = new System.Drawing.Point(522, 41);
             this.btnFullBackupMSSQL.Name = "btnFullBackupMSSQL";
             this.btnFullBackupMSSQL.Size = new System.Drawing.Size(101, 66);
             this.btnFullBackupMSSQL.TabIndex = 24;
@@ -378,9 +388,9 @@
             // btnResetActive
             // 
             this.btnResetActive.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnResetActive.Location = new System.Drawing.Point(161, 113);
+            this.btnResetActive.Location = new System.Drawing.Point(356, 13);
             this.btnResetActive.Name = "btnResetActive";
-            this.btnResetActive.Size = new System.Drawing.Size(139, 87);
+            this.btnResetActive.Size = new System.Drawing.Size(174, 59);
             this.btnResetActive.TabIndex = 23;
             this.btnResetActive.Text = "Update Student Status";
             this.btnResetActive.UseVisualStyleBackColor = true;
@@ -395,17 +405,17 @@
             this.panel1.Controls.Add(this.btnResetActive);
             this.panel1.Controls.Add(this.btnRefreshAllRank);
             this.panel1.Controls.Add(this.btnRankAnalysis);
-            this.panel1.Location = new System.Drawing.Point(774, 612);
+            this.panel1.Location = new System.Drawing.Point(12, 645);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(316, 303);
+            this.panel1.Size = new System.Drawing.Size(697, 103);
             this.panel1.TabIndex = 25;
             // 
             // btnBuildMaxAttendance
             // 
             this.btnBuildMaxAttendance.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnBuildMaxAttendance.Location = new System.Drawing.Point(7, 215);
+            this.btnBuildMaxAttendance.Location = new System.Drawing.Point(211, 12);
             this.btnBuildMaxAttendance.Name = "btnBuildMaxAttendance";
-            this.btnBuildMaxAttendance.Size = new System.Drawing.Size(139, 81);
+            this.btnBuildMaxAttendance.Size = new System.Drawing.Size(139, 61);
             this.btnBuildMaxAttendance.TabIndex = 27;
             this.btnBuildMaxAttendance.Text = "Build Max Attendance";
             this.btnBuildMaxAttendance.UseVisualStyleBackColor = true;
@@ -414,9 +424,9 @@
             // btnEmailTest
             // 
             this.btnEmailTest.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnEmailTest.Location = new System.Drawing.Point(161, 10);
+            this.btnEmailTest.Location = new System.Drawing.Point(117, 12);
             this.btnEmailTest.Name = "btnEmailTest";
-            this.btnEmailTest.Size = new System.Drawing.Size(139, 73);
+            this.btnEmailTest.Size = new System.Drawing.Size(88, 61);
             this.btnEmailTest.TabIndex = 24;
             this.btnEmailTest.Text = "Email Test";
             this.btnEmailTest.UseVisualStyleBackColor = true;
@@ -431,9 +441,9 @@
             this.panel2.Controls.Add(this.ddlExportLocation);
             this.panel2.Controls.Add(this.progBar);
             this.panel2.Controls.Add(this.cbxUploadToFTP);
-            this.panel2.Location = new System.Drawing.Point(12, 35);
+            this.panel2.Location = new System.Drawing.Point(12, 72);
             this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(697, 160);
+            this.panel2.Size = new System.Drawing.Size(697, 147);
             this.panel2.TabIndex = 26;
             // 
             // label6
@@ -441,20 +451,116 @@
             this.label6.AutoSize = true;
             this.label6.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label6.ForeColor = System.Drawing.Color.White;
-            this.label6.Location = new System.Drawing.Point(23, 28);
+            this.label6.Location = new System.Drawing.Point(23, 33);
             this.label6.Name = "label6";
             this.label6.Size = new System.Drawing.Size(170, 20);
             this.label6.TabIndex = 25;
             this.label6.Text = "Local Backup Location";
             // 
-            // button1
+            // label7
             // 
-            this.button1.Location = new System.Drawing.Point(0, 0);
-            this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(75, 23);
-            this.button1.TabIndex = 27;
-            this.button1.Text = "button1";
-            this.button1.UseVisualStyleBackColor = true;
+            this.label7.AutoSize = true;
+            this.label7.Font = new System.Drawing.Font("Calibri", 21.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label7.Location = new System.Drawing.Point(15, 222);
+            this.label7.Name = "label7";
+            this.label7.Size = new System.Drawing.Size(218, 36);
+            this.label7.TabIndex = 19;
+            this.label7.Text = "Slideshow Setup";
+            // 
+            // panel3
+            // 
+            this.panel3.BackColor = System.Drawing.Color.Teal;
+            this.panel3.Controls.Add(this.txtScreenComment);
+            this.panel3.Controls.Add(this.txtScreens);
+            this.panel3.Controls.Add(this.txtScreenY);
+            this.panel3.Controls.Add(this.txtScreenX);
+            this.panel3.Controls.Add(this.txtLocationY);
+            this.panel3.Controls.Add(this.txtLocationX);
+            this.panel3.Controls.Add(this.lblScreens);
+            this.panel3.Controls.Add(this.label8);
+            this.panel3.Location = new System.Drawing.Point(21, 261);
+            this.panel3.Name = "panel3";
+            this.panel3.Size = new System.Drawing.Size(688, 77);
+            this.panel3.TabIndex = 28;
+            // 
+            // txtLocationY
+            // 
+            this.txtLocationY.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtLocationY.Location = new System.Drawing.Point(237, 3);
+            this.txtLocationY.Name = "txtLocationY";
+            this.txtLocationY.Size = new System.Drawing.Size(68, 31);
+            this.txtLocationY.TabIndex = 30;
+            this.txtLocationY.Text = "0";
+            this.txtLocationY.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
+            // 
+            // txtLocationX
+            // 
+            this.txtLocationX.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtLocationX.Location = new System.Drawing.Point(163, 3);
+            this.txtLocationX.Name = "txtLocationX";
+            this.txtLocationX.Size = new System.Drawing.Size(68, 31);
+            this.txtLocationX.TabIndex = 29;
+            this.txtLocationX.Text = "0";
+            this.txtLocationX.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
+            // 
+            // label8
+            // 
+            this.label8.AutoSize = true;
+            this.label8.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label8.ForeColor = System.Drawing.Color.White;
+            this.label8.Location = new System.Drawing.Point(13, 6);
+            this.label8.Name = "label8";
+            this.label8.Size = new System.Drawing.Size(149, 25);
+            this.label8.TabIndex = 28;
+            this.label8.Text = "Location (X,Y)";
+            // 
+            // txtScreens
+            // 
+            this.txtScreens.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtScreens.Location = new System.Drawing.Point(163, 43);
+            this.txtScreens.Name = "txtScreens";
+            this.txtScreens.Size = new System.Drawing.Size(68, 31);
+            this.txtScreens.TabIndex = 30;
+            this.txtScreens.Text = "0";
+            this.txtScreens.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
+            // 
+            // lblScreens
+            // 
+            this.lblScreens.AutoSize = true;
+            this.lblScreens.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblScreens.ForeColor = System.Drawing.Color.White;
+            this.lblScreens.Location = new System.Drawing.Point(60, 43);
+            this.lblScreens.Name = "lblScreens";
+            this.lblScreens.Size = new System.Drawing.Size(97, 25);
+            this.lblScreens.TabIndex = 28;
+            this.lblScreens.Text = "Screens:";
+            // 
+            // txtScreenX
+            // 
+            this.txtScreenX.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtScreenX.Location = new System.Drawing.Point(236, 43);
+            this.txtScreenX.Name = "txtScreenX";
+            this.txtScreenX.Size = new System.Drawing.Size(68, 31);
+            this.txtScreenX.TabIndex = 29;
+            this.txtScreenX.Text = "0";
+            this.txtScreenX.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
+            // 
+            // txtScreenY
+            // 
+            this.txtScreenY.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtScreenY.Location = new System.Drawing.Point(310, 43);
+            this.txtScreenY.Name = "txtScreenY";
+            this.txtScreenY.Size = new System.Drawing.Size(68, 31);
+            this.txtScreenY.TabIndex = 30;
+            this.txtScreenY.Text = "0";
+            this.txtScreenY.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
+            // 
+            // txtScreenComment
+            // 
+            this.txtScreenComment.Location = new System.Drawing.Point(384, 48);
+            this.txtScreenComment.Name = "txtScreenComment";
+            this.txtScreenComment.Size = new System.Drawing.Size(284, 20);
+            this.txtScreenComment.TabIndex = 31;
             // 
             // frmSetup
             // 
@@ -463,7 +569,8 @@
             this.AutoScroll = true;
             this.BackColor = System.Drawing.Color.LightBlue;
             this.ClientSize = new System.Drawing.Size(1367, 729);
-            this.Controls.Add(this.button1);
+            this.Controls.Add(this.panel3);
+            this.Controls.Add(this.label7);
             this.Controls.Add(this.label5);
             this.Controls.Add(this.richTextBox1);
             this.Controls.Add(this.btnRestoreDB);
@@ -496,6 +603,8 @@
             this.panel1.ResumeLayout(false);
             this.panel2.ResumeLayout(false);
             this.panel2.PerformLayout();
+            this.panel3.ResumeLayout(false);
+            this.panel3.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -538,6 +647,15 @@
         private System.Windows.Forms.Label label6;
         private System.Windows.Forms.Button btnEmailTest;
         private System.Windows.Forms.Button btnBuildMaxAttendance;
-        private System.Windows.Forms.Button button1;
+        private System.Windows.Forms.Label label7;
+        private System.Windows.Forms.Panel panel3;
+        private System.Windows.Forms.TextBox txtScreens;
+        private System.Windows.Forms.TextBox txtLocationY;
+        private System.Windows.Forms.TextBox txtLocationX;
+        private System.Windows.Forms.Label lblScreens;
+        private System.Windows.Forms.Label label8;
+        private System.Windows.Forms.TextBox txtScreenY;
+        private System.Windows.Forms.TextBox txtScreenX;
+        private System.Windows.Forms.TextBox txtScreenComment;
     }
 }

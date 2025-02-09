@@ -912,7 +912,7 @@ namespace DojoSidekick
         private void button2_Click(object sender, EventArgs e)
         {
             frmWebBrowser frmWebBroser = new frmWebBrowser();
-            frmWebBroser.ShowDialog();
+            frmWebBroser.Show();
         }
 
         private void kidsClassCountTextBox_TextChanged(object sender, EventArgs e)
@@ -927,16 +927,25 @@ namespace DojoSidekick
 
             if (hWnd == IntPtr.Zero)
             {
+                MessageBox.Show("Window Not Found");
                 Console.WriteLine("Window not found");
                 return;
             }
 
+
+            SqlCommand cmd = new SqlCommand("", appGlobals.currentConnection);
+            if (appGlobals.currentConnection.State == ConnectionState.Closed)
+                appGlobals.currentConnection.Open();
+            cmd.CommandText = "SELECT TOP 1 slideshowXLocation, slideshowYLocation, slideshowOption, slideshowRefreshInterval FROM tblSettings";
+            SqlDataReader rdr = cmd.ExecuteReader();
+            rdr.Read();
+            int slideshowXLocation = Convert.ToInt16(rdr["slideshowXLocation"]);
+            int slideshowYLocation = Convert.ToInt16(rdr["slideshowYLocation"]);
+
             // Set the position (X, Y) to move the window to the second monitor
             // Replace X and Y with the coordinates you want for the second monitor
-            int X = 600; // Example: if your primary monitor is 1920 pixels wide, this moves it to the second monitor
-            int Y = 600;
 
-            SetWindowPos(hWnd, HWND_TOP, X, Y, 0, 0, SWP_NOSIZE);
+            SetWindowPos(hWnd, HWND_TOP, slideshowXLocation, slideshowYLocation, 0, 0, SWP_NOSIZE);
 
             Console.WriteLine("Window moved successfully");
         }
