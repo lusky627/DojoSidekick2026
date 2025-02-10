@@ -17,9 +17,16 @@ namespace DojoSidekick
         [DllImport("user32.dll", SetLastError = true)]
         static extern bool SetWindowPos(IntPtr hWnd, IntPtr hWndInsertAfter, int X, int Y, int cx, int cy, uint uFlags);
 
+        [DllImport("user32.dll")]
+        public static extern int SendMessage(IntPtr hWnd, uint Msg, int wParam, int lParam);
+
+        public const int WM_SYSCOMMAND = 0x0112;
+        public const int SC_CLOSE = 0xF060;
+
+        const UInt32 WM_CLOSE = 0x0010;
+
         const uint SWP_NOSIZE = 0x0001;
         static readonly IntPtr HWND_TOP = IntPtr.Zero;
-
 
         public frmSignIn2()
         {
@@ -909,11 +916,7 @@ namespace DojoSidekick
             pnlPrepay.Visible = false;
         }
 
-        private void button2_Click(object sender, EventArgs e)
-        {
-            frmWebBrowser frmWebBroser = new frmWebBrowser();
-            frmWebBroser.Show();
-        }
+        
 
         private void kidsClassCountTextBox_TextChanged(object sender, EventArgs e)
         {
@@ -933,21 +936,42 @@ namespace DojoSidekick
             }
 
 
-            SqlCommand cmd = new SqlCommand("", appGlobals.currentConnection);
-            if (appGlobals.currentConnection.State == ConnectionState.Closed)
-                appGlobals.currentConnection.Open();
-            cmd.CommandText = "SELECT TOP 1 slideshowXLocation, slideshowYLocation, slideshowOption, slideshowRefreshInterval FROM tblSettings";
-            SqlDataReader rdr = cmd.ExecuteReader();
-            rdr.Read();
-            int slideshowXLocation = Convert.ToInt16(rdr["slideshowXLocation"]);
-            int slideshowYLocation = Convert.ToInt16(rdr["slideshowYLocation"]);
+            //SqlCommand cmd = new SqlCommand("", appGlobals.currentConnection);
+            //if (appGlobals.currentConnection.State == ConnectionState.Closed)
+            //    appGlobals.currentConnection.Open();
+            //cmd.CommandText = "SELECT TOP 1 slideshowXLocation, slideshowYLocation, slideshowOption, slideshowRefreshInterval FROM tblSettings";
+            //SqlDataReader rdr = cmd.ExecuteReader();
+            //rdr.Read();
+            //int slideshowXLocation = Convert.ToInt16(rdr["slideshowXLocation"]);
+            //int slideshowYLocation = Convert.ToInt16(rdr["slideshowYLocation"]);
 
+            int slideshowXLocation = -3840;
+            int slideshowYLocation = 0;
             // Set the position (X, Y) to move the window to the second monitor
             // Replace X and Y with the coordinates you want for the second monitor
 
             SetWindowPos(hWnd, HWND_TOP, slideshowXLocation, slideshowYLocation, 0, 0, SWP_NOSIZE);
 
             Console.WriteLine("Window moved successfully");
+        }
+
+        private void btnSlideshow_Click(object sender, EventArgs e)
+        {
+            IntPtr hWnd = FindWindow(null, "Browser");
+
+            if (hWnd == IntPtr.Zero)    // If window is not found, then open it
+            {
+                frmWebBrowser frmWebBrowser = new frmWebBrowser();
+                frmWebBrowser.Show();
+                frmWebBrowser.Location = new Point(-3840, 0);
+                frmWebBrowser.WindowState = FormWindowState.Maximized;
+                Console.WriteLine("Window not found");
+            }
+            else
+            {
+                //SendMessage(hWnd, WM_SYSCOMMAND, SC_CLOSE, 0);
+                SendMessage(hWnd, WM_CLOSE, 0, 0);
+            }
         }
     }
 }

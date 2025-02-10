@@ -30,21 +30,29 @@ namespace DojoSidekick
         private void setSlideshowConfig()
         {
             Screen[] screens = Screen.AllScreens;
-            txtScreens.Text = screens.Length.ToString();
+            string screenList = "";
+            int screenCount = 1;
 
-            if (screens.Length > 1)
+            foreach (Screen screen in screens)
             {
-                Screen secondScreen = screens[1];
-                // Set the form's location to the second screen's working area
-                this.StartPosition = FormStartPosition.Manual;
-                txtScreenX.Text = secondScreen.WorkingArea.Left.ToString();
-                txtScreenY.Text = secondScreen.WorkingArea.Top.ToString();
+                screenList += "Screen " + screenCount.ToString() + " - " + screen.Bounds.X + ","  + screen.Bounds.Y + " - " + screen.Bounds.Width + " x " + screen.Bounds.Height + "\n";
+                screenCount ++;
             }
-            else
-            {
-                //MessageBox.Show("Second monitor not detected.");
-                txtScreenComment.Text = "Second Monitor Not Detected";
-            }
+            rtbScreensResult.Text = screenList;
+
+            SqlCommand cmd = new SqlCommand("", appGlobals.currentConnection);
+            if (appGlobals.currentConnection.State == ConnectionState.Closed)
+                appGlobals.currentConnection.Open();
+            cmd.CommandText = "SELECT TOP 1 slideshowScreen, slideshowURL FROM tblSetup";
+            SqlDataReader rdr = cmd.ExecuteReader();
+            rdr.Read();
+            txtSlideShowScreen.Text = rdr["slideshowScreen"].ToString();
+            rtbURL.Text = rdr["slideshowURL"].ToString();
+            rdr.Close();
+            cmd.Dispose();
+            appGlobals.currentConnection.Close();
+
+
         }
         private void btnExportAttendance_Click(object sender, EventArgs e)
         {
@@ -680,6 +688,34 @@ namespace DojoSidekick
             }
             MessageBox.Show("Done...");
             appGlobals.currentConnection.Close();
+        }
+
+        private void rtbURL_TextChanged(object sender, EventArgs e)
+        { 
+
+        }
+
+        private void txtSlideShowScreen_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnSaveSlideshowSetup_Click(object sender, EventArgs e)
+        {
+            if (appGlobals.currentConnection.State == ConnectionState.Closed)
+                appGlobals.currentConnection.Open();
+
+            SqlCommand cmd = new SqlCommand("", appGlobals.currentConnection);
+
+            cmd.CommandText = "UPDATE tblSetup SET slideshowScreen = @slideshowScreen, slideShowURL = @slideShowURL";
+            cmd.Parameters.AddWithValue("@slideShowScreen", txtSlideShowScreen.Text);
+            cmd.Parameters.AddWithValue("@slideShowURL",rtbURL.Text);
+            cmd.ExecuteNonQuery();
+            cmd.Dispose();
+            appGlobals.currentConnection.Close();
+
+
+
         }
     }
 }
