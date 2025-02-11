@@ -979,5 +979,14 @@ namespace DojoSidekick
 
 
         }
+
+        private void btnTimer_Click_1(object sender, EventArgs e)
+        {
+            if (pnlTimer.Visible == false)
+                pnlTimer.Visible = true;
+            else
+                pnlTimer.Visible = false;
+
+        }
     }
 }
