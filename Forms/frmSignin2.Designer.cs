@@ -135,7 +135,6 @@
             this.tblRankTableAdapter = new DojoSidekick.DojoSidekickDataTableAdapters.tblRankTableAdapter();
             this.tblstudentsTableAdapter = new DojoSidekick.DojoSidekickDataTableAdapters.tblstudentsTableAdapter();
             this.tblStudentsWithMemberTypesTableAdapter = new DojoSidekick.DojoSidekickDataTableAdapters.tblStudentsWithMemberTypesTableAdapter();
-            this.ultraPopupControlContainer1 = new Infragistics.Win.Misc.UltraPopupControlContainer(this.components);
             lastPromotionLabel1 = new System.Windows.Forms.Label();
             adultsClassCountLabel = new System.Windows.Forms.Label();
             kidsClassCountLabel = new System.Windows.Forms.Label();
@@ -162,7 +161,7 @@
             this.pnlPrepay.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgPrepay)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.tblStudentsWithMemberTypesBindingSource)).BeginInit();
-            this.pnlTimer.SuspendLayout();
+            
             this.SuspendLayout();
             // 
             // lastPromotionLabel1
@@ -1382,179 +1381,7 @@
             // tblStudentsWithMemberTypesTableAdapter
             // 
             this.tblStudentsWithMemberTypesTableAdapter.ClearBeforeFill = true;
-            // 
-            // pnlTimer
-            // 
-            this.pnlTimer.BackColor = System.Drawing.Color.Orange;
-            this.pnlTimer.Controls.Add(this.comboBox1);
-            this.pnlTimer.Controls.Add(this.btnReset);
-            this.pnlTimer.Controls.Add(this.button2);
-            this.pnlTimer.Controls.Add(this.button1);
-            this.pnlTimer.Controls.Add(this.listBox1);
-            this.pnlTimer.Controls.Add(this.lstTime);
-            this.pnlTimer.Controls.Add(this.label10);
-            this.pnlTimer.Controls.Add(this.label11);
-            this.pnlTimer.Controls.Add(this.label12);
-            this.pnlTimer.Controls.Add(this.label9);
-            this.pnlTimer.Font = new System.Drawing.Font("Arial Narrow", 48F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.pnlTimer.Location = new System.Drawing.Point(3, 12);
-            this.pnlTimer.Name = "pnlTimer";
-            this.pnlTimer.Size = new System.Drawing.Size(1200, 1592);
-            this.pnlTimer.TabIndex = 231;
-            this.pnlTimer.Visible = false;
-            // 
-            // lstTime
-            // 
-            this.lstTime.Font = new System.Drawing.Font("Arial", 48F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lstTime.FormattingEnabled = true;
-            this.lstTime.ItemHeight = 111;
-            this.lstTime.Items.AddRange(new object[] {
-            "30s",
-            "45s",
-            "1:00",
-            "1:30",
-            "2:00",
-            "2:30",
-            "3:00",
-            "3:30",
-            "4:00",
-            "4:30",
-            "5:00"});
-            this.lstTime.Location = new System.Drawing.Point(53, 235);
-            this.lstTime.Name = "lstTime";
-            this.lstTime.Size = new System.Drawing.Size(255, 1225);
-            this.lstTime.TabIndex = 3;
-            // 
-            // listBox1
-            // 
-            this.listBox1.Font = new System.Drawing.Font("Arial", 48F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.listBox1.FormattingEnabled = true;
-            this.listBox1.ItemHeight = 111;
-            this.listBox1.Items.AddRange(new object[] {
-            "30s",
-            "45s",
-            "1:00",
-            "1:30",
-            "2:00",
-            "2:30",
-            "3:00",
-            "3:30",
-            "4:00",
-            "4:30",
-            "5:00"});
-            this.listBox1.Location = new System.Drawing.Point(385, 235);
-            this.listBox1.Name = "listBox1";
-            this.listBox1.Size = new System.Drawing.Size(255, 1225);
-            this.listBox1.TabIndex = 3;
-            // 
-            // label9
-            // 
-            this.label9.AutoSize = true;
-            this.label9.Font = new System.Drawing.Font("Arial Narrow", 48F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label9.Location = new System.Drawing.Point(408, 127);
-            this.label9.Name = "label9";
-            this.label9.Size = new System.Drawing.Size(218, 110);
-            this.label9.TabIndex = 1;
-            this.label9.Text = "Rest";
-            // 
-            // label10
-            // 
-            this.label10.AutoSize = true;
-            this.label10.Font = new System.Drawing.Font("Arial Narrow", 48F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label10.Location = new System.Drawing.Point(66, 122);
-            this.label10.Name = "label10";
-            this.label10.Size = new System.Drawing.Size(231, 110);
-            this.label10.TabIndex = 1;
-            this.label10.Text = "Time";
-            // 
-            // label11
-            // 
-            this.label11.AutoSize = true;
-            this.label11.Font = new System.Drawing.Font("Arial Narrow", 48F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label11.Location = new System.Drawing.Point(352, 7);
-            this.label11.Name = "label11";
-            this.label11.Size = new System.Drawing.Size(533, 110);
-            this.label11.TabIndex = 1;
-            this.label11.Text = "Round Timer";
-            // 
-            // button1
-            // 
-            this.button1.BackColor = System.Drawing.Color.LawnGreen;
-            this.button1.Font = new System.Drawing.Font("Arial", 28F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.button1.Location = new System.Drawing.Point(793, 559);
-            this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(215, 113);
-            this.button1.TabIndex = 4;
-            this.button1.Text = "Go";
-            this.button1.UseVisualStyleBackColor = false;
-            // 
-            // button2
-            // 
-            this.button2.BackColor = System.Drawing.Color.OrangeRed;
-            this.button2.Font = new System.Drawing.Font("Arial", 28F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.button2.ForeColor = System.Drawing.Color.White;
-            this.button2.Location = new System.Drawing.Point(793, 779);
-            this.button2.Name = "button2";
-            this.button2.Size = new System.Drawing.Size(215, 113);
-            this.button2.TabIndex = 4;
-            this.button2.Text = "Pause";
-            this.button2.UseVisualStyleBackColor = false;
-            // 
-            // btnReset
-            // 
-            this.btnReset.BackColor = System.Drawing.Color.MediumBlue;
-            this.btnReset.Font = new System.Drawing.Font("Arial", 28F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnReset.ForeColor = System.Drawing.Color.White;
-            this.btnReset.Location = new System.Drawing.Point(793, 1008);
-            this.btnReset.Name = "btnReset";
-            this.btnReset.Size = new System.Drawing.Size(215, 113);
-            this.btnReset.TabIndex = 4;
-            this.btnReset.Text = "Reset";
-            this.btnReset.UseVisualStyleBackColor = false;
-            // 
-            // comboBox1
-            // 
-            this.comboBox1.Font = new System.Drawing.Font("Arial", 26F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.comboBox1.FormattingEnabled = true;
-            this.comboBox1.Items.AddRange(new object[] {
-            "Continuous",
-            "1",
-            "2",
-            "3",
-            "4",
-            "5",
-            "10",
-            "15",
-            "20",
-            "25"});
-            this.comboBox1.Location = new System.Drawing.Point(716, 245);
-            this.comboBox1.MaxDropDownItems = 20;
-            this.comboBox1.Name = "comboBox1";
-            this.comboBox1.Size = new System.Drawing.Size(448, 69);
-            this.comboBox1.TabIndex = 5;
-            this.comboBox1.Text = "Continuous";
-            // 
-            // label12
-            // 
-            this.label12.AutoSize = true;
-            this.label12.Font = new System.Drawing.Font("Arial Narrow", 48F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label12.Location = new System.Drawing.Point(776, 126);
-            this.label12.Name = "label12";
-            this.label12.Size = new System.Drawing.Size(274, 110);
-            this.label12.TabIndex = 1;
-            this.label12.Text = "Count";
-            // 
-            // btnTimer
-            // 
-            this.btnTimer.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnTimer.Location = new System.Drawing.Point(1711, 43);
-            this.btnTimer.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
-            this.btnTimer.Name = "btnTimer";
-            this.btnTimer.Size = new System.Drawing.Size(114, 89);
-            this.btnTimer.TabIndex = 230;
-            this.btnTimer.Text = "Timer";
-            this.btnTimer.UseVisualStyleBackColor = true;
-            this.btnTimer.Click += new System.EventHandler(this.btnTimer_Click);
+         
             // 
             // frmSignIn2
             // 
@@ -1564,9 +1391,7 @@
             this.BackColor = System.Drawing.SystemColors.GradientInactiveCaption;
             this.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.ClientSize = new System.Drawing.Size(2856, 1602);
-            this.Controls.Add(this.pnlTimer);
             this.Controls.Add(this.btnMoveWindow);
-            this.Controls.Add(this.btnTimer);
             this.Controls.Add(this.btnSlideshow);
             this.Controls.Add(this.dgClassesToday);
             this.Controls.Add(this.pnlPrepay);
@@ -1630,8 +1455,6 @@
             this.pnlPrepay.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgPrepay)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.tblStudentsWithMemberTypesBindingSource)).EndInit();
-            this.pnlTimer.ResumeLayout(false);
-            this.pnlTimer.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -1737,6 +1560,6 @@
         private System.Windows.Forms.DataGridViewCheckBoxColumn VisitorAdultColumn;
         private System.Windows.Forms.Button btnSlideshow;
         private System.Windows.Forms.Button btnMoveWindow;
-        private Infragistics.Win.Misc.UltraPopupControlContainer ultraPopupControlContainer1;
+
     }
 }
