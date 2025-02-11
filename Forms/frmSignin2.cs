@@ -973,5 +973,14 @@ namespace DojoSidekick
                 SendMessage(hWnd, WM_CLOSE, 0, 0);
             }
         }
+
+        private void btnTimer_Click(object sender, EventArgs e)
+        {
+            if (pnlTimer.Visible == false) 
+                pnlTimer.Visible = true;
+            else
+                pnlTimer.Visible = false;
+
+        }
     }
 }
