@@ -135,7 +135,6 @@
             this.tblRankTableAdapter = new DojoSidekick.DojoSidekickDataTableAdapters.tblRankTableAdapter();
             this.tblstudentsTableAdapter = new DojoSidekick.DojoSidekickDataTableAdapters.tblstudentsTableAdapter();
             this.tblStudentsWithMemberTypesTableAdapter = new DojoSidekick.DojoSidekickDataTableAdapters.tblStudentsWithMemberTypesTableAdapter();
-            this.ultraPopupControlContainer1 = new Infragistics.Win.Misc.UltraPopupControlContainer(this.components);
             lastPromotionLabel1 = new System.Windows.Forms.Label();
             adultsClassCountLabel = new System.Windows.Forms.Label();
             kidsClassCountLabel = new System.Windows.Forms.Label();
@@ -1557,6 +1556,6 @@
         private System.Windows.Forms.DataGridViewCheckBoxColumn VisitorAdultColumn;
         private System.Windows.Forms.Button btnSlideshow;
         private System.Windows.Forms.Button btnMoveWindow;
-        private Infragistics.Win.Misc.UltraPopupControlContainer ultraPopupControlContainer1;
+
     }
 }
