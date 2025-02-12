@@ -686,6 +686,8 @@
   <ItemGroup>
     <None Include="roundBell.wav" />
     <None Include="Resources\roundBell.bmp" />
+    <None Include="Resources\2BellDing.wav" />
+    <None Include="Resources\3BellDing.wav" />
     <Content Include="Resources\roundBell.wav" />
     <None Include="Resources\Certificate 32x32.png" />
     <None Include="Resources\Exit_24x24.png" />

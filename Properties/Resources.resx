@@ -307,4 +307,10 @@
   <data name="roundBell" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\roundBell.wav;System.IO.MemoryStream, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
+  <data name="2BellDing" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\2BellDing.wav;System.IO.MemoryStream, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="3BellDing" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\3BellDing.wav;System.IO.MemoryStream, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
 </root>

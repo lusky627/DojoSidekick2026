@@ -24,11 +24,12 @@ namespace DojoSidekick
         public const int WM_SYSCOMMAND = 0x0112;
         public const int SC_CLOSE = 0xF060;
         public int countdown = 90;
-        public int roundMode = 0; // 0= stopped, 1=running
+        public int roundMode = 0; // 0= stopped, 1=running, 2 = resting
         public SoundPlayer roundChimePlayer = new SoundPlayer();
         public SoundPlayer restChimePlayer  = new SoundPlayer();
         public string roundChimeLocation    = "";
         public string restChimeLocation     = "";
+        public TimeSpan ts;
 
         const UInt32 WM_CLOSE = 0x0010;
 
@@ -93,10 +94,12 @@ namespace DojoSidekick
             
             
             //appGlobals.currentConnection.Close();
-            roundChimePlayer.SoundLocation = roundChimeLocation;
-            roundChimePlayer.LoadAsync();
-            restChimePlayer.SoundLocation = restChimeLocation;
-            restChimePlayer.LoadAsync();
+            //roundChimePlayer.SoundLocation = roundChimeLocation;
+
+            roundChimePlayer.Stream = Properties.Resources._3BellDing;
+            
+            //restChimePlayer.SoundLocation = restChimeLocation;
+            //restChimePlayer.LoadAsync();
          
         }
         public void refreshTables()
@@ -1027,16 +1030,101 @@ namespace DojoSidekick
             if (roundMode == 1)
             {
                 countdown = countdown - 1;
+                ts = TimeSpan.FromSeconds(countdown);
+                lblCountdown.Text = ts.ToString(@"mm\:ss");
                 if (countdown == 0)
                 {
+                    roundChimePlayer.Stream = Properties.Resources._3BellDing;
                     roundChimePlayer.Play();
+                    countdown = (lstTime.SelectedIndex + 1) * 30;
+                    ts = TimeSpan.FromSeconds(countdown);
+                    lblCountdown.Text = ts.ToString(@"mm\:ss");
                 }
             }
+            else if (roundMode == 2)
+            {
+                if (countdown == 0)
+                {
+                    roundChimePlayer.Stream = Properties.Resources._2BellDing;
+                    roundChimePlayer.Play();
+                    countdown = (lstTime.SelectedIndex + 1) * 30;
+                    lblCountdown.Text = countdown.ToString();
+                    ts = TimeSpan.FromSeconds(countdown);
+                    lblCountdown.Text = ts.ToString(@"mm\:ss");
+                    roundMode = 1;
+                    
+                }
+
+                
+            }
+
+            
         }
 
         private void btnPlayChime_Click(object sender, EventArgs e)
         {
+            roundChimePlayer.Stream = Properties.Resources._3BellDing;
             roundChimePlayer.Play();
+        }
+
+        private void btn2Bells_Click(object sender, EventArgs e)
+        {
+            roundChimePlayer.Stream = Properties.Resources._2BellDing;
+            roundChimePlayer.Play();
+        }
+
+        private void btnGo_Click(object sender, EventArgs e)
+        {
+            roundChimePlayer.Stream = Properties.Resources._2BellDing;
+            roundChimePlayer.Play();
+            roundMode = 1;
+            tmrRounds.Start();
+
+
+        }
+
+        private void lstTime_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            countdown = (lstTime.SelectedIndex + 1) * 30;
+            ts = TimeSpan.FromSeconds(countdown);
+            lblCountdown.Text = ts.ToString(@"mm\:ss");
+        }
+
+        private void btnPause_Click(object sender, EventArgs e)
+        {
+            if (tmrRounds.Enabled)
+            {
+                tmrRounds.Enabled = false;
+                tmrRounds.Stop();
+                roundMode = 0;
+            }
+            else
+            {
+                roundMode = 1;
+                tmrRounds.Enabled = true;
+                tmrRounds.Start();
+            }
+        }
+
+        private void btnReset_Click(object sender, EventArgs e)
+        {
+            roundMode = 0;
+            countdown = (lstTime.SelectedIndex + 1) * 30;
+            ts = TimeSpan.FromSeconds(countdown);
+            lblCountdown.Text = ts.ToString(@"mm\:ss");
+        }
+
+        private void lstRest_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnClose_Click(object sender, EventArgs e)
+        {
+            pnlTimer.Visible = false;
+            roundMode = 0;
+            tmrRounds.Stop();
+
         }
     }
 }

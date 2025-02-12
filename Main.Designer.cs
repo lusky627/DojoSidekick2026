@@ -58,9 +58,10 @@ namespace DojoSidekick
             this.btnStudent.Font = new System.Drawing.Font("Comic Sans MS", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnStudent.Image = global::DojoSidekick.Properties.Resources.studentEdit;
             this.btnStudent.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.btnStudent.Location = new System.Drawing.Point(705, 121);
+            this.btnStudent.Location = new System.Drawing.Point(1058, 186);
+            this.btnStudent.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.btnStudent.Name = "btnStudent";
-            this.btnStudent.Size = new System.Drawing.Size(120, 109);
+            this.btnStudent.Size = new System.Drawing.Size(180, 168);
             this.btnStudent.TabIndex = 3;
             this.btnStudent.Text = "Edit Students";
             this.btnStudent.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
@@ -74,9 +75,10 @@ namespace DojoSidekick
             this.btnSignin.Font = new System.Drawing.Font("Comic Sans MS", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnSignin.Image = global::DojoSidekick.Properties.Resources.reports;
             this.btnSignin.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.btnSignin.Location = new System.Drawing.Point(925, 121);
+            this.btnSignin.Location = new System.Drawing.Point(1388, 186);
+            this.btnSignin.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.btnSignin.Name = "btnSignin";
-            this.btnSignin.Size = new System.Drawing.Size(120, 109);
+            this.btnSignin.Size = new System.Drawing.Size(180, 168);
             this.btnSignin.TabIndex = 5;
             this.btnSignin.Text = "Signin Window";
             this.btnSignin.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
@@ -89,9 +91,10 @@ namespace DojoSidekick
             this.btnActiveStudents.Font = new System.Drawing.Font("Comic Sans MS", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnActiveStudents.Image = global::DojoSidekick.Properties.Resources.reportCardIcon;
             this.btnActiveStudents.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.btnActiveStudents.Location = new System.Drawing.Point(823, 278);
+            this.btnActiveStudents.Location = new System.Drawing.Point(1234, 428);
+            this.btnActiveStudents.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.btnActiveStudents.Name = "btnActiveStudents";
-            this.btnActiveStudents.Size = new System.Drawing.Size(120, 95);
+            this.btnActiveStudents.Size = new System.Drawing.Size(180, 146);
             this.btnActiveStudents.TabIndex = 6;
             this.btnActiveStudents.Text = "Reports";
             this.btnActiveStudents.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
@@ -101,9 +104,10 @@ namespace DojoSidekick
             // btnAttendanceInput
             // 
             this.btnAttendanceInput.Font = new System.Drawing.Font("Comic Sans MS", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnAttendanceInput.Location = new System.Drawing.Point(4, 478);
+            this.btnAttendanceInput.Location = new System.Drawing.Point(6, 735);
+            this.btnAttendanceInput.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.btnAttendanceInput.Name = "btnAttendanceInput";
-            this.btnAttendanceInput.Size = new System.Drawing.Size(120, 100);
+            this.btnAttendanceInput.Size = new System.Drawing.Size(180, 154);
             this.btnAttendanceInput.TabIndex = 7;
             this.btnAttendanceInput.Text = "Attendance Input";
             this.btnAttendanceInput.UseVisualStyleBackColor = true;
@@ -122,9 +126,10 @@ namespace DojoSidekick
             // btnStudentDetailReport
             // 
             this.btnStudentDetailReport.Font = new System.Drawing.Font("Comic Sans MS", 16F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnStudentDetailReport.Location = new System.Drawing.Point(138, 27);
+            this.btnStudentDetailReport.Location = new System.Drawing.Point(207, 42);
+            this.btnStudentDetailReport.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.btnStudentDetailReport.Name = "btnStudentDetailReport";
-            this.btnStudentDetailReport.Size = new System.Drawing.Size(120, 110);
+            this.btnStudentDetailReport.Size = new System.Drawing.Size(180, 169);
             this.btnStudentDetailReport.TabIndex = 10;
             this.btnStudentDetailReport.Text = "Student Detail Report";
             this.btnStudentDetailReport.UseVisualStyleBackColor = true;
@@ -135,9 +140,11 @@ namespace DojoSidekick
             // 
             this.gbxDBConnection.Controls.Add(this.rbRemoteConn);
             this.gbxDBConnection.Controls.Add(this.rbLocalConn);
-            this.gbxDBConnection.Location = new System.Drawing.Point(236, 523);
+            this.gbxDBConnection.Location = new System.Drawing.Point(354, 805);
+            this.gbxDBConnection.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.gbxDBConnection.Name = "gbxDBConnection";
-            this.gbxDBConnection.Size = new System.Drawing.Size(169, 52);
+            this.gbxDBConnection.Padding = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.gbxDBConnection.Size = new System.Drawing.Size(254, 80);
             this.gbxDBConnection.TabIndex = 11;
             this.gbxDBConnection.TabStop = false;
             this.gbxDBConnection.Text = "Database Connection";
@@ -146,9 +153,10 @@ namespace DojoSidekick
             // rbRemoteConn
             // 
             this.rbRemoteConn.AutoSize = true;
-            this.rbRemoteConn.Location = new System.Drawing.Point(83, 20);
+            this.rbRemoteConn.Location = new System.Drawing.Point(124, 31);
+            this.rbRemoteConn.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.rbRemoteConn.Name = "rbRemoteConn";
-            this.rbRemoteConn.Size = new System.Drawing.Size(62, 17);
+            this.rbRemoteConn.Size = new System.Drawing.Size(91, 24);
             this.rbRemoteConn.TabIndex = 0;
             this.rbRemoteConn.TabStop = true;
             this.rbRemoteConn.Text = "Remote";
@@ -158,9 +166,10 @@ namespace DojoSidekick
             // rbLocalConn
             // 
             this.rbLocalConn.AutoSize = true;
-            this.rbLocalConn.Location = new System.Drawing.Point(7, 20);
+            this.rbLocalConn.Location = new System.Drawing.Point(10, 31);
+            this.rbLocalConn.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.rbLocalConn.Name = "rbLocalConn";
-            this.rbLocalConn.Size = new System.Drawing.Size(51, 17);
+            this.rbLocalConn.Size = new System.Drawing.Size(72, 24);
             this.rbLocalConn.TabIndex = 0;
             this.rbLocalConn.TabStop = true;
             this.rbLocalConn.Text = "Local";
@@ -171,9 +180,10 @@ namespace DojoSidekick
             // 
             this.txtConnectionString.BackColor = System.Drawing.SystemColors.GrayText;
             this.txtConnectionString.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.txtConnectionString.Location = new System.Drawing.Point(234, 504);
+            this.txtConnectionString.Location = new System.Drawing.Point(351, 775);
+            this.txtConnectionString.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.txtConnectionString.Name = "txtConnectionString";
-            this.txtConnectionString.Size = new System.Drawing.Size(147, 13);
+            this.txtConnectionString.Size = new System.Drawing.Size(220, 19);
             this.txtConnectionString.TabIndex = 12;
             this.txtConnectionString.Visible = false;
             // 
@@ -183,9 +193,10 @@ namespace DojoSidekick
             this.btnInactiveStudents.Font = new System.Drawing.Font("Comic Sans MS", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnInactiveStudents.Image = global::DojoSidekick.Properties.Resources.reportCardIcon;
             this.btnInactiveStudents.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.btnInactiveStudents.Location = new System.Drawing.Point(12, 27);
+            this.btnInactiveStudents.Location = new System.Drawing.Point(18, 42);
+            this.btnInactiveStudents.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.btnInactiveStudents.Name = "btnInactiveStudents";
-            this.btnInactiveStudents.Size = new System.Drawing.Size(120, 110);
+            this.btnInactiveStudents.Size = new System.Drawing.Size(180, 169);
             this.btnInactiveStudents.TabIndex = 6;
             this.btnInactiveStudents.Text = "InActive Students";
             this.btnInactiveStudents.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
@@ -199,9 +210,10 @@ namespace DojoSidekick
             this.btnSetup.Font = new System.Drawing.Font("Comic Sans MS", 16F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnSetup.Image = global::DojoSidekick.Properties.Resources.wrench;
             this.btnSetup.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.btnSetup.Location = new System.Drawing.Point(823, 478);
+            this.btnSetup.Location = new System.Drawing.Point(1234, 735);
+            this.btnSetup.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.btnSetup.Name = "btnSetup";
-            this.btnSetup.Size = new System.Drawing.Size(120, 100);
+            this.btnSetup.Size = new System.Drawing.Size(180, 154);
             this.btnSetup.TabIndex = 13;
             this.btnSetup.Text = "Setup";
             this.btnSetup.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
@@ -212,9 +224,10 @@ namespace DojoSidekick
             // 
             this.lblVersion.AutoSize = true;
             this.lblVersion.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.lblVersion.Location = new System.Drawing.Point(0, 585);
+            this.lblVersion.Location = new System.Drawing.Point(0, 900);
+            this.lblVersion.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblVersion.Name = "lblVersion";
-            this.lblVersion.Size = new System.Drawing.Size(35, 13);
+            this.lblVersion.Size = new System.Drawing.Size(51, 20);
             this.lblVersion.TabIndex = 14;
             this.lblVersion.Text = "label1";
             // 
@@ -224,9 +237,10 @@ namespace DojoSidekick
             this.btnClassHistory.Font = new System.Drawing.Font("Comic Sans MS", 16F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnClassHistory.Image = global::DojoSidekick.Properties.Resources.Attendance;
             this.btnClassHistory.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.btnClassHistory.Location = new System.Drawing.Point(652, 478);
+            this.btnClassHistory.Location = new System.Drawing.Point(978, 735);
+            this.btnClassHistory.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.btnClassHistory.Name = "btnClassHistory";
-            this.btnClassHistory.Size = new System.Drawing.Size(142, 100);
+            this.btnClassHistory.Size = new System.Drawing.Size(213, 154);
             this.btnClassHistory.TabIndex = 10;
             this.btnClassHistory.Text = "Attendance";
             this.btnClassHistory.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
@@ -239,9 +253,10 @@ namespace DojoSidekick
             this.btnPrintPDFs.Font = new System.Drawing.Font("Comic Sans MS", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnPrintPDFs.Image = global::DojoSidekick.Properties.Resources.printer;
             this.btnPrintPDFs.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.btnPrintPDFs.Location = new System.Drawing.Point(970, 478);
+            this.btnPrintPDFs.Location = new System.Drawing.Point(1455, 735);
+            this.btnPrintPDFs.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.btnPrintPDFs.Name = "btnPrintPDFs";
-            this.btnPrintPDFs.Size = new System.Drawing.Size(120, 100);
+            this.btnPrintPDFs.Size = new System.Drawing.Size(180, 154);
             this.btnPrintPDFs.TabIndex = 10;
             this.btnPrintPDFs.Text = "Print PDFs";
             this.btnPrintPDFs.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
@@ -254,9 +269,10 @@ namespace DojoSidekick
             this.btnAttendanceRanking.Font = new System.Drawing.Font("Comic Sans MS", 16F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnAttendanceRanking.Image = global::DojoSidekick.Properties.Resources.addedit;
             this.btnAttendanceRanking.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.btnAttendanceRanking.Location = new System.Drawing.Point(492, 478);
+            this.btnAttendanceRanking.Location = new System.Drawing.Point(738, 735);
+            this.btnAttendanceRanking.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.btnAttendanceRanking.Name = "btnAttendanceRanking";
-            this.btnAttendanceRanking.Size = new System.Drawing.Size(142, 100);
+            this.btnAttendanceRanking.Size = new System.Drawing.Size(213, 154);
             this.btnAttendanceRanking.TabIndex = 10;
             this.btnAttendanceRanking.Text = "Attendance Ranking";
             this.btnAttendanceRanking.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
@@ -266,9 +282,10 @@ namespace DojoSidekick
             // btnRank
             // 
             this.btnRank.Font = new System.Drawing.Font("Comic Sans MS", 16F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnRank.Location = new System.Drawing.Point(1051, 120);
+            this.btnRank.Location = new System.Drawing.Point(1576, 185);
+            this.btnRank.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.btnRank.Name = "btnRank";
-            this.btnRank.Size = new System.Drawing.Size(120, 110);
+            this.btnRank.Size = new System.Drawing.Size(180, 169);
             this.btnRank.TabIndex = 18;
             this.btnRank.Text = "Edit Rank";
             this.btnRank.UseVisualStyleBackColor = true;
@@ -279,20 +296,21 @@ namespace DojoSidekick
             // 
             this.btnClose.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.btnClose.Image = global::DojoSidekick.Properties.Resources.Close___48x48;
-            this.btnClose.Location = new System.Drawing.Point(1132, 3);
+            this.btnClose.Location = new System.Drawing.Point(1698, 5);
+            this.btnClose.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.btnClose.Name = "btnClose";
-            this.btnClose.Size = new System.Drawing.Size(44, 34);
+            this.btnClose.Size = new System.Drawing.Size(66, 52);
             this.btnClose.TabIndex = 19;
             this.btnClose.UseVisualStyleBackColor = true;
             this.btnClose.Click += new System.EventHandler(this.btnClose_Click);
             // 
             // Main
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackgroundImage = global::DojoSidekick.Properties.Resources.DojoSidekickMainBackground_Reverse1;
             this.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.ClientSize = new System.Drawing.Size(1179, 598);
+            this.ClientSize = new System.Drawing.Size(1768, 920);
             this.Controls.Add(this.btnClose);
             this.Controls.Add(this.btnRank);
             this.Controls.Add(this.lblVersion);
@@ -309,6 +327,7 @@ namespace DojoSidekick
             this.Controls.Add(this.btnSignin);
             this.Controls.Add(this.btnStudent);
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
+            this.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.Name = "Main";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "DojoSidekick Main";
