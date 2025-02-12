@@ -6,6 +6,7 @@ using System.Data.SqlClient;
 using System.Diagnostics;
 using DojoSidekick.Forms;
 using System.Runtime.InteropServices;
+using System.Media;
 
 namespace DojoSidekick
 {
@@ -22,6 +23,12 @@ namespace DojoSidekick
 
         public const int WM_SYSCOMMAND = 0x0112;
         public const int SC_CLOSE = 0xF060;
+        public int countdown = 90;
+        public int roundMode = 0; // 0= stopped, 1=running
+        public SoundPlayer roundChimePlayer = new SoundPlayer();
+        public SoundPlayer restChimePlayer  = new SoundPlayer();
+        public string roundChimeLocation    = "";
+        public string restChimeLocation     = "";
 
         const UInt32 WM_CLOSE = 0x0010;
 
@@ -49,23 +56,49 @@ namespace DojoSidekick
             studentIDTextBox.Text = "";
             
  
-           picAdultCheck.Image = Properties.Resources.martial_arts_2;
-           picKidsCheck.Image = Properties.Resources.martial_arts_2;
+            picAdultCheck.Image = Properties.Resources.martial_arts_2;
+            picKidsCheck.Image  = Properties.Resources.martial_arts_2;
 
-           HideShowControls(false);
-           dtpCurrentDate.Value = DateTime.Now;
-           ckbxAutoClearInactiveStudents.Checked = true;
+            HideShowControls(false);
+            dtpCurrentDate.Value = DateTime.Now;
+            ckbxAutoClearInactiveStudents.Checked = true;
         
-           ToolTip toolTip1 = new ToolTip();
-           toolTip1.SetToolTip(this.pnlStudent.Controls["txtNextPmtPanel"], "Next Payment Due Date");
-           lblAdultPct.Visible = false;
-           lblKidsPct.Visible = false;
+            ToolTip toolTip1 = new ToolTip();
+            toolTip1.SetToolTip(this.pnlStudent.Controls["txtNextPmtPanel"], "Next Payment Due Date");
+            lblAdultPct.Visible = false;
+            lblKidsPct.Visible = false;
 
 
-
-           
         }
 
+        public void loadSounds()
+        {
+            //SqlCommand cmd = new SqlCommand("", appGlobals.currentConnection);
+
+            //if (appGlobals.currentConnection.State == ConnectionState.Closed)
+            //    appGlobals.currentConnection.Open();
+
+            //cmd.CommandText = "SELECT TOP 1 roundChime, restChime FROM tblSetup";
+
+            //SqlDataReader rdr = cmd.ExecuteReader();
+            //if (rdr.Read())
+            //{
+            //    roundChimeLocation = rdr["roundChime"].ToString();
+            //    restChimeLocation  = rdr["restChime"].ToString();
+            //}
+            //else
+
+            roundChimeLocation = "C:\\Windows\\Media\\chimes.wav";
+            restChimeLocation = "C:\\Windows\\Media\\chimes.wav";
+            
+            
+            //appGlobals.currentConnection.Close();
+            roundChimePlayer.SoundLocation = roundChimeLocation;
+            roundChimePlayer.LoadAsync();
+            restChimePlayer.SoundLocation = restChimeLocation;
+            restChimePlayer.LoadAsync();
+         
+        }
         public void refreshTables()
         {
 
@@ -987,6 +1020,23 @@ namespace DojoSidekick
             else
                 pnlTimer.Visible = false;
 
+        }
+
+        private void tmrRounds_Tick(object sender, EventArgs e)
+        {
+            if (roundMode == 1)
+            {
+                countdown = countdown - 1;
+                if (countdown == 0)
+                {
+                    roundChimePlayer.Play();
+                }
+            }
+        }
+
+        private void btnPlayChime_Click(object sender, EventArgs e)
+        {
+            roundChimePlayer.Play();
         }
     }
 }
