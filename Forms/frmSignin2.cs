@@ -1031,14 +1031,14 @@ namespace DojoSidekick
             {
                 countdown = countdown - 1;
                 ts = TimeSpan.FromSeconds(countdown);
-                lblCountdown.Text = ts.ToString(@"mm\:ss");
+                lblCountdown.Text = ts.ToString(@"m\:ss");
                 if (countdown == 0)
                 {
                     roundChimePlayer.Stream = Properties.Resources._3BellDing;
                     roundChimePlayer.Play();
                     countdown = (lstTime.SelectedIndex + 1) * 30;
                     ts = TimeSpan.FromSeconds(countdown);
-                    lblCountdown.Text = ts.ToString(@"mm\:ss");
+                    lblCountdown.Text = ts.ToString(@"m\:ss");
                 }
             }
             else if (roundMode == 2)
@@ -1050,7 +1050,7 @@ namespace DojoSidekick
                     countdown = (lstTime.SelectedIndex + 1) * 30;
                     lblCountdown.Text = countdown.ToString();
                     ts = TimeSpan.FromSeconds(countdown);
-                    lblCountdown.Text = ts.ToString(@"mm\:ss");
+                    lblCountdown.Text = ts.ToString(@"m\:ss");
                     roundMode = 1;
                     
                 }
@@ -1087,7 +1087,7 @@ namespace DojoSidekick
         {
             countdown = (lstTime.SelectedIndex + 1) * 30;
             ts = TimeSpan.FromSeconds(countdown);
-            lblCountdown.Text = ts.ToString(@"mm\:ss");
+            lblCountdown.Text = ts.ToString(@"m\:ss");
         }
 
         private void btnPause_Click(object sender, EventArgs e)
@@ -1111,7 +1111,7 @@ namespace DojoSidekick
             roundMode = 0;
             countdown = (lstTime.SelectedIndex + 1) * 30;
             ts = TimeSpan.FromSeconds(countdown);
-            lblCountdown.Text = ts.ToString(@"mm\:ss");
+            lblCountdown.Text = ts.ToString(@"m\:ss");
         }
 
         private void lstRest_SelectedIndexChanged(object sender, EventArgs e)
