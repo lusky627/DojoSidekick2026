@@ -118,7 +118,12 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="richTextBox1.Text" xml:space="preserve">
-    <value>Dec 3, 2024 v4.0.17
+    <value>Feb 13, 2025 v4.0.18
+ - Added Slideshow feature
+ - Added Timer feature
+ - Added Spotify feature
+
+Dec 3, 2024 v4.0.17
  - Fixed report save with timestamped filename
  - Fixed attendance function by filtering null dates
 

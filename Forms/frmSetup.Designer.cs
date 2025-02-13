@@ -66,13 +66,13 @@
             this.label6 = new System.Windows.Forms.Label();
             this.label7 = new System.Windows.Forms.Label();
             this.panel3 = new System.Windows.Forms.Panel();
+            this.btnSaveSlideshowSetup = new System.Windows.Forms.Button();
+            this.rtbURL = new System.Windows.Forms.RichTextBox();
             this.rtbScreensResult = new System.Windows.Forms.RichTextBox();
             this.txtSlideShowScreen = new System.Windows.Forms.TextBox();
+            this.lblURL = new System.Windows.Forms.Label();
             this.lblScreens = new System.Windows.Forms.Label();
             this.label8 = new System.Windows.Forms.Label();
-            this.lblURL = new System.Windows.Forms.Label();
-            this.rtbURL = new System.Windows.Forms.RichTextBox();
-            this.btnSaveSlideshowSetup = new System.Windows.Forms.Button();
             this.panel1.SuspendLayout();
             this.panel2.SuspendLayout();
             this.panel3.SuspendLayout();
@@ -122,7 +122,7 @@
             this.ddlExportLocation.Location = new System.Drawing.Point(40, 88);
             this.ddlExportLocation.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.ddlExportLocation.Name = "ddlExportLocation";
-            this.ddlExportLocation.Size = new System.Drawing.Size(594, 60);
+            this.ddlExportLocation.Size = new System.Drawing.Size(594, 41);
             this.ddlExportLocation.TabIndex = 5;
             this.ddlExportLocation.Text = "c:\\isshinryu\\SQLBackups\\";
             // 
@@ -132,7 +132,7 @@
             this.txtExportFilename.Location = new System.Drawing.Point(1050, 1472);
             this.txtExportFilename.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.txtExportFilename.Name = "txtExportFilename";
-            this.txtExportFilename.Size = new System.Drawing.Size(408, 43);
+            this.txtExportFilename.Size = new System.Drawing.Size(408, 31);
             this.txtExportFilename.TabIndex = 6;
             this.txtExportFilename.Text = "tblEvents.csv";
             this.txtExportFilename.Visible = false;
@@ -177,7 +177,7 @@
             this.txtExportStudentFilename.Location = new System.Drawing.Point(1050, 1472);
             this.txtExportStudentFilename.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.txtExportStudentFilename.Name = "txtExportStudentFilename";
-            this.txtExportStudentFilename.Size = new System.Drawing.Size(408, 43);
+            this.txtExportStudentFilename.Size = new System.Drawing.Size(408, 31);
             this.txtExportStudentFilename.TabIndex = 6;
             this.txtExportStudentFilename.Text = "tblStudents.csv";
             this.txtExportStudentFilename.Visible = false;
@@ -263,7 +263,7 @@
             this.cbxUploadToFTP.Location = new System.Drawing.Point(783, 28);
             this.cbxUploadToFTP.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.cbxUploadToFTP.Name = "cbxUploadToFTP";
-            this.cbxUploadToFTP.Size = new System.Drawing.Size(137, 24);
+            this.cbxUploadToFTP.Size = new System.Drawing.Size(130, 24);
             this.cbxUploadToFTP.TabIndex = 15;
             this.cbxUploadToFTP.Text = "Upload to FTP";
             this.cbxUploadToFTP.UseVisualStyleBackColor = true;
@@ -309,7 +309,7 @@
             this.label3.Location = new System.Drawing.Point(1311, 651);
             this.label3.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(132, 39);
+            this.label3.Size = new System.Drawing.Size(87, 26);
             this.label3.TabIndex = 14;
             this.label3.Text = "FTP Files";
             // 
@@ -320,7 +320,7 @@
             this.label4.Location = new System.Drawing.Point(1248, 897);
             this.label4.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(255, 39);
+            this.label4.Size = new System.Drawing.Size(168, 26);
             this.label4.TabIndex = 14;
             this.label4.Text = "Local Backup Files";
             // 
@@ -375,7 +375,7 @@
             this.label5.Location = new System.Drawing.Point(9, 545);
             this.label5.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(295, 54);
+            this.label5.Size = new System.Drawing.Size(197, 36);
             this.label5.TabIndex = 19;
             this.label5.Text = "Revision Notes";
             // 
@@ -489,7 +489,7 @@
             this.label6.Location = new System.Drawing.Point(34, 51);
             this.label6.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(254, 29);
+            this.label6.Size = new System.Drawing.Size(170, 20);
             this.label6.TabIndex = 25;
             this.label6.Text = "Local Backup Location";
             // 
@@ -500,7 +500,7 @@
             this.label7.Location = new System.Drawing.Point(9, 252);
             this.label7.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(327, 54);
+            this.label7.Size = new System.Drawing.Size(218, 36);
             this.label7.TabIndex = 19;
             this.label7.Text = "Slideshow Setup";
             // 
@@ -520,6 +520,25 @@
             this.panel3.Size = new System.Drawing.Size(1044, 239);
             this.panel3.TabIndex = 28;
             // 
+            // btnSaveSlideshowSetup
+            // 
+            this.btnSaveSlideshowSetup.Location = new System.Drawing.Point(939, 9);
+            this.btnSaveSlideshowSetup.Name = "btnSaveSlideshowSetup";
+            this.btnSaveSlideshowSetup.Size = new System.Drawing.Size(75, 42);
+            this.btnSaveSlideshowSetup.TabIndex = 33;
+            this.btnSaveSlideshowSetup.Text = "Save";
+            this.btnSaveSlideshowSetup.UseVisualStyleBackColor = true;
+            this.btnSaveSlideshowSetup.Click += new System.EventHandler(this.btnSaveSlideshowSetup_Click);
+            // 
+            // rtbURL
+            // 
+            this.rtbURL.Font = new System.Drawing.Font("Courier New", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.rtbURL.Location = new System.Drawing.Point(102, 164);
+            this.rtbURL.Name = "rtbURL";
+            this.rtbURL.Size = new System.Drawing.Size(908, 62);
+            this.rtbURL.TabIndex = 32;
+            this.rtbURL.Text = "Screen: 0 - 0,0 - -3840,2160";
+            // 
             // rtbScreensResult
             // 
             this.rtbScreensResult.Font = new System.Drawing.Font("Courier New", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -535,10 +554,22 @@
             this.txtSlideShowScreen.Location = new System.Drawing.Point(288, 8);
             this.txtSlideShowScreen.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.txtSlideShowScreen.Name = "txtSlideShowScreen";
-            this.txtSlideShowScreen.Size = new System.Drawing.Size(79, 43);
+            this.txtSlideShowScreen.Size = new System.Drawing.Size(79, 31);
             this.txtSlideShowScreen.TabIndex = 29;
             this.txtSlideShowScreen.Text = "0";
             this.txtSlideShowScreen.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
+            // 
+            // lblURL
+            // 
+            this.lblURL.AutoSize = true;
+            this.lblURL.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblURL.ForeColor = System.Drawing.Color.White;
+            this.lblURL.Location = new System.Drawing.Point(6, 177);
+            this.lblURL.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblURL.Name = "lblURL";
+            this.lblURL.Size = new System.Drawing.Size(60, 25);
+            this.lblURL.TabIndex = 28;
+            this.lblURL.Text = "URL:";
             // 
             // lblScreens
             // 
@@ -548,7 +579,7 @@
             this.lblScreens.Location = new System.Drawing.Point(0, 66);
             this.lblScreens.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblScreens.Name = "lblScreens";
-            this.lblScreens.Size = new System.Drawing.Size(280, 37);
+            this.lblScreens.Size = new System.Drawing.Size(191, 25);
             this.lblScreens.TabIndex = 28;
             this.lblScreens.Text = "Available Screens:";
             // 
@@ -560,40 +591,9 @@
             this.label8.Location = new System.Drawing.Point(20, 9);
             this.label8.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label8.Name = "label8";
-            this.label8.Size = new System.Drawing.Size(260, 37);
+            this.label8.Size = new System.Drawing.Size(175, 25);
             this.label8.TabIndex = 28;
             this.label8.Text = "Show on Screen:";
-            // 
-            // lblURL
-            // 
-            this.lblURL.AutoSize = true;
-            this.lblURL.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblURL.ForeColor = System.Drawing.Color.White;
-            this.lblURL.Location = new System.Drawing.Point(6, 177);
-            this.lblURL.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.lblURL.Name = "lblURL";
-            this.lblURL.Size = new System.Drawing.Size(89, 37);
-            this.lblURL.TabIndex = 28;
-            this.lblURL.Text = "URL:";
-            // 
-            // rtbURL
-            // 
-            this.rtbURL.Font = new System.Drawing.Font("Courier New", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.rtbURL.Location = new System.Drawing.Point(102, 164);
-            this.rtbURL.Name = "rtbURL";
-            this.rtbURL.Size = new System.Drawing.Size(908, 62);
-            this.rtbURL.TabIndex = 32;
-            this.rtbURL.Text = "Screen: 0 - 0,0 - -3840,2160";
-            // 
-            // btnSaveSlideshowSetup
-            // 
-            this.btnSaveSlideshowSetup.Location = new System.Drawing.Point(939, 9);
-            this.btnSaveSlideshowSetup.Name = "btnSaveSlideshowSetup";
-            this.btnSaveSlideshowSetup.Size = new System.Drawing.Size(75, 42);
-            this.btnSaveSlideshowSetup.TabIndex = 33;
-            this.btnSaveSlideshowSetup.Text = "Save";
-            this.btnSaveSlideshowSetup.UseVisualStyleBackColor = true;
-            this.btnSaveSlideshowSetup.Click += new System.EventHandler(this.btnSaveSlideshowSetup_Click);
             // 
             // frmSetup
             // 
