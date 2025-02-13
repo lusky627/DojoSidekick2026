@@ -25,6 +25,8 @@ namespace DojoSidekick
 
         public static Boolean boolPasswordActive = false;
         //public static MailAddress[] emailRecipients = [];
+        public static int countdown = 90;
+        public static int roundMode = 0; // 0= stopped, 1=running, 2 = resting
 
     }
 

@@ -23,8 +23,7 @@ namespace DojoSidekick
 
         public const int WM_SYSCOMMAND = 0x0112;
         public const int SC_CLOSE = 0xF060;
-        public int countdown = 90;
-        public int roundMode = 0; // 0= stopped, 1=running, 2 = resting
+        
         public SoundPlayer roundChimePlayer = new SoundPlayer();
         public SoundPlayer restChimePlayer  = new SoundPlayer();
         public string roundChimeLocation    = "";
@@ -1019,39 +1018,61 @@ namespace DojoSidekick
         private void btnTimer_Click_1(object sender, EventArgs e)
         {
             if (pnlTimer.Visible == false)
+            {
                 pnlTimer.Visible = true;
+                IntPtr hWnd = FindWindow(null, "Timer");
+
+                if (hWnd == IntPtr.Zero)    // If window is not found, then open it
+                {
+                    frmRoundTimerDisplay frmRoundTimer = new frmRoundTimerDisplay();
+                    frmRoundTimer.Show();
+                    frmRoundTimer.Location = new Point(0, 0);
+                    frmRoundTimer.WindowState = FormWindowState.Normal;
+                }
+                
+            }
             else
+            {
                 pnlTimer.Visible = false;
+                IntPtr hWnd = FindWindow(null, "Timer");
+
+                if (hWnd != IntPtr.Zero)    // If window is not found, then open it
+                {
+                    //SendMessage(hWnd, WM_SYSCOMMAND, SC_CLOSE, 0);
+                    SendMessage(hWnd, WM_CLOSE, 0, 0);
+                }
+            }
+            
 
         }
 
         private void tmrRounds_Tick(object sender, EventArgs e)
         {
-            if (roundMode == 1)
+            if (appGlobals.roundMode == 1)
             {
-                countdown = countdown - 1;
-                ts = TimeSpan.FromSeconds(countdown);
+                appGlobals.countdown = appGlobals.countdown - 1;
+                ts = TimeSpan.FromSeconds(appGlobals.countdown);
                 lblCountdown.Text = ts.ToString(@"m\:ss");
-                if (countdown == 0)
+                if (appGlobals.countdown == 0)
                 {
                     roundChimePlayer.Stream = Properties.Resources._3BellDing;
                     roundChimePlayer.Play();
-                    countdown = (lstTime.SelectedIndex + 1) * 30;
-                    ts = TimeSpan.FromSeconds(countdown);
+                    appGlobals.countdown = (lstTime.SelectedIndex + 1) * 30;
+                    ts = TimeSpan.FromSeconds(appGlobals.countdown);
                     lblCountdown.Text = ts.ToString(@"m\:ss");
                 }
             }
-            else if (roundMode == 2)
+            else if (appGlobals.roundMode == 2)
             {
-                if (countdown == 0)
+                if (appGlobals.countdown == 0)
                 {
                     roundChimePlayer.Stream = Properties.Resources._2BellDing;
                     roundChimePlayer.Play();
-                    countdown = (lstTime.SelectedIndex + 1) * 30;
-                    lblCountdown.Text = countdown.ToString();
-                    ts = TimeSpan.FromSeconds(countdown);
+                    appGlobals.countdown = (lstTime.SelectedIndex + 1) * 30;
+                    lblCountdown.Text = appGlobals.countdown.ToString();
+                    ts = TimeSpan.FromSeconds(appGlobals.countdown);
                     lblCountdown.Text = ts.ToString(@"m\:ss");
-                    roundMode = 1;
+                    appGlobals.roundMode = 1;
                     
                 }
 
@@ -1077,7 +1098,7 @@ namespace DojoSidekick
         {
             roundChimePlayer.Stream = Properties.Resources._2BellDing;
             roundChimePlayer.Play();
-            roundMode = 1;
+            appGlobals.roundMode = 1;
             tmrRounds.Start();
 
 
@@ -1085,8 +1106,8 @@ namespace DojoSidekick
 
         private void lstTime_SelectedIndexChanged(object sender, EventArgs e)
         {
-            countdown = (lstTime.SelectedIndex + 1) * 30;
-            ts = TimeSpan.FromSeconds(countdown);
+            appGlobals.countdown = (lstTime.SelectedIndex + 1) * 30;
+            ts = TimeSpan.FromSeconds(appGlobals.countdown);
             lblCountdown.Text = ts.ToString(@"m\:ss");
         }
 
@@ -1096,11 +1117,11 @@ namespace DojoSidekick
             {
                 tmrRounds.Enabled = false;
                 tmrRounds.Stop();
-                roundMode = 0;
+                appGlobals.roundMode = 0;
             }
             else
             {
-                roundMode = 1;
+                appGlobals.roundMode = 1;
                 tmrRounds.Enabled = true;
                 tmrRounds.Start();
             }
@@ -1108,9 +1129,9 @@ namespace DojoSidekick
 
         private void btnReset_Click(object sender, EventArgs e)
         {
-            roundMode = 0;
-            countdown = (lstTime.SelectedIndex + 1) * 30;
-            ts = TimeSpan.FromSeconds(countdown);
+            appGlobals.roundMode = 0;
+            appGlobals.countdown = (lstTime.SelectedIndex + 1) * 30;
+            ts = TimeSpan.FromSeconds(appGlobals.countdown);
             lblCountdown.Text = ts.ToString(@"m\:ss");
         }
 
@@ -1122,7 +1143,7 @@ namespace DojoSidekick
         private void btnClose_Click(object sender, EventArgs e)
         {
             pnlTimer.Visible = false;
-            roundMode = 0;
+            appGlobals.roundMode = 0;
             tmrRounds.Stop();
 
         }
