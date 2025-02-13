@@ -41,18 +41,18 @@
             System.Windows.Forms.Label label7;
             System.Windows.Forms.Label label8;
             System.Windows.Forms.Label label5;
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle13 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle14 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle15 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle16 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle17 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle18 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle19 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle20 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle21 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle22 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle23 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle24 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle37 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle38 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle39 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle40 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle41 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle42 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle43 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle44 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle45 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle46 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle47 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle48 = new System.Windows.Forms.DataGridViewCellStyle();
             this.dtpCurrentDate = new System.Windows.Forms.DateTimePicker();
             this.studentIDTextBox = new System.Windows.Forms.TextBox();
             this.lblClass = new System.Windows.Forms.Label();
@@ -145,6 +145,7 @@
             this.lstTime = new System.Windows.Forms.ListBox();
             this.btnTimer = new System.Windows.Forms.Button();
             this.tmrRounds = new System.Windows.Forms.Timer(this.components);
+            this.cbxOpenSpotify = new System.Windows.Forms.CheckBox();
             this.tblStudentsBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.DojoSidekickData = new DojoSidekick.DojoSidekickData();
             this.tblStudentsWithMemberTypesBindingSource = new System.Windows.Forms.BindingSource(this.components);
@@ -152,6 +153,7 @@
             this.tblRankTableAdapter = new DojoSidekick.DojoSidekickDataTableAdapters.tblRankTableAdapter();
             this.tblstudentsTableAdapter = new DojoSidekick.DojoSidekickDataTableAdapters.tblstudentsTableAdapter();
             this.tblStudentsWithMemberTypesTableAdapter = new DojoSidekick.DojoSidekickDataTableAdapters.tblStudentsWithMemberTypesTableAdapter();
+            this.btnSpotify = new System.Windows.Forms.Button();
             lastPromotionLabel1 = new System.Windows.Forms.Label();
             adultsClassCountLabel = new System.Windows.Forms.Label();
             kidsClassCountLabel = new System.Windows.Forms.Label();
@@ -195,7 +197,7 @@
             // 
             adultsClassCountLabel.AutoSize = true;
             adultsClassCountLabel.Font = new System.Drawing.Font("Comic Sans MS", 15.75F);
-            adultsClassCountLabel.Location = new System.Drawing.Point(1286, 67);
+            adultsClassCountLabel.Location = new System.Drawing.Point(610, 55);
             adultsClassCountLabel.Name = "adultsClassCountLabel";
             adultsClassCountLabel.Size = new System.Drawing.Size(257, 29);
             adultsClassCountLabel.TabIndex = 136;
@@ -205,7 +207,7 @@
             // 
             kidsClassCountLabel.AutoSize = true;
             kidsClassCountLabel.Font = new System.Drawing.Font("Comic Sans MS", 15.75F);
-            kidsClassCountLabel.Location = new System.Drawing.Point(1310, 27);
+            kidsClassCountLabel.Location = new System.Drawing.Point(634, 15);
             kidsClassCountLabel.Name = "kidsClassCountLabel";
             kidsClassCountLabel.Size = new System.Drawing.Size(233, 29);
             kidsClassCountLabel.TabIndex = 137;
@@ -308,7 +310,7 @@
             this.dtpCurrentDate.DropDownAlign = System.Windows.Forms.LeftRightAlignment.Right;
             this.dtpCurrentDate.Font = new System.Drawing.Font("Arial Black", 32F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.dtpCurrentDate.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
-            this.dtpCurrentDate.Location = new System.Drawing.Point(611, 21);
+            this.dtpCurrentDate.Location = new System.Drawing.Point(9, 9);
             this.dtpCurrentDate.Margin = new System.Windows.Forms.Padding(0);
             this.dtpCurrentDate.Name = "dtpCurrentDate";
             this.dtpCurrentDate.Size = new System.Drawing.Size(460, 68);
@@ -321,7 +323,7 @@
             this.studentIDTextBox.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.studentIDTextBox.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.tblStudentsBindingSource, "StudentID", true));
             this.studentIDTextBox.Font = new System.Drawing.Font("Comic Sans MS", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.studentIDTextBox.Location = new System.Drawing.Point(2384, 213);
+            this.studentIDTextBox.Location = new System.Drawing.Point(1783, 202);
             this.studentIDTextBox.Name = "studentIDTextBox";
             this.studentIDTextBox.Size = new System.Drawing.Size(79, 19);
             this.studentIDTextBox.TabIndex = 8;
@@ -331,7 +333,7 @@
             this.lblClass.AutoSize = true;
             this.lblClass.BackColor = System.Drawing.Color.Transparent;
             this.lblClass.Font = new System.Drawing.Font("Comic Sans MS", 24F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblClass.Location = new System.Drawing.Point(1997, 258);
+            this.lblClass.Location = new System.Drawing.Point(1396, 247);
             this.lblClass.Name = "lblClass";
             this.lblClass.Size = new System.Drawing.Size(251, 45);
             this.lblClass.TabIndex = 119;
@@ -342,14 +344,14 @@
             this.dgInstructors.AllowUserToAddRows = false;
             this.dgInstructors.AllowUserToDeleteRows = false;
             this.dgInstructors.AutoSizeRowsMode = System.Windows.Forms.DataGridViewAutoSizeRowsMode.AllCells;
-            dataGridViewCellStyle13.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle13.BackColor = System.Drawing.Color.White;
-            dataGridViewCellStyle13.Font = new System.Drawing.Font("Comic Sans MS", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle13.ForeColor = System.Drawing.SystemColors.WindowText;
-            dataGridViewCellStyle13.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle13.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle13.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgInstructors.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle13;
+            dataGridViewCellStyle37.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle37.BackColor = System.Drawing.Color.White;
+            dataGridViewCellStyle37.Font = new System.Drawing.Font("Comic Sans MS", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle37.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle37.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle37.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle37.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgInstructors.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle37;
             this.dgInstructors.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgInstructors.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.InstructorStudentIDColumn,
@@ -359,26 +361,26 @@
             this.instructorKidsIcon,
             this.instructorAdultIcon,
             this.MemberType});
-            dataGridViewCellStyle14.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle14.BackColor = System.Drawing.SystemColors.Window;
-            dataGridViewCellStyle14.Font = new System.Drawing.Font("Comic Sans MS", 20.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle14.ForeColor = System.Drawing.SystemColors.ControlText;
-            dataGridViewCellStyle14.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle14.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle14.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.dgInstructors.DefaultCellStyle = dataGridViewCellStyle14;
+            dataGridViewCellStyle38.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle38.BackColor = System.Drawing.SystemColors.Window;
+            dataGridViewCellStyle38.Font = new System.Drawing.Font("Comic Sans MS", 20.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle38.ForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle38.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle38.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle38.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dgInstructors.DefaultCellStyle = dataGridViewCellStyle38;
             this.dgInstructors.EnableHeadersVisualStyles = false;
-            this.dgInstructors.Location = new System.Drawing.Point(611, 110);
+            this.dgInstructors.Location = new System.Drawing.Point(9, 98);
             this.dgInstructors.Name = "dgInstructors";
             this.dgInstructors.ReadOnly = true;
-            dataGridViewCellStyle15.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle15.BackColor = System.Drawing.SystemColors.Control;
-            dataGridViewCellStyle15.Font = new System.Drawing.Font("Comic Sans MS", 24F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle15.ForeColor = System.Drawing.SystemColors.WindowText;
-            dataGridViewCellStyle15.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle15.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle15.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgInstructors.RowHeadersDefaultCellStyle = dataGridViewCellStyle15;
+            dataGridViewCellStyle39.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle39.BackColor = System.Drawing.SystemColors.Control;
+            dataGridViewCellStyle39.Font = new System.Drawing.Font("Comic Sans MS", 24F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle39.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle39.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle39.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle39.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgInstructors.RowHeadersDefaultCellStyle = dataGridViewCellStyle39;
             this.dgInstructors.RowHeadersVisible = false;
             this.dgInstructors.RowHeadersWidth = 10;
             this.dgInstructors.RowTemplate.Height = 25;
@@ -463,14 +465,14 @@
             this.dgStudents.AllowUserToAddRows = false;
             this.dgStudents.AllowUserToDeleteRows = false;
             this.dgStudents.AutoSizeRowsMode = System.Windows.Forms.DataGridViewAutoSizeRowsMode.AllCells;
-            dataGridViewCellStyle16.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle16.BackColor = System.Drawing.SystemColors.Control;
-            dataGridViewCellStyle16.Font = new System.Drawing.Font("Comic Sans MS", 21.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle16.ForeColor = System.Drawing.SystemColors.WindowText;
-            dataGridViewCellStyle16.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle16.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle16.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgStudents.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle16;
+            dataGridViewCellStyle40.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle40.BackColor = System.Drawing.SystemColors.Control;
+            dataGridViewCellStyle40.Font = new System.Drawing.Font("Comic Sans MS", 21.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle40.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle40.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle40.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle40.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgStudents.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle40;
             this.dgStudents.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgStudents.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.StudentStudentIDColumn,
@@ -479,25 +481,25 @@
             this.studentAdultIcon,
             this.StudentKidsColumn,
             this.StudentAdultColumn});
-            dataGridViewCellStyle17.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle17.BackColor = System.Drawing.SystemColors.Window;
-            dataGridViewCellStyle17.Font = new System.Drawing.Font("Comic Sans MS", 20.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle17.ForeColor = System.Drawing.SystemColors.ControlText;
-            dataGridViewCellStyle17.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle17.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle17.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.dgStudents.DefaultCellStyle = dataGridViewCellStyle17;
-            this.dgStudents.Location = new System.Drawing.Point(1213, 110);
+            dataGridViewCellStyle41.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle41.BackColor = System.Drawing.SystemColors.Window;
+            dataGridViewCellStyle41.Font = new System.Drawing.Font("Comic Sans MS", 20.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle41.ForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle41.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle41.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle41.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dgStudents.DefaultCellStyle = dataGridViewCellStyle41;
+            this.dgStudents.Location = new System.Drawing.Point(612, 98);
             this.dgStudents.Name = "dgStudents";
             this.dgStudents.ReadOnly = true;
-            dataGridViewCellStyle18.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle18.BackColor = System.Drawing.SystemColors.Control;
-            dataGridViewCellStyle18.Font = new System.Drawing.Font("Comic Sans MS", 24F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle18.ForeColor = System.Drawing.SystemColors.WindowText;
-            dataGridViewCellStyle18.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle18.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle18.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgStudents.RowHeadersDefaultCellStyle = dataGridViewCellStyle18;
+            dataGridViewCellStyle42.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle42.BackColor = System.Drawing.SystemColors.Control;
+            dataGridViewCellStyle42.Font = new System.Drawing.Font("Comic Sans MS", 24F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle42.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle42.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle42.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle42.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgStudents.RowHeadersDefaultCellStyle = dataGridViewCellStyle42;
             this.dgStudents.RowHeadersVisible = false;
             this.dgStudents.RowHeadersWidth = 10;
             this.dgStudents.RowTemplate.Height = 25;
@@ -574,7 +576,7 @@
             this.txtStudentName.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(153)))));
             this.txtStudentName.Font = new System.Drawing.Font("Comic Sans MS", 48F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtStudentName.ForeColor = System.Drawing.SystemColors.Window;
-            this.txtStudentName.Location = new System.Drawing.Point(1809, 110);
+            this.txtStudentName.Location = new System.Drawing.Point(1208, 98);
             this.txtStudentName.Name = "txtStudentName";
             this.txtStudentName.Size = new System.Drawing.Size(675, 97);
             this.txtStudentName.TabIndex = 123;
@@ -585,7 +587,7 @@
             // 
             this.lblAdultHrs.AutoSize = true;
             this.lblAdultHrs.Font = new System.Drawing.Font("Comic Sans MS", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblAdultHrs.Location = new System.Drawing.Point(2122, 800);
+            this.lblAdultHrs.Location = new System.Drawing.Point(1521, 789);
             this.lblAdultHrs.Name = "lblAdultHrs";
             this.lblAdultHrs.Size = new System.Drawing.Size(229, 23);
             this.lblAdultHrs.TabIndex = 127;
@@ -595,7 +597,7 @@
             // txtAdultHrs
             // 
             this.txtAdultHrs.Font = new System.Drawing.Font("Comic Sans MS", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtAdultHrs.Location = new System.Drawing.Point(2364, 796);
+            this.txtAdultHrs.Location = new System.Drawing.Point(1763, 785);
             this.txtAdultHrs.Name = "txtAdultHrs";
             this.txtAdultHrs.Size = new System.Drawing.Size(44, 30);
             this.txtAdultHrs.TabIndex = 126;
@@ -607,7 +609,7 @@
             // 
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Comic Sans MS", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.Location = new System.Drawing.Point(1840, 800);
+            this.label1.Location = new System.Drawing.Point(1239, 789);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(219, 23);
             this.label1.TabIndex = 125;
@@ -617,7 +619,7 @@
             // txtKidsHrs
             // 
             this.txtKidsHrs.Font = new System.Drawing.Font("Comic Sans MS", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtKidsHrs.Location = new System.Drawing.Point(2065, 796);
+            this.txtKidsHrs.Location = new System.Drawing.Point(1464, 785);
             this.txtKidsHrs.Name = "txtKidsHrs";
             this.txtKidsHrs.Size = new System.Drawing.Size(44, 30);
             this.txtKidsHrs.TabIndex = 124;
@@ -693,7 +695,7 @@
             this.pnlStudent.Controls.Add(this.textBox3);
             this.pnlStudent.Controls.Add(this.currentRank_TextTextBox);
             this.pnlStudent.Controls.Add(lastPromotionLabel1);
-            this.pnlStudent.Location = new System.Drawing.Point(1809, 392);
+            this.pnlStudent.Location = new System.Drawing.Point(1208, 381);
             this.pnlStudent.Name = "pnlStudent";
             this.pnlStudent.Size = new System.Drawing.Size(654, 302);
             this.pnlStudent.TabIndex = 136;
@@ -778,33 +780,33 @@
             // 
             // dgClassesToday
             // 
-            dataGridViewCellStyle19.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle19.BackColor = System.Drawing.SystemColors.Control;
-            dataGridViewCellStyle19.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle19.ForeColor = System.Drawing.SystemColors.WindowText;
-            dataGridViewCellStyle19.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle19.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle19.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgClassesToday.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle19;
+            dataGridViewCellStyle43.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle43.BackColor = System.Drawing.SystemColors.Control;
+            dataGridViewCellStyle43.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle43.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle43.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle43.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle43.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgClassesToday.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle43;
             this.dgClassesToday.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridViewCellStyle20.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle20.BackColor = System.Drawing.SystemColors.Window;
-            dataGridViewCellStyle20.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle20.ForeColor = System.Drawing.SystemColors.ControlText;
-            dataGridViewCellStyle20.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle20.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle20.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.dgClassesToday.DefaultCellStyle = dataGridViewCellStyle20;
-            this.dgClassesToday.Location = new System.Drawing.Point(1895, 868);
+            dataGridViewCellStyle44.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle44.BackColor = System.Drawing.SystemColors.Window;
+            dataGridViewCellStyle44.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle44.ForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle44.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle44.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle44.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dgClassesToday.DefaultCellStyle = dataGridViewCellStyle44;
+            this.dgClassesToday.Location = new System.Drawing.Point(1293, 856);
             this.dgClassesToday.Name = "dgClassesToday";
-            dataGridViewCellStyle21.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle21.BackColor = System.Drawing.SystemColors.Control;
-            dataGridViewCellStyle21.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle21.ForeColor = System.Drawing.SystemColors.WindowText;
-            dataGridViewCellStyle21.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle21.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle21.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgClassesToday.RowHeadersDefaultCellStyle = dataGridViewCellStyle21;
+            dataGridViewCellStyle45.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle45.BackColor = System.Drawing.SystemColors.Control;
+            dataGridViewCellStyle45.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle45.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle45.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle45.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle45.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgClassesToday.RowHeadersDefaultCellStyle = dataGridViewCellStyle45;
             this.dgClassesToday.RowHeadersWidth = 62;
             this.dgClassesToday.Size = new System.Drawing.Size(544, 126);
             this.dgClassesToday.TabIndex = 222;
@@ -814,7 +816,7 @@
             // 
             this.adultsClassCountTextBox.BackColor = System.Drawing.SystemColors.Control;
             this.adultsClassCountTextBox.Font = new System.Drawing.Font("Comic Sans MS", 15.75F);
-            this.adultsClassCountTextBox.Location = new System.Drawing.Point(1558, 67);
+            this.adultsClassCountTextBox.Location = new System.Drawing.Point(882, 55);
             this.adultsClassCountTextBox.Name = "adultsClassCountTextBox";
             this.adultsClassCountTextBox.Size = new System.Drawing.Size(50, 37);
             this.adultsClassCountTextBox.TabIndex = 137;
@@ -824,7 +826,7 @@
             // 
             this.kidsClassCountTextBox.BackColor = System.Drawing.SystemColors.Control;
             this.kidsClassCountTextBox.Font = new System.Drawing.Font("Comic Sans MS", 15.75F);
-            this.kidsClassCountTextBox.Location = new System.Drawing.Point(1558, 28);
+            this.kidsClassCountTextBox.Location = new System.Drawing.Point(882, 16);
             this.kidsClassCountTextBox.Name = "kidsClassCountTextBox";
             this.kidsClassCountTextBox.Size = new System.Drawing.Size(50, 37);
             this.kidsClassCountTextBox.TabIndex = 138;
@@ -836,14 +838,14 @@
             this.dgVisitors.AllowUserToAddRows = false;
             this.dgVisitors.AllowUserToDeleteRows = false;
             this.dgVisitors.AutoSizeRowsMode = System.Windows.Forms.DataGridViewAutoSizeRowsMode.AllCells;
-            dataGridViewCellStyle22.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle22.BackColor = System.Drawing.SystemColors.Control;
-            dataGridViewCellStyle22.Font = new System.Drawing.Font("Comic Sans MS", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle22.ForeColor = System.Drawing.SystemColors.WindowText;
-            dataGridViewCellStyle22.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle22.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle22.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgVisitors.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle22;
+            dataGridViewCellStyle46.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle46.BackColor = System.Drawing.SystemColors.Control;
+            dataGridViewCellStyle46.Font = new System.Drawing.Font("Comic Sans MS", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle46.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle46.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle46.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle46.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgVisitors.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle46;
             this.dgVisitors.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgVisitors.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.VisitorStudentIDColumn,
@@ -852,25 +854,25 @@
             this.visitorAdultIcon,
             this.VisitorKidsColumn,
             this.VisitorAdultColumn});
-            dataGridViewCellStyle23.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle23.BackColor = System.Drawing.SystemColors.Window;
-            dataGridViewCellStyle23.Font = new System.Drawing.Font("Comic Sans MS", 20.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle23.ForeColor = System.Drawing.SystemColors.ControlText;
-            dataGridViewCellStyle23.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle23.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle23.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.dgVisitors.DefaultCellStyle = dataGridViewCellStyle23;
-            this.dgVisitors.Location = new System.Drawing.Point(611, 646);
+            dataGridViewCellStyle47.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle47.BackColor = System.Drawing.SystemColors.Window;
+            dataGridViewCellStyle47.Font = new System.Drawing.Font("Comic Sans MS", 20.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle47.ForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle47.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle47.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle47.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dgVisitors.DefaultCellStyle = dataGridViewCellStyle47;
+            this.dgVisitors.Location = new System.Drawing.Point(9, 635);
             this.dgVisitors.Name = "dgVisitors";
             this.dgVisitors.ReadOnly = true;
-            dataGridViewCellStyle24.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle24.BackColor = System.Drawing.SystemColors.Control;
-            dataGridViewCellStyle24.Font = new System.Drawing.Font("Comic Sans MS", 24F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle24.ForeColor = System.Drawing.SystemColors.WindowText;
-            dataGridViewCellStyle24.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle24.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle24.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgVisitors.RowHeadersDefaultCellStyle = dataGridViewCellStyle24;
+            dataGridViewCellStyle48.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle48.BackColor = System.Drawing.SystemColors.Control;
+            dataGridViewCellStyle48.Font = new System.Drawing.Font("Comic Sans MS", 24F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle48.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle48.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle48.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle48.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgVisitors.RowHeadersDefaultCellStyle = dataGridViewCellStyle48;
             this.dgVisitors.RowHeadersVisible = false;
             this.dgVisitors.RowHeadersWidth = 10;
             this.dgVisitors.RowTemplate.Height = 25;
@@ -971,7 +973,7 @@
             this.cbxAutoUpdate.AutoSize = true;
             this.cbxAutoUpdate.Checked = true;
             this.cbxAutoUpdate.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.cbxAutoUpdate.Location = new System.Drawing.Point(611, 92);
+            this.cbxAutoUpdate.Location = new System.Drawing.Point(9, 81);
             this.cbxAutoUpdate.Name = "cbxAutoUpdate";
             this.cbxAutoUpdate.Size = new System.Drawing.Size(255, 17);
             this.cbxAutoUpdate.TabIndex = 144;
@@ -980,7 +982,7 @@
             // 
             // btnRefreshClassDate
             // 
-            this.btnRefreshClassDate.Location = new System.Drawing.Point(2409, 900);
+            this.btnRefreshClassDate.Location = new System.Drawing.Point(1808, 889);
             this.btnRefreshClassDate.Name = "btnRefreshClassDate";
             this.btnRefreshClassDate.Size = new System.Drawing.Size(75, 76);
             this.btnRefreshClassDate.TabIndex = 145;
@@ -994,7 +996,7 @@
             this.btnVisitor.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnVisitor.Image = global::DojoSidekick.Properties.Resources._4_4;
             this.btnVisitor.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.btnVisitor.Location = new System.Drawing.Point(2305, 714);
+            this.btnVisitor.Location = new System.Drawing.Point(1704, 702);
             this.btnVisitor.Name = "btnVisitor";
             this.btnVisitor.Size = new System.Drawing.Size(97, 76);
             this.btnVisitor.TabIndex = 140;
@@ -1009,7 +1011,7 @@
             this.btnEditStudent.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnEditStudent.Image = global::DojoSidekick.Properties.Resources.addedit;
             this.btnEditStudent.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.btnEditStudent.Location = new System.Drawing.Point(2187, 714);
+            this.btnEditStudent.Location = new System.Drawing.Point(1585, 702);
             this.btnEditStudent.Name = "btnEditStudent";
             this.btnEditStudent.Size = new System.Drawing.Size(97, 76);
             this.btnEditStudent.TabIndex = 140;
@@ -1026,7 +1028,7 @@
             this.btnClearClass.ForeColor = System.Drawing.SystemColors.ControlText;
             this.btnClearClass.Image = global::DojoSidekick.Properties.Resources.edit_clear;
             this.btnClearClass.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.btnClearClass.Location = new System.Drawing.Point(1906, 714);
+            this.btnClearClass.Location = new System.Drawing.Point(1305, 702);
             this.btnClearClass.Name = "btnClearClass";
             this.btnClearClass.Size = new System.Drawing.Size(97, 76);
             this.btnClearClass.TabIndex = 139;
@@ -1042,7 +1044,7 @@
             this.btnExit.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnExit.Image = global::DojoSidekick.Properties.Resources.Close___48x48;
             this.btnExit.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.btnExit.Location = new System.Drawing.Point(2350, 8);
+            this.btnExit.Location = new System.Drawing.Point(1749, -4);
             this.btnExit.Name = "btnExit";
             this.btnExit.Size = new System.Drawing.Size(113, 88);
             this.btnExit.TabIndex = 2;
@@ -1055,7 +1057,7 @@
             // 
             this.picAdultCheck.BackColor = System.Drawing.Color.Transparent;
             this.picAdultCheck.Image = global::DojoSidekick.Properties.Resources.martial_arts_2;
-            this.picAdultCheck.Location = new System.Drawing.Point(2147, 298);
+            this.picAdultCheck.Location = new System.Drawing.Point(1545, 286);
             this.picAdultCheck.Name = "picAdultCheck";
             this.picAdultCheck.Size = new System.Drawing.Size(92, 92);
             this.picAdultCheck.TabIndex = 7;
@@ -1066,7 +1068,7 @@
             // 
             this.picAdultX.BackColor = System.Drawing.Color.Transparent;
             this.picAdultX.Image = global::DojoSidekick.Properties.Resources.Delete_h;
-            this.picAdultX.Location = new System.Drawing.Point(2148, 317);
+            this.picAdultX.Location = new System.Drawing.Point(1547, 306);
             this.picAdultX.Name = "picAdultX";
             this.picAdultX.Size = new System.Drawing.Size(61, 62);
             this.picAdultX.TabIndex = 6;
@@ -1078,7 +1080,7 @@
             this.picKidsCheck.BackColor = System.Drawing.Color.Transparent;
             this.picKidsCheck.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.picKidsCheck.Image = global::DojoSidekick.Properties.Resources.martial_arts_2;
-            this.picKidsCheck.Location = new System.Drawing.Point(1993, 301);
+            this.picKidsCheck.Location = new System.Drawing.Point(1392, 290);
             this.picKidsCheck.Name = "picKidsCheck";
             this.picKidsCheck.Size = new System.Drawing.Size(95, 92);
             this.picKidsCheck.TabIndex = 7;
@@ -1089,7 +1091,7 @@
             // 
             this.picKidsX.BackColor = System.Drawing.Color.Transparent;
             this.picKidsX.Image = global::DojoSidekick.Properties.Resources.Delete_h;
-            this.picKidsX.Location = new System.Drawing.Point(2002, 321);
+            this.picKidsX.Location = new System.Drawing.Point(1401, 310);
             this.picKidsX.Name = "picKidsX";
             this.picKidsX.Size = new System.Drawing.Size(61, 62);
             this.picKidsX.TabIndex = 6;
@@ -1101,7 +1103,7 @@
             this.btnToday.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnToday.Image = global::DojoSidekick.Properties.Resources.calendar;
             this.btnToday.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.btnToday.Location = new System.Drawing.Point(1099, 22);
+            this.btnToday.Location = new System.Drawing.Point(497, 11);
             this.btnToday.Name = "btnToday";
             this.btnToday.Size = new System.Drawing.Size(99, 68);
             this.btnToday.TabIndex = 4;
@@ -1114,7 +1116,7 @@
             // txtStudentUID
             // 
             this.txtStudentUID.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.tblStudentsBindingSource, "StudentUID", true));
-            this.txtStudentUID.Location = new System.Drawing.Point(1515, 674);
+            this.txtStudentUID.Location = new System.Drawing.Point(913, 663);
             this.txtStudentUID.Name = "txtStudentUID";
             this.txtStudentUID.Size = new System.Drawing.Size(10, 20);
             this.txtStudentUID.TabIndex = 146;
@@ -1123,7 +1125,7 @@
             // 
             this.lblTime.AutoSize = true;
             this.lblTime.Font = new System.Drawing.Font("Arial Black", 85F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblTime.Location = new System.Drawing.Point(1923, -22);
+            this.lblTime.Location = new System.Drawing.Point(1321, -33);
             this.lblTime.Name = "lblTime";
             this.lblTime.Size = new System.Drawing.Size(409, 160);
             this.lblTime.TabIndex = 147;
@@ -1134,7 +1136,7 @@
             this.txtNextPmtDateMain.BackColor = System.Drawing.SystemColors.GradientInactiveCaption;
             this.txtNextPmtDateMain.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.txtNextPmtDateMain.Font = new System.Drawing.Font("Comic Sans MS", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtNextPmtDateMain.Location = new System.Drawing.Point(2037, 798);
+            this.txtNextPmtDateMain.Location = new System.Drawing.Point(1436, 787);
             this.txtNextPmtDateMain.Name = "txtNextPmtDateMain";
             this.txtNextPmtDateMain.Size = new System.Drawing.Size(37, 30);
             this.txtNextPmtDateMain.TabIndex = 143;
@@ -1145,7 +1147,7 @@
             this.btnAttendance.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F);
             this.btnAttendance.Image = global::DojoSidekick.Properties.Resources.Attendance;
             this.btnAttendance.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.btnAttendance.Location = new System.Drawing.Point(2040, 714);
+            this.btnAttendance.Location = new System.Drawing.Point(1439, 702);
             this.btnAttendance.Name = "btnAttendance";
             this.btnAttendance.Size = new System.Drawing.Size(123, 76);
             this.btnAttendance.TabIndex = 140;
@@ -1159,7 +1161,7 @@
             this.lblKidsPct.AutoSize = true;
             this.lblKidsPct.BackColor = System.Drawing.Color.Transparent;
             this.lblKidsPct.Font = new System.Drawing.Font("Comic Sans MS", 24F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblKidsPct.Location = new System.Drawing.Point(1887, 317);
+            this.lblKidsPct.Location = new System.Drawing.Point(1285, 306);
             this.lblKidsPct.Name = "lblKidsPct";
             this.lblKidsPct.Size = new System.Drawing.Size(100, 45);
             this.lblKidsPct.TabIndex = 212;
@@ -1170,7 +1172,7 @@
             this.lblAdultPct.AutoSize = true;
             this.lblAdultPct.BackColor = System.Drawing.Color.Transparent;
             this.lblAdultPct.Font = new System.Drawing.Font("Comic Sans MS", 24F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblAdultPct.Location = new System.Drawing.Point(2250, 317);
+            this.lblAdultPct.Location = new System.Drawing.Point(1649, 306);
             this.lblAdultPct.Name = "lblAdultPct";
             this.lblAdultPct.Size = new System.Drawing.Size(100, 45);
             this.lblAdultPct.TabIndex = 213;
@@ -1179,7 +1181,7 @@
             // btnStudentUP
             // 
             this.btnStudentUP.Image = global::DojoSidekick.Properties.Resources.arrow_up_green;
-            this.btnStudentUP.Location = new System.Drawing.Point(1326, 115);
+            this.btnStudentUP.Location = new System.Drawing.Point(725, 104);
             this.btnStudentUP.Name = "btnStudentUP";
             this.btnStudentUP.Size = new System.Drawing.Size(25, 24);
             this.btnStudentUP.TabIndex = 217;
@@ -1191,7 +1193,7 @@
             // btnStudentDown
             // 
             this.btnStudentDown.Image = global::DojoSidekick.Properties.Resources.arrow_down_green;
-            this.btnStudentDown.Location = new System.Drawing.Point(1364, 115);
+            this.btnStudentDown.Location = new System.Drawing.Point(763, 104);
             this.btnStudentDown.Name = "btnStudentDown";
             this.btnStudentDown.Size = new System.Drawing.Size(28, 26);
             this.btnStudentDown.TabIndex = 216;
@@ -1204,7 +1206,7 @@
             // 
             this.btnNewVisitor.Image = global::DojoSidekick.Properties.Resources.Add_32;
             this.btnNewVisitor.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.btnNewVisitor.Location = new System.Drawing.Point(611, 645);
+            this.btnNewVisitor.Location = new System.Drawing.Point(117, 633);
             this.btnNewVisitor.Name = "btnNewVisitor";
             this.btnNewVisitor.Size = new System.Drawing.Size(55, 48);
             this.btnNewVisitor.TabIndex = 220;
@@ -1217,7 +1219,7 @@
             this.ckbxAutoClearInactiveStudents.AutoSize = true;
             this.ckbxAutoClearInactiveStudents.Checked = true;
             this.ckbxAutoClearInactiveStudents.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.ckbxAutoClearInactiveStudents.Location = new System.Drawing.Point(892, 92);
+            this.ckbxAutoClearInactiveStudents.Location = new System.Drawing.Point(291, 81);
             this.ckbxAutoClearInactiveStudents.Name = "ckbxAutoClearInactiveStudents";
             this.ckbxAutoClearInactiveStudents.Size = new System.Drawing.Size(160, 17);
             this.ckbxAutoClearInactiveStudents.TabIndex = 221;
@@ -1227,7 +1229,7 @@
             // lblCurrentWeekday
             // 
             this.lblCurrentWeekday.AutoSize = true;
-            this.lblCurrentWeekday.Location = new System.Drawing.Point(1116, 96);
+            this.lblCurrentWeekday.Location = new System.Drawing.Point(515, 85);
             this.lblCurrentWeekday.Name = "lblCurrentWeekday";
             this.lblCurrentWeekday.Size = new System.Drawing.Size(35, 13);
             this.lblCurrentWeekday.TabIndex = 223;
@@ -1241,7 +1243,7 @@
             this.pnlPrepay.Controls.Add(this.dgPrepay);
             this.pnlPrepay.Controls.Add(this.lblTimerCheck);
             this.pnlPrepay.Controls.Add(this.lblStatus);
-            this.pnlPrepay.Location = new System.Drawing.Point(811, 213);
+            this.pnlPrepay.Location = new System.Drawing.Point(209, 202);
             this.pnlPrepay.Name = "pnlPrepay";
             this.pnlPrepay.Size = new System.Drawing.Size(1391, 635);
             this.pnlPrepay.TabIndex = 226;
@@ -1273,7 +1275,7 @@
             // btnSlideshow
             // 
             this.btnSlideshow.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnSlideshow.Location = new System.Drawing.Point(1640, 28);
+            this.btnSlideshow.Location = new System.Drawing.Point(968, 23);
             this.btnSlideshow.Name = "btnSlideshow";
             this.btnSlideshow.Size = new System.Drawing.Size(95, 58);
             this.btnSlideshow.TabIndex = 230;
@@ -1283,7 +1285,7 @@
             // 
             // btnMoveWindow
             // 
-            this.btnMoveWindow.Location = new System.Drawing.Point(1854, 28);
+            this.btnMoveWindow.Location = new System.Drawing.Point(1348, 19);
             this.btnMoveWindow.Name = "btnMoveWindow";
             this.btnMoveWindow.Size = new System.Drawing.Size(76, 58);
             this.btnMoveWindow.TabIndex = 230;
@@ -1295,6 +1297,7 @@
             // pnlTimer
             // 
             this.pnlTimer.BackColor = System.Drawing.Color.Gold;
+            this.pnlTimer.Controls.Add(this.btnSpotify);
             this.pnlTimer.Controls.Add(this.btnClose);
             this.pnlTimer.Controls.Add(this.btn2Bells);
             this.pnlTimer.Controls.Add(this.btnPlayChime);
@@ -1309,10 +1312,10 @@
             this.pnlTimer.Controls.Add(this.lblTime1);
             this.pnlTimer.Controls.Add(this.lstRest);
             this.pnlTimer.Controls.Add(this.lstTime);
-            this.pnlTimer.Location = new System.Drawing.Point(611, 11);
+            this.pnlTimer.Location = new System.Drawing.Point(2, -4);
             this.pnlTimer.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.pnlTimer.Name = "pnlTimer";
-            this.pnlTimer.Size = new System.Drawing.Size(1873, 966);
+            this.pnlTimer.Size = new System.Drawing.Size(1881, 1020);
             this.pnlTimer.TabIndex = 231;
             this.pnlTimer.Visible = false;
             // 
@@ -1320,7 +1323,7 @@
             // 
             this.btnClose.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.btnClose.Image = global::DojoSidekick.Properties.Resources.Close___48x48;
-            this.btnClose.Location = new System.Drawing.Point(1782, 12);
+            this.btnClose.Location = new System.Drawing.Point(1790, 12);
             this.btnClose.Name = "btnClose";
             this.btnClose.Size = new System.Drawing.Size(80, 72);
             this.btnClose.TabIndex = 20;
@@ -1365,11 +1368,11 @@
             // label11
             // 
             this.label11.AutoSize = true;
-            this.label11.Font = new System.Drawing.Font("Arial Black", 45F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label11.Location = new System.Drawing.Point(1092, 35);
+            this.label11.Font = new System.Drawing.Font("Arial Black", 75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label11.Location = new System.Drawing.Point(928, 18);
             this.label11.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label11.Name = "label11";
-            this.label11.Size = new System.Drawing.Size(452, 85);
+            this.label11.Size = new System.Drawing.Size(752, 141);
             this.label11.TabIndex = 4;
             this.label11.Text = "Round Timer";
             // 
@@ -1488,7 +1491,7 @@
             this.lstRest.Location = new System.Drawing.Point(202, 109);
             this.lstRest.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.lstRest.Name = "lstRest";
-            this.lstRest.Size = new System.Drawing.Size(152, 734);
+            this.lstRest.Size = new System.Drawing.Size(152, 661);
             this.lstRest.TabIndex = 0;
             this.lstRest.SelectedIndexChanged += new System.EventHandler(this.lstRest_SelectedIndexChanged);
             // 
@@ -1511,14 +1514,14 @@
             this.lstTime.Location = new System.Drawing.Point(23, 109);
             this.lstTime.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.lstTime.Name = "lstTime";
-            this.lstTime.Size = new System.Drawing.Size(152, 734);
+            this.lstTime.Size = new System.Drawing.Size(152, 661);
             this.lstTime.TabIndex = 0;
             this.lstTime.SelectedIndexChanged += new System.EventHandler(this.lstTime_SelectedIndexChanged);
             // 
             // btnTimer
             // 
             this.btnTimer.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnTimer.Location = new System.Drawing.Point(1742, 28);
+            this.btnTimer.Location = new System.Drawing.Point(1070, 23);
             this.btnTimer.Name = "btnTimer";
             this.btnTimer.Size = new System.Drawing.Size(75, 58);
             this.btnTimer.TabIndex = 232;
@@ -1531,6 +1534,19 @@
             this.tmrRounds.Enabled = true;
             this.tmrRounds.Interval = 1000;
             this.tmrRounds.Tick += new System.EventHandler(this.tmrRounds_Tick);
+            // 
+            // cbxOpenSpotify
+            // 
+            this.cbxOpenSpotify.AutoSize = true;
+            this.cbxOpenSpotify.Checked = true;
+            this.cbxOpenSpotify.CheckState = System.Windows.Forms.CheckState.Checked;
+            this.cbxOpenSpotify.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.cbxOpenSpotify.Location = new System.Drawing.Point(1165, 42);
+            this.cbxOpenSpotify.Name = "cbxOpenSpotify";
+            this.cbxOpenSpotify.Size = new System.Drawing.Size(137, 28);
+            this.cbxOpenSpotify.TabIndex = 233;
+            this.cbxOpenSpotify.Text = "Open Spotify";
+            this.cbxOpenSpotify.UseVisualStyleBackColor = true;
             // 
             // tblStudentsBindingSource
             // 
@@ -1573,6 +1589,16 @@
             // 
             this.tblStudentsWithMemberTypesTableAdapter.ClearBeforeFill = true;
             // 
+            // btnSpotify
+            // 
+            this.btnSpotify.Location = new System.Drawing.Point(1234, 810);
+            this.btnSpotify.Name = "btnSpotify";
+            this.btnSpotify.Size = new System.Drawing.Size(80, 66);
+            this.btnSpotify.TabIndex = 21;
+            this.btnSpotify.Text = "Spotify";
+            this.btnSpotify.UseVisualStyleBackColor = true;
+            this.btnSpotify.Click += new System.EventHandler(this.btnSpotify_Click);
+            // 
             // frmSignIn2
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -1580,8 +1606,9 @@
             this.AutoScroll = true;
             this.BackColor = System.Drawing.SystemColors.GradientInactiveCaption;
             this.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
-            this.ClientSize = new System.Drawing.Size(1293, 690);
+            this.ClientSize = new System.Drawing.Size(2895, 1544);
             this.Controls.Add(this.pnlTimer);
+            this.Controls.Add(this.cbxOpenSpotify);
             this.Controls.Add(this.btnTimer);
             this.Controls.Add(this.btnMoveWindow);
             this.Controls.Add(this.btnSlideshow);
@@ -1770,5 +1797,7 @@
         private System.Windows.Forms.Button btnPlayChime;
         private System.Windows.Forms.Button btn2Bells;
         private System.Windows.Forms.Button btnClose;
+        private System.Windows.Forms.CheckBox cbxOpenSpotify;
+        private System.Windows.Forms.Button btnSpotify;
     }
 }

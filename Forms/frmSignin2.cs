@@ -21,6 +21,9 @@ namespace DojoSidekick
         [DllImport("user32.dll")]
         public static extern int SendMessage(IntPtr hWnd, uint Msg, int wParam, int lParam);
 
+        [DllImport("user32.dll")]
+        private static extern bool SetForegroundWindow(IntPtr hWnd);
+
         public const int WM_SYSCOMMAND = 0x0112;
         public const int SC_CLOSE = 0xF060;
         
@@ -28,6 +31,7 @@ namespace DojoSidekick
         public SoundPlayer restChimePlayer  = new SoundPlayer();
         public string roundChimeLocation    = "";
         public string restChimeLocation     = "";
+        public string appPath = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData); 
         public TimeSpan ts;
 
         const UInt32 WM_CLOSE = 0x0010;
@@ -68,6 +72,8 @@ namespace DojoSidekick
             lblAdultPct.Visible = false;
             lblKidsPct.Visible = false;
 
+            lstRest.SelectedIndex = 0;
+            lstTime.SelectedIndex = 3;
 
         }
 
@@ -1017,17 +1023,29 @@ namespace DojoSidekick
 
         private void btnTimer_Click_1(object sender, EventArgs e)
         {
+            try
+            {
+                if (cbxOpenSpotify.Checked)
+                {
+                    Process p = new Process();
+                    // p.StartInfo.FileName = "C:\\Users\\TheLebanonDojo\\AppData\\Roaming\\Spotify\\Spotify.exe";                
+                    p.StartInfo.FileName = appPath + "\\Spotify\\Spotify.exe";
+                    p.Start();
+                }
+            }
+            catch { }
+
             if (pnlTimer.Visible == false)
             {
                 pnlTimer.Visible = true;
-                IntPtr hWnd = FindWindow(null, "Timer");
+                IntPtr hWnd = FindWindow(null, "Round Timer");
 
                 if (hWnd == IntPtr.Zero)    // If window is not found, then open it
                 {
                     frmRoundTimerDisplay frmRoundTimer = new frmRoundTimerDisplay();
                     frmRoundTimer.Show();
-                    frmRoundTimer.Location = new Point(0, 0);
-                    frmRoundTimer.WindowState = FormWindowState.Normal;
+                    frmRoundTimer.Location = new Point(-3840, 0);
+                    frmRoundTimer.WindowState = FormWindowState.Maximized;
                 }
                 
             }
@@ -1146,6 +1164,23 @@ namespace DojoSidekick
             appGlobals.roundMode = 0;
             tmrRounds.Stop();
 
+            IntPtr hWnd = FindWindow(null, "Round Timer");
+            if (hWnd != IntPtr.Zero)    // If window is found, then close it
+                SendMessage(hWnd, WM_CLOSE, 0, 0);
+           
+
+        }
+
+        private void btnSpotify_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                Process p = new Process();
+                // p.StartInfo.FileName = "C:\\Users\\TheLebanonDojo\\AppData\\Roaming\\Spotify\\Spotify.exe";                
+                p.StartInfo.FileName = appPath + "\\Roaming\\Spotify\\Spotify.exe";
+                p.Start();
+            }
+            catch { }
         }
     }
 }

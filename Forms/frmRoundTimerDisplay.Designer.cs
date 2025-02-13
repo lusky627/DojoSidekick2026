@@ -36,10 +36,11 @@
             // lblCountdown
             // 
             this.lblCountdown.AutoSize = true;
-            this.lblCountdown.Font = new System.Drawing.Font("Arial Black", 300F, System.Drawing.FontStyle.Bold);
-            this.lblCountdown.Location = new System.Drawing.Point(25, 26);
+            this.lblCountdown.Font = new System.Drawing.Font("Arial Black", 800F, System.Drawing.FontStyle.Bold);
+            this.lblCountdown.ForeColor = System.Drawing.Color.Yellow;
+            this.lblCountdown.Location = new System.Drawing.Point(375, 212);
             this.lblCountdown.Name = "lblCountdown";
-            this.lblCountdown.Size = new System.Drawing.Size(1169, 564);
+            this.lblCountdown.Size = new System.Drawing.Size(3118, 1504);
             this.lblCountdown.TabIndex = 6;
             this.lblCountdown.Text = "1:30";
             this.lblCountdown.Click += new System.EventHandler(this.lblCountdown_Click);
@@ -47,17 +48,17 @@
             // timer1
             // 
             this.timer1.Enabled = true;
-            this.timer1.Interval = 500;
             this.timer1.Tick += new System.EventHandler(this.timer1_Tick);
             // 
             // frmRoundTimerDisplay
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1217, 626);
+            this.BackColor = System.Drawing.Color.DarkBlue;
+            this.ClientSize = new System.Drawing.Size(3824, 2121);
             this.Controls.Add(this.lblCountdown);
             this.Name = "frmRoundTimerDisplay";
-            this.Text = "frmRoundTimerDisplay";
+            this.Text = "Round Timer";
             this.ResumeLayout(false);
             this.PerformLayout();
 
