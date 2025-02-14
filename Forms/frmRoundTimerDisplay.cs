@@ -25,13 +25,9 @@ namespace DojoSidekick.Forms
         }
 
         private void timer1_Tick(object sender, EventArgs e)
-        {
-                        
+        {            
                 ts = TimeSpan.FromSeconds(appGlobals.countdown);
                 lblCountdown.Text = ts.ToString(@"m\:ss");
-               
-
-
         }
     }
 }

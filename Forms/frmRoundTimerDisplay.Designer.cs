@@ -48,6 +48,7 @@
             // timer1
             // 
             this.timer1.Enabled = true;
+            this.timer1.Interval = 1000;
             this.timer1.Tick += new System.EventHandler(this.timer1_Tick);
             // 
             // frmRoundTimerDisplay
@@ -55,7 +56,7 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.DarkBlue;
-            this.ClientSize = new System.Drawing.Size(3824, 2121);
+            this.ClientSize = new System.Drawing.Size(1924, 1061);
             this.Controls.Add(this.lblCountdown);
             this.Name = "frmRoundTimerDisplay";
             this.Text = "Round Timer";
