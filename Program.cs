@@ -27,6 +27,7 @@ namespace DojoSidekick
         //public static MailAddress[] emailRecipients = [];
         public static int countdown = 90;
         public static int roundMode = 0; // 0= stopped, 1=running, 2 = resting
+        public static string roundStatus = "";
 
     }
 

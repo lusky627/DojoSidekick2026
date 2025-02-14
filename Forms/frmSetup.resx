@@ -118,7 +118,11 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="richTextBox1.Text" xml:space="preserve">
-    <value>Feb 13, 2025 v4.0.18
+    <value>Feb 14, 2025 v4.0.19
+ - Added colors to timer feature
+ - Fixed bug in timer feature
+
+Feb 13, 2025 v4.0.18
  - Added Slideshow feature
  - Added Timer feature
  - Added Spotify feature

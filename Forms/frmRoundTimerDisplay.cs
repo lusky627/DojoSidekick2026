@@ -25,9 +25,31 @@ namespace DojoSidekick.Forms
         }
 
         private void timer1_Tick(object sender, EventArgs e)
-        {            
-                ts = TimeSpan.FromSeconds(appGlobals.countdown);
-                lblCountdown.Text = ts.ToString(@"m\:ss");
+        {
+      
+            switch (appGlobals.roundMode)
+            {
+                case -1:
+                    this.BackColor = Color.Black;                    
+                   break;
+                case 0:
+                    this.BackColor = Color.Red;
+                    break;
+                case 1:
+                    this.BackColor = Color.Green;
+                    break;
+                case 2:
+                    this.BackColor = Color.Red;
+                    break;
+                default:
+                    this.BackColor = Color.Blue;
+                    break;
+            }
+
+            ts = TimeSpan.FromSeconds(appGlobals.countdown);
+            lblCountdown.Text = ts.ToString(@"m\:ss");
+            lblStatus.Text = appGlobals.roundStatus;
+            lblRoundMode.Text = appGlobals.roundMode.ToString();
         }
     }
 }

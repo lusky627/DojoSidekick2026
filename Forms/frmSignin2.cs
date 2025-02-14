@@ -1067,9 +1067,13 @@ namespace DojoSidekick
         private void tmrRounds_Tick(object sender, EventArgs e)
         {
             lblRoundMode.Text = appGlobals.roundMode.ToString();
+
             // 0= stopped, 1=running, 2 = resting
             if (appGlobals.roundMode == -1)
             {
+                appGlobals.roundStatus = "Starting...";
+                lblCountdown.BackColor = Color.Black;
+                lblStatusIndicator.BackColor = Color.Black;
                 appGlobals.countdown = appGlobals.countdown - 1;
                 ts = TimeSpan.FromSeconds(appGlobals.countdown);
                 lblCountdown.Text = ts.ToString(@"m\:ss");
@@ -1086,6 +1090,9 @@ namespace DojoSidekick
             }
             else if (appGlobals.roundMode == 1)
             {
+                lblCountdown.BackColor = Color.Green;
+                lblStatusIndicator.BackColor = Color.Green;
+                appGlobals.roundStatus = "Active";
                 appGlobals.countdown = appGlobals.countdown - 1;
                 ts = TimeSpan.FromSeconds(appGlobals.countdown);
                 lblCountdown.Text = ts.ToString(@"m\:ss");
@@ -1101,6 +1108,9 @@ namespace DojoSidekick
             }
             else if (appGlobals.roundMode == 2)
             {
+                appGlobals.roundStatus = "Rest";
+                lblCountdown.BackColor = Color.Red;
+                lblStatusIndicator.BackColor = Color.Red;
                 appGlobals.countdown = appGlobals.countdown - 1;
                 ts = TimeSpan.FromSeconds(appGlobals.countdown);
                 lblCountdown.Text = ts.ToString(@"m\:ss");
@@ -1118,8 +1128,13 @@ namespace DojoSidekick
 
                 
             }
-
-            
+            else
+            {
+                lblCountdown.BackColor = Color.Blue;
+                lblStatusIndicator.BackColor = Color.Blue;
+                appGlobals.roundStatus = "Ready";
+            }
+            lblStatusIndicator.Text = appGlobals.roundStatus;
         }
 
         private void btnPlayChime_Click(object sender, EventArgs e)
@@ -1180,7 +1195,7 @@ namespace DojoSidekick
             ts = TimeSpan.FromSeconds(appGlobals.countdown);
             lblCountdown.Text = ts.ToString(@"m\:ss");
             tmrRounds.Stop();
-            btnPause.Visible = false;
+            btnResume.Visible = false;
         }
 
         private void lstRest_SelectedIndexChanged(object sender, EventArgs e)
