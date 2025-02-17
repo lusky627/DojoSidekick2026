@@ -9,25 +9,83 @@ using System.Net;
 using System.Diagnostics;
 using System.Data.SqlClient;
 using Microsoft.VisualBasic;
+using Microsoft.ReportingServices.ReportProcessing.OnDemandReportObjectModel;
 
 namespace DojoSidekick
 {
     public partial class frmSetup : Form
     {
+        public Dictionary<string, string> setupDataDict = new Dictionary<string, string>();
+       
+
         public frmSetup()
         {
             InitializeComponent();
         }
+
+
         private void frmSetup_Load(object sender, EventArgs e)
         {
             lblBaseDirectory.Text = System.AppDomain.CurrentDomain.BaseDirectory;
             lblExecutablePath.Text = System.IO.Path.GetDirectoryName(System.Reflection.Assembly.GetExecutingAssembly().Location);
             btnListLocalBackups_Click(sender, e);
             //lblConnectionString.Text = System.Configuration.ConfigurationManager.ConnectionStrings["DojoSidekick.Properties.Settings.dbLebanonDojoConnectionStringLocal"].ConnectionString;
-            setSlideshowConfig();
+            loadAllSetup();
+            getScreenInfo();
+            loadSetupGrid();
+
+        }
+        private void loadSetupGrid()
+        {
+            
+
+            SqlCommand cmd = new SqlCommand("", appGlobals.currentConnection);
+            if (appGlobals.currentConnection.State == ConnectionState.Closed)
+                appGlobals.currentConnection.Open();
+            int rowCnt = 1;
+            cmd.CommandText = "SELECT setupParameter, setupValueString FROM tblSetup";
+            SqlDataReader rdr = cmd.ExecuteReader();
+            sfGridSetupParams.RowCount = 10;
+            sfGridSetupParams.ColCount = 2;
+
+            sfGridSetupParams.ColWidths[1] = 200;
+            sfGridSetupParams.ColWidths[2] = 900;
+            sfGridSetupParams.ShowColumnHeaders = false;
+            int rowHeight = 30;
+            for (int i = 1; i < 10; i++)    
+                sfGridSetupParams.RowHeights[i] = rowHeight;
+            
+
+            while (rdr.Read())
+            {
+                sfGridSetupParams.Model[rowCnt,1].CellValue = rdr["setupParameter"].ToString();
+                sfGridSetupParams.Model[rowCnt,2].CellValue = rdr["setupValueString"].ToString();
+                rowCnt++;
+            }
+            rdr.Close();
+            appGlobals.currentConnection.Close();
         }
 
-        private void setSlideshowConfig()
+        private void loadAllSetup()
+        {
+
+            SqlCommand cmd = new SqlCommand("", appGlobals.currentConnection);
+            if (appGlobals.currentConnection.State == ConnectionState.Closed)
+                appGlobals.currentConnection.Open();
+
+            cmd.CommandText = "SELECT setupParameter,setupValueString FROM tblSetup";
+            SqlDataReader rdr = cmd.ExecuteReader();
+
+            while (rdr.Read())
+            {
+                setupDataDict.Add(rdr["setupParameter"].ToString(),rdr["setupValueString"].ToString());                
+            }
+            rdr.Close();
+            appGlobals.currentConnection.Close();
+        }
+
+
+        private void getScreenInfo()
         {
             Screen[] screens = Screen.AllScreens;
             string screenList = "";
@@ -38,22 +96,10 @@ namespace DojoSidekick
                 screenList += "Screen " + screenCount.ToString() + " - " + screen.Bounds.X + ","  + screen.Bounds.Y + " - " + screen.Bounds.Width + " x " + screen.Bounds.Height + "\n";
                 screenCount ++;
             }
-            rtbScreensResult.Text = screenList;
-
-            SqlCommand cmd = new SqlCommand("", appGlobals.currentConnection);
-            if (appGlobals.currentConnection.State == ConnectionState.Closed)
-                appGlobals.currentConnection.Open();
-            cmd.CommandText = "SELECT TOP 1 slideshowScreen, slideshowURL FROM tblSetup";
-            SqlDataReader rdr = cmd.ExecuteReader();
-            rdr.Read();
-            txtSlideShowScreen.Text = rdr["slideshowScreen"].ToString();
-            rtbURL.Text = rdr["slideshowURL"].ToString();
-            rdr.Close();
-            cmd.Dispose();
-            appGlobals.currentConnection.Close();
-
-
+            rtbScreensResult.Text = screenList;            
         }
+
+
         private void btnExportAttendance_Click(object sender, EventArgs e)
         {
             progBar.Visible = true;
@@ -708,14 +754,17 @@ namespace DojoSidekick
             SqlCommand cmd = new SqlCommand("", appGlobals.currentConnection);
 
             cmd.CommandText = "UPDATE tblSetup SET slideshowScreen = @slideshowScreen, slideShowURL = @slideShowURL";
-            cmd.Parameters.AddWithValue("@slideShowScreen", txtSlideShowScreen.Text);
-            cmd.Parameters.AddWithValue("@slideShowURL",rtbURL.Text);
             cmd.ExecuteNonQuery();
             cmd.Dispose();
             appGlobals.currentConnection.Close();
 
 
 
+        }
+
+        private void sfGridSetupParams_CurrentCellEditingComplete(object sender, EventArgs e)
+        {
+            Console.WriteLine(e.ToString());
         }
     }
 }

@@ -40,8 +40,7 @@
             this.lblCountdown.AutoSize = true;
             this.lblCountdown.Font = new System.Drawing.Font("Arial Black", 800F, System.Drawing.FontStyle.Bold);
             this.lblCountdown.ForeColor = System.Drawing.Color.White;
-            this.lblCountdown.Location = new System.Drawing.Point(562, 326);
-            this.lblCountdown.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblCountdown.Location = new System.Drawing.Point(375, 212);
             this.lblCountdown.Name = "lblCountdown";
             this.lblCountdown.Size = new System.Drawing.Size(3118, 1504);
             this.lblCountdown.TabIndex = 6;
@@ -60,7 +59,6 @@
             this.lblStatus.Font = new System.Drawing.Font("Arial Black", 200F, System.Drawing.FontStyle.Bold);
             this.lblStatus.ForeColor = System.Drawing.Color.White;
             this.lblStatus.Location = new System.Drawing.Point(1, -1);
-            this.lblStatus.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblStatus.Name = "lblStatus";
             this.lblStatus.Size = new System.Drawing.Size(1056, 377);
             this.lblStatus.TabIndex = 6;
@@ -72,7 +70,8 @@
             this.lblRoundMode.AutoSize = true;
             this.lblRoundMode.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblRoundMode.ForeColor = System.Drawing.Color.White;
-            this.lblRoundMode.Location = new System.Drawing.Point(21, 356);
+            this.lblRoundMode.Location = new System.Drawing.Point(11, 302);
+            this.lblRoundMode.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblRoundMode.Name = "lblRoundMode";
             this.lblRoundMode.Size = new System.Drawing.Size(57, 20);
             this.lblRoundMode.TabIndex = 7;
@@ -80,14 +79,13 @@
             // 
             // frmRoundTimerDisplay
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.Blue;
-            this.ClientSize = new System.Drawing.Size(2886, 1632);
+            this.ClientSize = new System.Drawing.Size(2529, 1433);
             this.Controls.Add(this.lblRoundMode);
             this.Controls.Add(this.lblStatus);
             this.Controls.Add(this.lblCountdown);
-            this.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.Name = "frmRoundTimerDisplay";
             this.Text = "Round Timer";
             this.ResumeLayout(false);
