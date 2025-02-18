@@ -10,6 +10,8 @@ using System.Diagnostics;
 using System.Data.SqlClient;
 using Microsoft.VisualBasic;
 using Microsoft.ReportingServices.ReportProcessing.OnDemandReportObjectModel;
+using Syncfusion.WinForms.DataGrid;
+using Syncfusion.WinForms.DataGrid.Events;
 
 
 namespace DojoSidekick
@@ -115,7 +117,7 @@ namespace DojoSidekick
 
             double increment = 20 / rowCnt;
 
-            foreach (DataRow row in tbl.Rows)
+            foreach (System.Data.DataRow row in tbl.Rows)
             {
                 IEnumerable<string> fields = row.ItemArray.Select(field => field.ToString());
                 sb.AppendLine(string.Join("~", fields));
@@ -140,7 +142,7 @@ namespace DojoSidekick
             columnNames = tbl.Columns.Cast<DataColumn>().Select(column => column.ColumnName);
             sb.AppendLine(string.Join("~", columnNames));
 
-            foreach (DataRow row in tbl.Rows)
+            foreach (System.Data.DataRow row in tbl.Rows)
             {
                 progBar.Value = Convert.ToInt32(progBar.Value + increment);
                 IEnumerable<string> fields = row.ItemArray.Select(field => field.ToString());
@@ -185,7 +187,7 @@ namespace DojoSidekick
             int rowCnt = tbl.Rows.Count;
             double increment = 20 / rowCnt;
 
-            foreach (DataRow row in tbl.Rows)
+            foreach (System.Data.DataRow row in tbl.Rows)
             {
                 progBar.Value = Convert.ToInt32(progBar.Value + increment);
 
@@ -218,7 +220,7 @@ namespace DojoSidekick
             rowCnt = tbl.Rows.Count;
             increment = 20 / rowCnt;
 
-            foreach (DataRow row in tbl.Rows)
+            foreach (System.Data.DataRow row in tbl.Rows)
             {
                 progBar.Value = Convert.ToInt32(progBar.Value + increment);
                 IEnumerable<string> fields = row.ItemArray.Select(field => field.ToString());
@@ -337,7 +339,7 @@ namespace DojoSidekick
                 progBar.Maximum = tblLocalEvents.Rows.Count;
                 //int rowID = 0;
                 int cnt = 0;
-                foreach (DataRow row in tblLocalEvents.Rows)
+                foreach (System.Data.DataRow row in tblLocalEvents.Rows)
                 {
                     Console.WriteLine(row["EventDate"].ToString() + "-" + row["EventComments"].ToString());
 
@@ -766,9 +768,25 @@ namespace DojoSidekick
             Console.WriteLine(e);
             }
 
-        private void sfDataGrid1_CurrentCellEndEdit(object sender, Syncfusion.WinForms.DataGrid.Events.CurrentCellEndEditEventArgs e)
+        private void sfDataGrid1_CurrentCellEndEdit(object sender, CurrentCellEndEditEventArgs e)
         {
-            Console.WriteLine(e.DataRow.ToString());    
+            Console.WriteLine(e.DataRow.ToString());
+            var grid = sender as SfDataGrid;
+            var rowIndex = e.DataRow.RowIndex-1;
+            var editedValue = grid.View.GetPropertyAccessProvider().GetValue(grid.View.Records[rowIndex].Data, grid.Columns[1].MappingName);
+            var setupParameter = grid.View.GetPropertyAccessProvider().GetValue(grid.View.Records[rowIndex].Data, grid.Columns[0].MappingName);
+
+            if (appGlobals.currentConnection.State == ConnectionState.Closed)
+                appGlobals.currentConnection.Open();
+
+            SqlCommand cmd = new SqlCommand("", appGlobals.currentConnection);
+
+            cmd.CommandText = "UPDATE tblSetup SET setupValueString ='" + editedValue.ToString()   + "' WHERE setupParameter = '" + setupParameter.ToString() + "'";
+            cmd.ExecuteNonQuery();
+            cmd.Dispose();
+            appGlobals.currentConnection.Close();
+
+
         }
     }
 }   

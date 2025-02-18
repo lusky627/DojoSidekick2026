@@ -118,7 +118,11 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="richTextBox1.Text" xml:space="preserve">
-    <value>Feb 14, 2025 v4.0.19
+    <value>Feb 18, 2025 v4.0.20
+ - Setup panel now uses table for updates
+ - Tweaks on timer
+
+Feb 14, 2025 v4.0.19
  - Added colors to timer feature
  - Fixed bug in timer feature
 

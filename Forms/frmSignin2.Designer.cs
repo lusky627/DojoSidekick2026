@@ -129,6 +129,7 @@
             this.btnSlideshow = new System.Windows.Forms.Button();
             this.btnMoveWindow = new System.Windows.Forms.Button();
             this.pnlTimer = new System.Windows.Forms.Panel();
+            this.lblStatusIndicator = new System.Windows.Forms.Label();
             this.lblRoundMode = new System.Windows.Forms.Label();
             this.btnSpotify = new System.Windows.Forms.Button();
             this.btnClose = new System.Windows.Forms.Button();
@@ -149,7 +150,6 @@
             this.btnTimer = new System.Windows.Forms.Button();
             this.tmrRounds = new System.Windows.Forms.Timer(this.components);
             this.cbxOpenSpotify = new System.Windows.Forms.CheckBox();
-            this.lblStatusIndicator = new System.Windows.Forms.Label();
             this.tblStudentsBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.DojoSidekickData = new DojoSidekick.DojoSidekickData();
             this.tblStudentsWithMemberTypesBindingSource = new System.Windows.Forms.BindingSource(this.components);
@@ -190,8 +190,7 @@
             // 
             lastPromotionLabel1.AutoSize = true;
             lastPromotionLabel1.Font = new System.Drawing.Font("Comic Sans MS", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            lastPromotionLabel1.Location = new System.Drawing.Point(48, 115);
-            lastPromotionLabel1.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            lastPromotionLabel1.Location = new System.Drawing.Point(32, 75);
             lastPromotionLabel1.Name = "lastPromotionLabel1";
             lastPromotionLabel1.Size = new System.Drawing.Size(165, 29);
             lastPromotionLabel1.TabIndex = 133;
@@ -201,8 +200,7 @@
             // 
             adultsClassCountLabel.AutoSize = true;
             adultsClassCountLabel.Font = new System.Drawing.Font("Comic Sans MS", 15.75F);
-            adultsClassCountLabel.Location = new System.Drawing.Point(915, 85);
-            adultsClassCountLabel.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            adultsClassCountLabel.Location = new System.Drawing.Point(610, 55);
             adultsClassCountLabel.Name = "adultsClassCountLabel";
             adultsClassCountLabel.Size = new System.Drawing.Size(257, 29);
             adultsClassCountLabel.TabIndex = 136;
@@ -212,8 +210,7 @@
             // 
             kidsClassCountLabel.AutoSize = true;
             kidsClassCountLabel.Font = new System.Drawing.Font("Comic Sans MS", 15.75F);
-            kidsClassCountLabel.Location = new System.Drawing.Point(951, 23);
-            kidsClassCountLabel.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            kidsClassCountLabel.Location = new System.Drawing.Point(634, 15);
             kidsClassCountLabel.Name = "kidsClassCountLabel";
             kidsClassCountLabel.Size = new System.Drawing.Size(233, 29);
             kidsClassCountLabel.TabIndex = 137;
@@ -223,8 +220,7 @@
             // 
             label3.AutoSize = true;
             label3.Font = new System.Drawing.Font("Comic Sans MS", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            label3.Location = new System.Drawing.Point(147, 6);
-            label3.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            label3.Location = new System.Drawing.Point(98, 4);
             label3.Name = "label3";
             label3.Size = new System.Drawing.Size(99, 29);
             label3.TabIndex = 136;
@@ -234,8 +230,7 @@
             // 
             label2.AutoSize = true;
             label2.Font = new System.Drawing.Font("Comic Sans MS", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            label2.Location = new System.Drawing.Point(74, 60);
-            label2.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            label2.Location = new System.Drawing.Point(49, 39);
             label2.Name = "label2";
             label2.Size = new System.Drawing.Size(148, 29);
             label2.TabIndex = 137;
@@ -245,8 +240,7 @@
             // 
             label4.AutoSize = true;
             label4.Font = new System.Drawing.Font("Comic Sans MS", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            label4.Location = new System.Drawing.Point(156, 171);
-            label4.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            label4.Location = new System.Drawing.Point(104, 111);
             label4.Name = "label4";
             label4.Size = new System.Drawing.Size(93, 29);
             label4.TabIndex = 138;
@@ -256,8 +250,7 @@
             // 
             adultAttendanceLast6moLabel.AutoSize = true;
             adultAttendanceLast6moLabel.Font = new System.Drawing.Font("Comic Sans MS", 15.75F);
-            adultAttendanceLast6moLabel.Location = new System.Drawing.Point(32, 329);
-            adultAttendanceLast6moLabel.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            adultAttendanceLast6moLabel.Location = new System.Drawing.Point(21, 214);
             adultAttendanceLast6moLabel.Name = "adultAttendanceLast6moLabel";
             adultAttendanceLast6moLabel.Size = new System.Drawing.Size(176, 29);
             adultAttendanceLast6moLabel.TabIndex = 223;
@@ -267,8 +260,7 @@
             // 
             kidsAttendanceLast6moLabel.AutoSize = true;
             kidsAttendanceLast6moLabel.Font = new System.Drawing.Font("Comic Sans MS", 15.75F);
-            kidsAttendanceLast6moLabel.Location = new System.Drawing.Point(57, 394);
-            kidsAttendanceLast6moLabel.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            kidsAttendanceLast6moLabel.Location = new System.Drawing.Point(38, 256);
             kidsAttendanceLast6moLabel.Name = "kidsAttendanceLast6moLabel";
             kidsAttendanceLast6moLabel.Size = new System.Drawing.Size(159, 29);
             kidsAttendanceLast6moLabel.TabIndex = 224;
@@ -278,8 +270,7 @@
             // 
             label6.AutoSize = true;
             label6.Font = new System.Drawing.Font("Comic Sans MS", 15.75F);
-            label6.Location = new System.Drawing.Point(570, 243);
-            label6.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            label6.Location = new System.Drawing.Point(380, 158);
             label6.Name = "label6";
             label6.Size = new System.Drawing.Size(128, 29);
             label6.TabIndex = 226;
@@ -289,8 +280,7 @@
             // 
             label7.AutoSize = true;
             label7.Font = new System.Drawing.Font("Comic Sans MS", 15.75F);
-            label7.Location = new System.Drawing.Point(423, 278);
-            label7.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            label7.Location = new System.Drawing.Point(282, 181);
             label7.Name = "label7";
             label7.Size = new System.Drawing.Size(69, 29);
             label7.TabIndex = 227;
@@ -300,8 +290,7 @@
             // 
             label8.AutoSize = true;
             label8.Font = new System.Drawing.Font("Comic Sans MS", 15.75F);
-            label8.Location = new System.Drawing.Point(784, 271);
-            label8.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            label8.Location = new System.Drawing.Point(523, 176);
             label8.Name = "label8";
             label8.Size = new System.Drawing.Size(55, 29);
             label8.TabIndex = 228;
@@ -311,8 +300,7 @@
             // 
             label5.AutoSize = true;
             label5.Font = new System.Drawing.Font("Comic Sans MS", 15.75F);
-            label5.Location = new System.Drawing.Point(825, 23);
-            label5.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            label5.Location = new System.Drawing.Point(550, 15);
             label5.Name = "label5";
             label5.Size = new System.Drawing.Size(273, 29);
             label5.TabIndex = 230;
@@ -325,10 +313,10 @@
             this.dtpCurrentDate.DropDownAlign = System.Windows.Forms.LeftRightAlignment.Right;
             this.dtpCurrentDate.Font = new System.Drawing.Font("Arial Black", 32F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.dtpCurrentDate.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
-            this.dtpCurrentDate.Location = new System.Drawing.Point(14, 14);
+            this.dtpCurrentDate.Location = new System.Drawing.Point(9, 9);
             this.dtpCurrentDate.Margin = new System.Windows.Forms.Padding(0);
             this.dtpCurrentDate.Name = "dtpCurrentDate";
-            this.dtpCurrentDate.Size = new System.Drawing.Size(688, 68);
+            this.dtpCurrentDate.Size = new System.Drawing.Size(460, 68);
             this.dtpCurrentDate.TabIndex = 3;
             this.dtpCurrentDate.ValueChanged += new System.EventHandler(this.dtpCurrentDate_ValueChanged);
             // 
@@ -338,10 +326,9 @@
             this.studentIDTextBox.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.studentIDTextBox.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.tblStudentsBindingSource, "StudentID", true));
             this.studentIDTextBox.Font = new System.Drawing.Font("Comic Sans MS", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.studentIDTextBox.Location = new System.Drawing.Point(2674, 311);
-            this.studentIDTextBox.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.studentIDTextBox.Location = new System.Drawing.Point(1783, 202);
             this.studentIDTextBox.Name = "studentIDTextBox";
-            this.studentIDTextBox.Size = new System.Drawing.Size(118, 19);
+            this.studentIDTextBox.Size = new System.Drawing.Size(79, 19);
             this.studentIDTextBox.TabIndex = 8;
             // 
             // lblClass
@@ -349,8 +336,7 @@
             this.lblClass.AutoSize = true;
             this.lblClass.BackColor = System.Drawing.Color.Transparent;
             this.lblClass.Font = new System.Drawing.Font("Comic Sans MS", 24F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblClass.Location = new System.Drawing.Point(2094, 380);
-            this.lblClass.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblClass.Location = new System.Drawing.Point(1396, 247);
             this.lblClass.Name = "lblClass";
             this.lblClass.Size = new System.Drawing.Size(251, 45);
             this.lblClass.TabIndex = 119;
@@ -387,8 +373,7 @@
             dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
             this.dgInstructors.DefaultCellStyle = dataGridViewCellStyle2;
             this.dgInstructors.EnableHeadersVisualStyles = false;
-            this.dgInstructors.Location = new System.Drawing.Point(14, 151);
-            this.dgInstructors.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.dgInstructors.Location = new System.Drawing.Point(9, 98);
             this.dgInstructors.Name = "dgInstructors";
             this.dgInstructors.ReadOnly = true;
             dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
@@ -404,7 +389,7 @@
             this.dgInstructors.RowTemplate.Height = 25;
             this.dgInstructors.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
             this.dgInstructors.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgInstructors.Size = new System.Drawing.Size(885, 805);
+            this.dgInstructors.Size = new System.Drawing.Size(590, 523);
             this.dgInstructors.TabIndex = 121;
             this.dgInstructors.DataBindingComplete += new System.Windows.Forms.DataGridViewBindingCompleteEventHandler(this.dgInstructors_DataBindingComplete);
             this.dgInstructors.SelectionChanged += new System.EventHandler(this.dgInstructors_SelectionChanged);
@@ -507,8 +492,7 @@
             dataGridViewCellStyle5.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
             dataGridViewCellStyle5.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
             this.dgStudents.DefaultCellStyle = dataGridViewCellStyle5;
-            this.dgStudents.Location = new System.Drawing.Point(918, 151);
-            this.dgStudents.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.dgStudents.Location = new System.Drawing.Point(612, 98);
             this.dgStudents.Name = "dgStudents";
             this.dgStudents.ReadOnly = true;
             dataGridViewCellStyle6.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
@@ -524,7 +508,7 @@
             this.dgStudents.RowTemplate.Height = 25;
             this.dgStudents.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
             this.dgStudents.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgStudents.Size = new System.Drawing.Size(885, 1415);
+            this.dgStudents.Size = new System.Drawing.Size(590, 920);
             this.dgStudents.TabIndex = 122;
             this.dgStudents.DataBindingComplete += new System.Windows.Forms.DataGridViewBindingCompleteEventHandler(this.dgStudents_DataBindingComplete);
             this.dgStudents.SelectionChanged += new System.EventHandler(this.dgStudents_SelectionChanged);
@@ -595,10 +579,9 @@
             this.txtStudentName.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(153)))));
             this.txtStudentName.Font = new System.Drawing.Font("Comic Sans MS", 48F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtStudentName.ForeColor = System.Drawing.SystemColors.Window;
-            this.txtStudentName.Location = new System.Drawing.Point(1812, 151);
-            this.txtStudentName.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.txtStudentName.Location = new System.Drawing.Point(1208, 98);
             this.txtStudentName.Name = "txtStudentName";
-            this.txtStudentName.Size = new System.Drawing.Size(1010, 97);
+            this.txtStudentName.Size = new System.Drawing.Size(675, 97);
             this.txtStudentName.TabIndex = 123;
             this.txtStudentName.Text = "Jeff Lusk";
             this.txtStudentName.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
@@ -607,8 +590,7 @@
             // 
             this.lblAdultHrs.AutoSize = true;
             this.lblAdultHrs.Font = new System.Drawing.Font("Comic Sans MS", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblAdultHrs.Location = new System.Drawing.Point(2282, 1214);
-            this.lblAdultHrs.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblAdultHrs.Location = new System.Drawing.Point(1521, 789);
             this.lblAdultHrs.Name = "lblAdultHrs";
             this.lblAdultHrs.Size = new System.Drawing.Size(229, 23);
             this.lblAdultHrs.TabIndex = 127;
@@ -618,10 +600,9 @@
             // txtAdultHrs
             // 
             this.txtAdultHrs.Font = new System.Drawing.Font("Comic Sans MS", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtAdultHrs.Location = new System.Drawing.Point(2644, 1208);
-            this.txtAdultHrs.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.txtAdultHrs.Location = new System.Drawing.Point(1763, 785);
             this.txtAdultHrs.Name = "txtAdultHrs";
-            this.txtAdultHrs.Size = new System.Drawing.Size(64, 30);
+            this.txtAdultHrs.Size = new System.Drawing.Size(44, 30);
             this.txtAdultHrs.TabIndex = 126;
             this.txtAdultHrs.Text = "1.5";
             this.txtAdultHrs.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
@@ -631,8 +612,7 @@
             // 
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Comic Sans MS", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.Location = new System.Drawing.Point(1858, 1214);
-            this.label1.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label1.Location = new System.Drawing.Point(1239, 789);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(219, 23);
             this.label1.TabIndex = 125;
@@ -642,10 +622,9 @@
             // txtKidsHrs
             // 
             this.txtKidsHrs.Font = new System.Drawing.Font("Comic Sans MS", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtKidsHrs.Location = new System.Drawing.Point(2196, 1208);
-            this.txtKidsHrs.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.txtKidsHrs.Location = new System.Drawing.Point(1464, 785);
             this.txtKidsHrs.Name = "txtKidsHrs";
-            this.txtKidsHrs.Size = new System.Drawing.Size(64, 30);
+            this.txtKidsHrs.Size = new System.Drawing.Size(44, 30);
             this.txtKidsHrs.TabIndex = 124;
             this.txtKidsHrs.Text = "1.5";
             this.txtKidsHrs.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
@@ -657,10 +636,9 @@
             this.currentRankTextBox.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.currentRankTextBox.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.tblStudentsBindingSource, "CurrentRank", true));
             this.currentRankTextBox.Font = new System.Drawing.Font("Comic Sans MS", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.currentRankTextBox.Location = new System.Drawing.Point(312, 60);
-            this.currentRankTextBox.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.currentRankTextBox.Location = new System.Drawing.Point(208, 39);
             this.currentRankTextBox.Name = "currentRankTextBox";
-            this.currentRankTextBox.Size = new System.Drawing.Size(555, 30);
+            this.currentRankTextBox.Size = new System.Drawing.Size(370, 30);
             this.currentRankTextBox.TabIndex = 131;
             // 
             // currentRank_TextTextBox
@@ -669,10 +647,9 @@
             this.currentRank_TextTextBox.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.currentRank_TextTextBox.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.tblStudentsBindingSource, "CurrentRank_Text", true));
             this.currentRank_TextTextBox.Font = new System.Drawing.Font("Comic Sans MS", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.currentRank_TextTextBox.Location = new System.Drawing.Point(524, 60);
-            this.currentRank_TextTextBox.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.currentRank_TextTextBox.Location = new System.Drawing.Point(349, 39);
             this.currentRank_TextTextBox.Name = "currentRank_TextTextBox";
-            this.currentRank_TextTextBox.Size = new System.Drawing.Size(453, 30);
+            this.currentRank_TextTextBox.Size = new System.Drawing.Size(302, 30);
             this.currentRank_TextTextBox.TabIndex = 132;
             // 
             // textBox2
@@ -681,10 +658,9 @@
             this.textBox2.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.textBox2.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.tblStudentsBindingSource, "DateStart", true));
             this.textBox2.Font = new System.Drawing.Font("Comic Sans MS", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.textBox2.Location = new System.Drawing.Point(312, 6);
-            this.textBox2.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.textBox2.Location = new System.Drawing.Point(208, 4);
             this.textBox2.Name = "textBox2";
-            this.textBox2.Size = new System.Drawing.Size(202, 30);
+            this.textBox2.Size = new System.Drawing.Size(135, 30);
             this.textBox2.TabIndex = 135;
             // 
             // textBox3
@@ -693,10 +669,9 @@
             this.textBox3.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.textBox3.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.tblStudentsBindingSource, "LastPromotion", true));
             this.textBox3.Font = new System.Drawing.Font("Comic Sans MS", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.textBox3.Location = new System.Drawing.Point(312, 115);
-            this.textBox3.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.textBox3.Location = new System.Drawing.Point(208, 75);
             this.textBox3.Name = "textBox3";
-            this.textBox3.Size = new System.Drawing.Size(216, 30);
+            this.textBox3.Size = new System.Drawing.Size(144, 30);
             this.textBox3.TabIndex = 135;
             // 
             // pnlStudent
@@ -723,10 +698,9 @@
             this.pnlStudent.Controls.Add(this.textBox3);
             this.pnlStudent.Controls.Add(this.currentRank_TextTextBox);
             this.pnlStudent.Controls.Add(lastPromotionLabel1);
-            this.pnlStudent.Location = new System.Drawing.Point(1812, 586);
-            this.pnlStudent.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.pnlStudent.Location = new System.Drawing.Point(1208, 381);
             this.pnlStudent.Name = "pnlStudent";
-            this.pnlStudent.Size = new System.Drawing.Size(979, 462);
+            this.pnlStudent.Size = new System.Drawing.Size(654, 302);
             this.pnlStudent.TabIndex = 136;
             // 
             // kidsAttendanceLast6moTextBox
@@ -735,10 +709,9 @@
             this.kidsAttendanceLast6moTextBox.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.kidsAttendanceLast6moTextBox.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.tblStudentsBindingSource, "kidsAttendanceLast6mo", true));
             this.kidsAttendanceLast6moTextBox.Font = new System.Drawing.Font("Comic Sans MS", 15.75F);
-            this.kidsAttendanceLast6moTextBox.Location = new System.Drawing.Point(698, 386);
-            this.kidsAttendanceLast6moTextBox.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.kidsAttendanceLast6moTextBox.Location = new System.Drawing.Point(465, 251);
             this.kidsAttendanceLast6moTextBox.Name = "kidsAttendanceLast6moTextBox";
-            this.kidsAttendanceLast6moTextBox.Size = new System.Drawing.Size(248, 30);
+            this.kidsAttendanceLast6moTextBox.Size = new System.Drawing.Size(165, 30);
             this.kidsAttendanceLast6moTextBox.TabIndex = 225;
             // 
             // adultAttendanceLast6moTextBox
@@ -747,10 +720,9 @@
             this.adultAttendanceLast6moTextBox.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.adultAttendanceLast6moTextBox.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.tblStudentsBindingSource, "kidsAttendanceSincePromotion", true));
             this.adultAttendanceLast6moTextBox.Font = new System.Drawing.Font("Comic Sans MS", 15.75F);
-            this.adultAttendanceLast6moTextBox.Location = new System.Drawing.Point(698, 320);
-            this.adultAttendanceLast6moTextBox.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.adultAttendanceLast6moTextBox.Location = new System.Drawing.Point(465, 208);
             this.adultAttendanceLast6moTextBox.Name = "adultAttendanceLast6moTextBox";
-            this.adultAttendanceLast6moTextBox.Size = new System.Drawing.Size(248, 30);
+            this.adultAttendanceLast6moTextBox.Size = new System.Drawing.Size(165, 30);
             this.adultAttendanceLast6moTextBox.TabIndex = 224;
             // 
             // kidsAttendanceSincePromotionTextBox
@@ -759,10 +731,9 @@
             this.kidsAttendanceSincePromotionTextBox.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.kidsAttendanceSincePromotionTextBox.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.tblStudentsBindingSource, "adultAttendanceLast6mo", true));
             this.kidsAttendanceSincePromotionTextBox.Font = new System.Drawing.Font("Comic Sans MS", 15.75F);
-            this.kidsAttendanceSincePromotionTextBox.Location = new System.Drawing.Point(339, 388);
-            this.kidsAttendanceSincePromotionTextBox.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.kidsAttendanceSincePromotionTextBox.Location = new System.Drawing.Point(226, 252);
             this.kidsAttendanceSincePromotionTextBox.Name = "kidsAttendanceSincePromotionTextBox";
-            this.kidsAttendanceSincePromotionTextBox.Size = new System.Drawing.Size(248, 30);
+            this.kidsAttendanceSincePromotionTextBox.Size = new System.Drawing.Size(165, 30);
             this.kidsAttendanceSincePromotionTextBox.TabIndex = 223;
             // 
             // adultAttendanceSincePromotionTextBox
@@ -771,10 +742,9 @@
             this.adultAttendanceSincePromotionTextBox.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.adultAttendanceSincePromotionTextBox.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.tblStudentsBindingSource, "adultAttendanceSincePromotion", true));
             this.adultAttendanceSincePromotionTextBox.Font = new System.Drawing.Font("Comic Sans MS", 15.75F);
-            this.adultAttendanceSincePromotionTextBox.Location = new System.Drawing.Point(339, 332);
-            this.adultAttendanceSincePromotionTextBox.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.adultAttendanceSincePromotionTextBox.Location = new System.Drawing.Point(226, 216);
             this.adultAttendanceSincePromotionTextBox.Name = "adultAttendanceSincePromotionTextBox";
-            this.adultAttendanceSincePromotionTextBox.Size = new System.Drawing.Size(248, 30);
+            this.adultAttendanceSincePromotionTextBox.Size = new System.Drawing.Size(165, 30);
             this.adultAttendanceSincePromotionTextBox.TabIndex = 222;
             // 
             // txtPaymentType
@@ -782,10 +752,9 @@
             this.txtPaymentType.BackColor = System.Drawing.SystemColors.GradientInactiveCaption;
             this.txtPaymentType.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.txtPaymentType.Font = new System.Drawing.Font("Comic Sans MS", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtPaymentType.Location = new System.Drawing.Point(675, 415);
-            this.txtPaymentType.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.txtPaymentType.Location = new System.Drawing.Point(450, 270);
             this.txtPaymentType.Name = "txtPaymentType";
-            this.txtPaymentType.Size = new System.Drawing.Size(63, 30);
+            this.txtPaymentType.Size = new System.Drawing.Size(42, 30);
             this.txtPaymentType.TabIndex = 142;
             this.txtPaymentType.Visible = false;
             this.txtPaymentType.TextChanged += new System.EventHandler(this.txtPaymentType_TextChanged);
@@ -795,10 +764,9 @@
             this.txtNextPmtPanel.BackColor = System.Drawing.SystemColors.GradientInactiveCaption;
             this.txtNextPmtPanel.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.txtNextPmtPanel.Font = new System.Drawing.Font("Comic Sans MS", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtNextPmtPanel.Location = new System.Drawing.Point(513, 432);
-            this.txtNextPmtPanel.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.txtNextPmtPanel.Location = new System.Drawing.Point(342, 281);
             this.txtNextPmtPanel.Name = "txtNextPmtPanel";
-            this.txtNextPmtPanel.Size = new System.Drawing.Size(196, 30);
+            this.txtNextPmtPanel.Size = new System.Drawing.Size(131, 30);
             this.txtNextPmtPanel.TabIndex = 141;
             this.txtNextPmtPanel.Visible = false;
             // 
@@ -808,10 +776,9 @@
             this.txtParents.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.txtParents.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.tblStudentsBindingSource, "Parents", true));
             this.txtParents.Font = new System.Drawing.Font("Comic Sans MS", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtParents.Location = new System.Drawing.Point(309, 171);
-            this.txtParents.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.txtParents.Location = new System.Drawing.Point(206, 111);
             this.txtParents.Name = "txtParents";
-            this.txtParents.Size = new System.Drawing.Size(660, 30);
+            this.txtParents.Size = new System.Drawing.Size(440, 30);
             this.txtParents.TabIndex = 139;
             // 
             // dgClassesToday
@@ -833,8 +800,7 @@
             dataGridViewCellStyle8.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
             dataGridViewCellStyle8.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
             this.dgClassesToday.DefaultCellStyle = dataGridViewCellStyle8;
-            this.dgClassesToday.Location = new System.Drawing.Point(1940, 1317);
-            this.dgClassesToday.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.dgClassesToday.Location = new System.Drawing.Point(1293, 856);
             this.dgClassesToday.Name = "dgClassesToday";
             dataGridViewCellStyle9.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle9.BackColor = System.Drawing.SystemColors.Control;
@@ -845,7 +811,7 @@
             dataGridViewCellStyle9.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
             this.dgClassesToday.RowHeadersDefaultCellStyle = dataGridViewCellStyle9;
             this.dgClassesToday.RowHeadersWidth = 62;
-            this.dgClassesToday.Size = new System.Drawing.Size(816, 194);
+            this.dgClassesToday.Size = new System.Drawing.Size(544, 126);
             this.dgClassesToday.TabIndex = 222;
             this.dgClassesToday.Visible = false;
             // 
@@ -853,10 +819,9 @@
             // 
             this.adultsClassCountTextBox.BackColor = System.Drawing.SystemColors.Control;
             this.adultsClassCountTextBox.Font = new System.Drawing.Font("Comic Sans MS", 15.75F);
-            this.adultsClassCountTextBox.Location = new System.Drawing.Point(1323, 85);
-            this.adultsClassCountTextBox.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.adultsClassCountTextBox.Location = new System.Drawing.Point(882, 55);
             this.adultsClassCountTextBox.Name = "adultsClassCountTextBox";
-            this.adultsClassCountTextBox.Size = new System.Drawing.Size(73, 37);
+            this.adultsClassCountTextBox.Size = new System.Drawing.Size(50, 37);
             this.adultsClassCountTextBox.TabIndex = 137;
             this.adultsClassCountTextBox.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             // 
@@ -864,10 +829,9 @@
             // 
             this.kidsClassCountTextBox.BackColor = System.Drawing.SystemColors.Control;
             this.kidsClassCountTextBox.Font = new System.Drawing.Font("Comic Sans MS", 15.75F);
-            this.kidsClassCountTextBox.Location = new System.Drawing.Point(1323, 25);
-            this.kidsClassCountTextBox.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.kidsClassCountTextBox.Location = new System.Drawing.Point(882, 16);
             this.kidsClassCountTextBox.Name = "kidsClassCountTextBox";
-            this.kidsClassCountTextBox.Size = new System.Drawing.Size(73, 37);
+            this.kidsClassCountTextBox.Size = new System.Drawing.Size(50, 37);
             this.kidsClassCountTextBox.TabIndex = 138;
             this.kidsClassCountTextBox.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             this.kidsClassCountTextBox.TextChanged += new System.EventHandler(this.kidsClassCountTextBox_TextChanged);
@@ -901,8 +865,7 @@
             dataGridViewCellStyle11.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
             dataGridViewCellStyle11.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
             this.dgVisitors.DefaultCellStyle = dataGridViewCellStyle11;
-            this.dgVisitors.Location = new System.Drawing.Point(14, 977);
-            this.dgVisitors.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.dgVisitors.Location = new System.Drawing.Point(9, 635);
             this.dgVisitors.Name = "dgVisitors";
             this.dgVisitors.ReadOnly = true;
             dataGridViewCellStyle12.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
@@ -918,7 +881,7 @@
             this.dgVisitors.RowTemplate.Height = 25;
             this.dgVisitors.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
             this.dgVisitors.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgVisitors.Size = new System.Drawing.Size(885, 591);
+            this.dgVisitors.Size = new System.Drawing.Size(590, 384);
             this.dgVisitors.TabIndex = 141;
             this.dgVisitors.DataBindingComplete += new System.Windows.Forms.DataGridViewBindingCompleteEventHandler(this.dgVisitors_DataBindingComplete);
             this.dgVisitors.SelectionChanged += new System.EventHandler(this.dgVisitors_SelectionChanged);
@@ -993,20 +956,18 @@
             // lblTimerCheck
             // 
             this.lblTimerCheck.AutoSize = true;
-            this.lblTimerCheck.Location = new System.Drawing.Point(273, 88);
-            this.lblTimerCheck.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblTimerCheck.Location = new System.Drawing.Point(182, 57);
             this.lblTimerCheck.Name = "lblTimerCheck";
-            this.lblTimerCheck.Size = new System.Drawing.Size(51, 20);
+            this.lblTimerCheck.Size = new System.Drawing.Size(35, 13);
             this.lblTimerCheck.TabIndex = 142;
             this.lblTimerCheck.Text = "label4";
             // 
             // lblStatus
             // 
             this.lblStatus.AutoSize = true;
-            this.lblStatus.Location = new System.Drawing.Point(-370, 88);
-            this.lblStatus.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblStatus.Location = new System.Drawing.Point(-247, 57);
             this.lblStatus.Name = "lblStatus";
-            this.lblStatus.Size = new System.Drawing.Size(51, 20);
+            this.lblStatus.Size = new System.Drawing.Size(35, 13);
             this.lblStatus.TabIndex = 143;
             this.lblStatus.Text = "label4";
             // 
@@ -1015,20 +976,18 @@
             this.cbxAutoUpdate.AutoSize = true;
             this.cbxAutoUpdate.Checked = true;
             this.cbxAutoUpdate.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.cbxAutoUpdate.Location = new System.Drawing.Point(14, 125);
-            this.cbxAutoUpdate.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.cbxAutoUpdate.Location = new System.Drawing.Point(9, 81);
             this.cbxAutoUpdate.Name = "cbxAutoUpdate";
-            this.cbxAutoUpdate.Size = new System.Drawing.Size(373, 24);
+            this.cbxAutoUpdate.Size = new System.Drawing.Size(255, 17);
             this.cbxAutoUpdate.TabIndex = 144;
             this.cbxAutoUpdate.Text = "Automatically Update Form When Date Changes";
             this.cbxAutoUpdate.UseVisualStyleBackColor = true;
             // 
             // btnRefreshClassDate
             // 
-            this.btnRefreshClassDate.Location = new System.Drawing.Point(2712, 1368);
-            this.btnRefreshClassDate.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.btnRefreshClassDate.Location = new System.Drawing.Point(1808, 889);
             this.btnRefreshClassDate.Name = "btnRefreshClassDate";
-            this.btnRefreshClassDate.Size = new System.Drawing.Size(112, 117);
+            this.btnRefreshClassDate.Size = new System.Drawing.Size(75, 76);
             this.btnRefreshClassDate.TabIndex = 145;
             this.btnRefreshClassDate.Text = "Update Students for This Date";
             this.btnRefreshClassDate.UseVisualStyleBackColor = true;
@@ -1040,10 +999,9 @@
             this.btnVisitor.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnVisitor.Image = global::DojoSidekick.Properties.Resources._4_4;
             this.btnVisitor.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.btnVisitor.Location = new System.Drawing.Point(2556, 1080);
-            this.btnVisitor.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.btnVisitor.Location = new System.Drawing.Point(1704, 702);
             this.btnVisitor.Name = "btnVisitor";
-            this.btnVisitor.Size = new System.Drawing.Size(146, 117);
+            this.btnVisitor.Size = new System.Drawing.Size(97, 76);
             this.btnVisitor.TabIndex = 140;
             this.btnVisitor.Text = "Visitors";
             this.btnVisitor.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
@@ -1056,10 +1014,9 @@
             this.btnEditStudent.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnEditStudent.Image = global::DojoSidekick.Properties.Resources.addedit;
             this.btnEditStudent.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.btnEditStudent.Location = new System.Drawing.Point(2378, 1080);
-            this.btnEditStudent.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.btnEditStudent.Location = new System.Drawing.Point(1585, 702);
             this.btnEditStudent.Name = "btnEditStudent";
-            this.btnEditStudent.Size = new System.Drawing.Size(146, 117);
+            this.btnEditStudent.Size = new System.Drawing.Size(97, 76);
             this.btnEditStudent.TabIndex = 140;
             this.btnEditStudent.Text = "Edit";
             this.btnEditStudent.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
@@ -1074,10 +1031,9 @@
             this.btnClearClass.ForeColor = System.Drawing.SystemColors.ControlText;
             this.btnClearClass.Image = global::DojoSidekick.Properties.Resources.edit_clear;
             this.btnClearClass.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.btnClearClass.Location = new System.Drawing.Point(1958, 1080);
-            this.btnClearClass.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.btnClearClass.Location = new System.Drawing.Point(1305, 702);
             this.btnClearClass.Name = "btnClearClass";
-            this.btnClearClass.Size = new System.Drawing.Size(146, 117);
+            this.btnClearClass.Size = new System.Drawing.Size(97, 76);
             this.btnClearClass.TabIndex = 139;
             this.btnClearClass.Text = "Clear";
             this.btnClearClass.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
@@ -1091,10 +1047,9 @@
             this.btnExit.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnExit.Image = global::DojoSidekick.Properties.Resources.Close___48x48;
             this.btnExit.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.btnExit.Location = new System.Drawing.Point(2624, -6);
-            this.btnExit.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.btnExit.Location = new System.Drawing.Point(1749, -4);
             this.btnExit.Name = "btnExit";
-            this.btnExit.Size = new System.Drawing.Size(170, 135);
+            this.btnExit.Size = new System.Drawing.Size(113, 88);
             this.btnExit.TabIndex = 2;
             this.btnExit.Text = "Close";
             this.btnExit.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
@@ -1105,10 +1060,9 @@
             // 
             this.picAdultCheck.BackColor = System.Drawing.Color.Transparent;
             this.picAdultCheck.Image = global::DojoSidekick.Properties.Resources.martial_arts_2;
-            this.picAdultCheck.Location = new System.Drawing.Point(2318, 440);
-            this.picAdultCheck.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.picAdultCheck.Location = new System.Drawing.Point(1545, 286);
             this.picAdultCheck.Name = "picAdultCheck";
-            this.picAdultCheck.Size = new System.Drawing.Size(138, 142);
+            this.picAdultCheck.Size = new System.Drawing.Size(92, 92);
             this.picAdultCheck.TabIndex = 7;
             this.picAdultCheck.TabStop = false;
             this.picAdultCheck.Click += new System.EventHandler(this.picAdultCheck_Click);
@@ -1117,10 +1071,9 @@
             // 
             this.picAdultX.BackColor = System.Drawing.Color.Transparent;
             this.picAdultX.Image = global::DojoSidekick.Properties.Resources.Delete_h;
-            this.picAdultX.Location = new System.Drawing.Point(2320, 471);
-            this.picAdultX.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.picAdultX.Location = new System.Drawing.Point(1547, 306);
             this.picAdultX.Name = "picAdultX";
-            this.picAdultX.Size = new System.Drawing.Size(92, 95);
+            this.picAdultX.Size = new System.Drawing.Size(61, 62);
             this.picAdultX.TabIndex = 6;
             this.picAdultX.TabStop = false;
             this.picAdultX.Click += new System.EventHandler(this.picAdultX_Click);
@@ -1130,10 +1083,9 @@
             this.picKidsCheck.BackColor = System.Drawing.Color.Transparent;
             this.picKidsCheck.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.picKidsCheck.Image = global::DojoSidekick.Properties.Resources.martial_arts_2;
-            this.picKidsCheck.Location = new System.Drawing.Point(2088, 446);
-            this.picKidsCheck.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.picKidsCheck.Location = new System.Drawing.Point(1392, 290);
             this.picKidsCheck.Name = "picKidsCheck";
-            this.picKidsCheck.Size = new System.Drawing.Size(142, 142);
+            this.picKidsCheck.Size = new System.Drawing.Size(95, 92);
             this.picKidsCheck.TabIndex = 7;
             this.picKidsCheck.TabStop = false;
             this.picKidsCheck.Click += new System.EventHandler(this.picKidsCheck_Click);
@@ -1142,10 +1094,9 @@
             // 
             this.picKidsX.BackColor = System.Drawing.Color.Transparent;
             this.picKidsX.Image = global::DojoSidekick.Properties.Resources.Delete_h;
-            this.picKidsX.Location = new System.Drawing.Point(2102, 477);
-            this.picKidsX.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.picKidsX.Location = new System.Drawing.Point(1401, 310);
             this.picKidsX.Name = "picKidsX";
-            this.picKidsX.Size = new System.Drawing.Size(92, 95);
+            this.picKidsX.Size = new System.Drawing.Size(61, 62);
             this.picKidsX.TabIndex = 6;
             this.picKidsX.TabStop = false;
             this.picKidsX.Click += new System.EventHandler(this.picKidsX_Click);
@@ -1155,10 +1106,9 @@
             this.btnToday.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnToday.Image = global::DojoSidekick.Properties.Resources.calendar;
             this.btnToday.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.btnToday.Location = new System.Drawing.Point(746, 17);
-            this.btnToday.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.btnToday.Location = new System.Drawing.Point(497, 11);
             this.btnToday.Name = "btnToday";
-            this.btnToday.Size = new System.Drawing.Size(148, 105);
+            this.btnToday.Size = new System.Drawing.Size(99, 68);
             this.btnToday.TabIndex = 4;
             this.btnToday.Text = "Today";
             this.btnToday.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
@@ -1169,18 +1119,16 @@
             // txtStudentUID
             // 
             this.txtStudentUID.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.tblStudentsBindingSource, "StudentUID", true));
-            this.txtStudentUID.Location = new System.Drawing.Point(1370, 1020);
-            this.txtStudentUID.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.txtStudentUID.Location = new System.Drawing.Point(913, 663);
             this.txtStudentUID.Name = "txtStudentUID";
-            this.txtStudentUID.Size = new System.Drawing.Size(13, 26);
+            this.txtStudentUID.Size = new System.Drawing.Size(10, 20);
             this.txtStudentUID.TabIndex = 146;
             // 
             // lblTime
             // 
             this.lblTime.AutoSize = true;
             this.lblTime.Font = new System.Drawing.Font("Arial Black", 85F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblTime.Location = new System.Drawing.Point(1982, -51);
-            this.lblTime.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblTime.Location = new System.Drawing.Point(1321, -33);
             this.lblTime.Name = "lblTime";
             this.lblTime.Size = new System.Drawing.Size(409, 160);
             this.lblTime.TabIndex = 147;
@@ -1191,10 +1139,9 @@
             this.txtNextPmtDateMain.BackColor = System.Drawing.SystemColors.GradientInactiveCaption;
             this.txtNextPmtDateMain.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.txtNextPmtDateMain.Font = new System.Drawing.Font("Comic Sans MS", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtNextPmtDateMain.Location = new System.Drawing.Point(2154, 1211);
-            this.txtNextPmtDateMain.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.txtNextPmtDateMain.Location = new System.Drawing.Point(1436, 787);
             this.txtNextPmtDateMain.Name = "txtNextPmtDateMain";
-            this.txtNextPmtDateMain.Size = new System.Drawing.Size(56, 30);
+            this.txtNextPmtDateMain.Size = new System.Drawing.Size(37, 30);
             this.txtNextPmtDateMain.TabIndex = 143;
             this.txtNextPmtDateMain.Visible = false;
             // 
@@ -1203,10 +1150,9 @@
             this.btnAttendance.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F);
             this.btnAttendance.Image = global::DojoSidekick.Properties.Resources.Attendance;
             this.btnAttendance.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.btnAttendance.Location = new System.Drawing.Point(2158, 1080);
-            this.btnAttendance.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.btnAttendance.Location = new System.Drawing.Point(1439, 702);
             this.btnAttendance.Name = "btnAttendance";
-            this.btnAttendance.Size = new System.Drawing.Size(184, 117);
+            this.btnAttendance.Size = new System.Drawing.Size(123, 76);
             this.btnAttendance.TabIndex = 140;
             this.btnAttendance.Text = "Attendance";
             this.btnAttendance.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
@@ -1218,8 +1164,7 @@
             this.lblKidsPct.AutoSize = true;
             this.lblKidsPct.BackColor = System.Drawing.Color.Transparent;
             this.lblKidsPct.Font = new System.Drawing.Font("Comic Sans MS", 24F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblKidsPct.Location = new System.Drawing.Point(1928, 471);
-            this.lblKidsPct.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblKidsPct.Location = new System.Drawing.Point(1285, 306);
             this.lblKidsPct.Name = "lblKidsPct";
             this.lblKidsPct.Size = new System.Drawing.Size(100, 45);
             this.lblKidsPct.TabIndex = 212;
@@ -1230,8 +1175,7 @@
             this.lblAdultPct.AutoSize = true;
             this.lblAdultPct.BackColor = System.Drawing.Color.Transparent;
             this.lblAdultPct.Font = new System.Drawing.Font("Comic Sans MS", 24F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblAdultPct.Location = new System.Drawing.Point(2474, 471);
-            this.lblAdultPct.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblAdultPct.Location = new System.Drawing.Point(1649, 306);
             this.lblAdultPct.Name = "lblAdultPct";
             this.lblAdultPct.Size = new System.Drawing.Size(100, 45);
             this.lblAdultPct.TabIndex = 213;
@@ -1240,10 +1184,9 @@
             // btnStudentUP
             // 
             this.btnStudentUP.Image = global::DojoSidekick.Properties.Resources.arrow_up_green;
-            this.btnStudentUP.Location = new System.Drawing.Point(1088, 160);
-            this.btnStudentUP.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.btnStudentUP.Location = new System.Drawing.Point(725, 104);
             this.btnStudentUP.Name = "btnStudentUP";
-            this.btnStudentUP.Size = new System.Drawing.Size(38, 37);
+            this.btnStudentUP.Size = new System.Drawing.Size(25, 24);
             this.btnStudentUP.TabIndex = 217;
             this.btnStudentUP.TextAlign = System.Drawing.ContentAlignment.TopCenter;
             this.btnStudentUP.UseVisualStyleBackColor = true;
@@ -1253,10 +1196,9 @@
             // btnStudentDown
             // 
             this.btnStudentDown.Image = global::DojoSidekick.Properties.Resources.arrow_down_green;
-            this.btnStudentDown.Location = new System.Drawing.Point(1144, 160);
-            this.btnStudentDown.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.btnStudentDown.Location = new System.Drawing.Point(763, 104);
             this.btnStudentDown.Name = "btnStudentDown";
-            this.btnStudentDown.Size = new System.Drawing.Size(42, 40);
+            this.btnStudentDown.Size = new System.Drawing.Size(28, 26);
             this.btnStudentDown.TabIndex = 216;
             this.btnStudentDown.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
             this.btnStudentDown.UseVisualStyleBackColor = true;
@@ -1267,10 +1209,9 @@
             // 
             this.btnNewVisitor.Image = global::DojoSidekick.Properties.Resources.Add_32;
             this.btnNewVisitor.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.btnNewVisitor.Location = new System.Drawing.Point(176, 974);
-            this.btnNewVisitor.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.btnNewVisitor.Location = new System.Drawing.Point(117, 633);
             this.btnNewVisitor.Name = "btnNewVisitor";
-            this.btnNewVisitor.Size = new System.Drawing.Size(82, 74);
+            this.btnNewVisitor.Size = new System.Drawing.Size(55, 48);
             this.btnNewVisitor.TabIndex = 220;
             this.btnNewVisitor.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
             this.btnNewVisitor.UseVisualStyleBackColor = true;
@@ -1281,10 +1222,9 @@
             this.ckbxAutoClearInactiveStudents.AutoSize = true;
             this.ckbxAutoClearInactiveStudents.Checked = true;
             this.ckbxAutoClearInactiveStudents.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.ckbxAutoClearInactiveStudents.Location = new System.Drawing.Point(436, 125);
-            this.ckbxAutoClearInactiveStudents.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.ckbxAutoClearInactiveStudents.Location = new System.Drawing.Point(291, 81);
             this.ckbxAutoClearInactiveStudents.Name = "ckbxAutoClearInactiveStudents";
-            this.ckbxAutoClearInactiveStudents.Size = new System.Drawing.Size(228, 24);
+            this.ckbxAutoClearInactiveStudents.Size = new System.Drawing.Size(160, 17);
             this.ckbxAutoClearInactiveStudents.TabIndex = 221;
             this.ckbxAutoClearInactiveStudents.Text = "Auto clear Inactive Students";
             this.ckbxAutoClearInactiveStudents.UseVisualStyleBackColor = true;
@@ -1292,10 +1232,9 @@
             // lblCurrentWeekday
             // 
             this.lblCurrentWeekday.AutoSize = true;
-            this.lblCurrentWeekday.Location = new System.Drawing.Point(772, 131);
-            this.lblCurrentWeekday.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblCurrentWeekday.Location = new System.Drawing.Point(515, 85);
             this.lblCurrentWeekday.Name = "lblCurrentWeekday";
-            this.lblCurrentWeekday.Size = new System.Drawing.Size(51, 20);
+            this.lblCurrentWeekday.Size = new System.Drawing.Size(35, 13);
             this.lblCurrentWeekday.TabIndex = 223;
             this.lblCurrentWeekday.Text = "label5";
             // 
@@ -1307,10 +1246,9 @@
             this.pnlPrepay.Controls.Add(this.dgPrepay);
             this.pnlPrepay.Controls.Add(this.lblTimerCheck);
             this.pnlPrepay.Controls.Add(this.lblStatus);
-            this.pnlPrepay.Location = new System.Drawing.Point(314, 311);
-            this.pnlPrepay.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.pnlPrepay.Location = new System.Drawing.Point(209, 202);
             this.pnlPrepay.Name = "pnlPrepay";
-            this.pnlPrepay.Size = new System.Drawing.Size(2086, 977);
+            this.pnlPrepay.Size = new System.Drawing.Size(1391, 635);
             this.pnlPrepay.TabIndex = 226;
             this.pnlPrepay.Visible = false;
             this.pnlPrepay.Paint += new System.Windows.Forms.PaintEventHandler(this.panel1_Paint);
@@ -1318,10 +1256,9 @@
             // btnPrePayOK
             // 
             this.btnPrePayOK.Image = global::DojoSidekick.Properties.Resources.Check_h;
-            this.btnPrePayOK.Location = new System.Drawing.Point(968, 766);
-            this.btnPrePayOK.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.btnPrePayOK.Location = new System.Drawing.Point(645, 498);
             this.btnPrePayOK.Name = "btnPrePayOK";
-            this.btnPrePayOK.Size = new System.Drawing.Size(140, 109);
+            this.btnPrePayOK.Size = new System.Drawing.Size(93, 71);
             this.btnPrePayOK.TabIndex = 229;
             this.btnPrePayOK.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
             this.btnPrePayOK.UseVisualStyleBackColor = true;
@@ -1330,22 +1267,20 @@
             // dgPrepay
             // 
             this.dgPrepay.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgPrepay.Location = new System.Drawing.Point(162, 88);
-            this.dgPrepay.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.dgPrepay.Location = new System.Drawing.Point(108, 57);
             this.dgPrepay.Name = "dgPrepay";
             this.dgPrepay.RowHeadersWidth = 62;
             this.dgPrepay.RowTemplate.DefaultCellStyle.Font = new System.Drawing.Font("Arial", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.dgPrepay.RowTemplate.Height = 30;
-            this.dgPrepay.Size = new System.Drawing.Size(1750, 614);
+            this.dgPrepay.Size = new System.Drawing.Size(1167, 399);
             this.dgPrepay.TabIndex = 228;
             // 
             // btnSlideshow
             // 
             this.btnSlideshow.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnSlideshow.Location = new System.Drawing.Point(1452, 35);
-            this.btnSlideshow.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.btnSlideshow.Location = new System.Drawing.Point(968, 23);
             this.btnSlideshow.Name = "btnSlideshow";
-            this.btnSlideshow.Size = new System.Drawing.Size(142, 89);
+            this.btnSlideshow.Size = new System.Drawing.Size(95, 58);
             this.btnSlideshow.TabIndex = 230;
             this.btnSlideshow.Text = "Slideshow";
             this.btnSlideshow.UseVisualStyleBackColor = true;
@@ -1353,10 +1288,9 @@
             // 
             // btnMoveWindow
             // 
-            this.btnMoveWindow.Location = new System.Drawing.Point(2022, 29);
-            this.btnMoveWindow.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.btnMoveWindow.Location = new System.Drawing.Point(1348, 19);
             this.btnMoveWindow.Name = "btnMoveWindow";
-            this.btnMoveWindow.Size = new System.Drawing.Size(114, 89);
+            this.btnMoveWindow.Size = new System.Drawing.Size(76, 58);
             this.btnMoveWindow.TabIndex = 230;
             this.btnMoveWindow.Text = "Move Window";
             this.btnMoveWindow.UseVisualStyleBackColor = true;
@@ -1384,28 +1318,41 @@
             this.pnlTimer.Controls.Add(this.lblTime1);
             this.pnlTimer.Controls.Add(this.lstRest);
             this.pnlTimer.Controls.Add(this.lstTime);
-            this.pnlTimer.Location = new System.Drawing.Point(3, -6);
+            this.pnlTimer.Location = new System.Drawing.Point(2, -4);
+            this.pnlTimer.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.pnlTimer.Name = "pnlTimer";
-            this.pnlTimer.Size = new System.Drawing.Size(2822, 1569);
+            this.pnlTimer.Size = new System.Drawing.Size(1881, 1020);
             this.pnlTimer.TabIndex = 231;
             this.pnlTimer.Visible = false;
+            // 
+            // lblStatusIndicator
+            // 
+            this.lblStatusIndicator.AutoSize = true;
+            this.lblStatusIndicator.BackColor = System.Drawing.Color.Blue;
+            this.lblStatusIndicator.Font = new System.Drawing.Font("Arial Black", 75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblStatusIndicator.ForeColor = System.Drawing.Color.White;
+            this.lblStatusIndicator.Location = new System.Drawing.Point(681, 221);
+            this.lblStatusIndicator.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.lblStatusIndicator.Name = "lblStatusIndicator";
+            this.lblStatusIndicator.Size = new System.Drawing.Size(398, 141);
+            this.lblStatusIndicator.TabIndex = 4;
+            this.lblStatusIndicator.Text = "Ready";
+            this.lblStatusIndicator.TextAlign = System.Drawing.ContentAlignment.TopCenter;
             // 
             // lblRoundMode
             // 
             this.lblRoundMode.AutoSize = true;
-            this.lblRoundMode.Location = new System.Drawing.Point(1016, 312);
-            this.lblRoundMode.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblRoundMode.Location = new System.Drawing.Point(677, 203);
             this.lblRoundMode.Name = "lblRoundMode";
-            this.lblRoundMode.Size = new System.Drawing.Size(60, 20);
+            this.lblRoundMode.Size = new System.Drawing.Size(41, 13);
             this.lblRoundMode.TabIndex = 22;
             this.lblRoundMode.Text = "label12";
             // 
             // btnSpotify
             // 
-            this.btnSpotify.Location = new System.Drawing.Point(1851, 1246);
-            this.btnSpotify.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.btnSpotify.Location = new System.Drawing.Point(1234, 810);
             this.btnSpotify.Name = "btnSpotify";
-            this.btnSpotify.Size = new System.Drawing.Size(120, 102);
+            this.btnSpotify.Size = new System.Drawing.Size(80, 66);
             this.btnSpotify.TabIndex = 21;
             this.btnSpotify.Text = "Spotify";
             this.btnSpotify.UseVisualStyleBackColor = true;
@@ -1415,19 +1362,19 @@
             // 
             this.btnClose.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.btnClose.Image = global::DojoSidekick.Properties.Resources.Close___48x48;
-            this.btnClose.Location = new System.Drawing.Point(2685, 18);
-            this.btnClose.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.btnClose.Location = new System.Drawing.Point(1790, 12);
             this.btnClose.Name = "btnClose";
-            this.btnClose.Size = new System.Drawing.Size(120, 111);
+            this.btnClose.Size = new System.Drawing.Size(80, 72);
             this.btnClose.TabIndex = 20;
             this.btnClose.UseVisualStyleBackColor = true;
             this.btnClose.Click += new System.EventHandler(this.btnClose_Click);
             // 
             // btn2Bells
             // 
-            this.btn2Bells.Location = new System.Drawing.Point(760, 1078);
+            this.btn2Bells.Location = new System.Drawing.Point(507, 701);
+            this.btn2Bells.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.btn2Bells.Name = "btn2Bells";
-            this.btn2Bells.Size = new System.Drawing.Size(108, 80);
+            this.btn2Bells.Size = new System.Drawing.Size(72, 52);
             this.btn2Bells.TabIndex = 8;
             this.btn2Bells.Text = "Play 2 Bells";
             this.btn2Bells.UseVisualStyleBackColor = true;
@@ -1435,10 +1382,9 @@
             // 
             // btnPlayChime
             // 
-            this.btnPlayChime.Location = new System.Drawing.Point(634, 1078);
-            this.btnPlayChime.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.btnPlayChime.Location = new System.Drawing.Point(423, 701);
             this.btnPlayChime.Name = "btnPlayChime";
-            this.btnPlayChime.Size = new System.Drawing.Size(112, 80);
+            this.btnPlayChime.Size = new System.Drawing.Size(75, 52);
             this.btnPlayChime.TabIndex = 7;
             this.btnPlayChime.Text = "Play 3 Bells";
             this.btnPlayChime.UseVisualStyleBackColor = true;
@@ -1451,8 +1397,7 @@
             this.lblCountdown.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
             this.lblCountdown.Font = new System.Drawing.Font("Arial Black", 300F, System.Drawing.FontStyle.Bold);
             this.lblCountdown.ForeColor = System.Drawing.Color.White;
-            this.lblCountdown.Location = new System.Drawing.Point(1020, 340);
-            this.lblCountdown.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblCountdown.Location = new System.Drawing.Point(680, 221);
             this.lblCountdown.Name = "lblCountdown";
             this.lblCountdown.Size = new System.Drawing.Size(1171, 566);
             this.lblCountdown.TabIndex = 5;
@@ -1463,7 +1408,8 @@
             // 
             this.label11.AutoSize = true;
             this.label11.Font = new System.Drawing.Font("Arial Black", 75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label11.Location = new System.Drawing.Point(1219, 18);
+            this.label11.Location = new System.Drawing.Point(813, 12);
+            this.label11.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label11.Name = "label11";
             this.label11.Size = new System.Drawing.Size(752, 141);
             this.label11.TabIndex = 4;
@@ -1474,9 +1420,10 @@
             this.btnReset.BackColor = System.Drawing.Color.Blue;
             this.btnReset.Font = new System.Drawing.Font("Arial", 36F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnReset.ForeColor = System.Drawing.Color.White;
-            this.btnReset.Location = new System.Drawing.Point(622, 782);
+            this.btnReset.Location = new System.Drawing.Point(415, 508);
+            this.btnReset.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.btnReset.Name = "btnReset";
-            this.btnReset.Size = new System.Drawing.Size(288, 202);
+            this.btnReset.Size = new System.Drawing.Size(192, 131);
             this.btnReset.TabIndex = 3;
             this.btnReset.Text = "Reset";
             this.btnReset.UseVisualStyleBackColor = false;
@@ -1487,9 +1434,10 @@
             this.btnResume.BackColor = System.Drawing.Color.Brown;
             this.btnResume.Font = new System.Drawing.Font("Arial", 30F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnResume.ForeColor = System.Drawing.Color.White;
-            this.btnResume.Location = new System.Drawing.Point(622, 549);
+            this.btnResume.Location = new System.Drawing.Point(415, 357);
+            this.btnResume.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.btnResume.Name = "btnResume";
-            this.btnResume.Size = new System.Drawing.Size(288, 202);
+            this.btnResume.Size = new System.Drawing.Size(192, 131);
             this.btnResume.TabIndex = 3;
             this.btnResume.Text = "Resume";
             this.btnResume.UseVisualStyleBackColor = false;
@@ -1501,9 +1449,10 @@
             this.btnPause.BackColor = System.Drawing.Color.Crimson;
             this.btnPause.Font = new System.Drawing.Font("Arial", 36F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnPause.ForeColor = System.Drawing.Color.White;
-            this.btnPause.Location = new System.Drawing.Point(622, 549);
+            this.btnPause.Location = new System.Drawing.Point(415, 357);
+            this.btnPause.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.btnPause.Name = "btnPause";
-            this.btnPause.Size = new System.Drawing.Size(288, 202);
+            this.btnPause.Size = new System.Drawing.Size(192, 131);
             this.btnPause.TabIndex = 3;
             this.btnPause.Text = "Pause";
             this.btnPause.UseVisualStyleBackColor = false;
@@ -1513,9 +1462,10 @@
             // 
             this.btnGo.BackColor = System.Drawing.Color.LawnGreen;
             this.btnGo.Font = new System.Drawing.Font("Arial", 36F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnGo.Location = new System.Drawing.Point(622, 312);
+            this.btnGo.Location = new System.Drawing.Point(415, 203);
+            this.btnGo.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.btnGo.Name = "btnGo";
-            this.btnGo.Size = new System.Drawing.Size(292, 202);
+            this.btnGo.Size = new System.Drawing.Size(195, 131);
             this.btnGo.TabIndex = 3;
             this.btnGo.Text = "GO";
             this.btnGo.UseVisualStyleBackColor = false;
@@ -1536,9 +1486,10 @@
             "15",
             "20",
             "25"});
-            this.comboBox1.Location = new System.Drawing.Point(578, 168);
+            this.comboBox1.Location = new System.Drawing.Point(385, 109);
+            this.comboBox1.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.comboBox1.Name = "comboBox1";
-            this.comboBox1.Size = new System.Drawing.Size(402, 65);
+            this.comboBox1.Size = new System.Drawing.Size(269, 65);
             this.comboBox1.TabIndex = 2;
             this.comboBox1.Text = "Continuous";
             // 
@@ -1546,7 +1497,8 @@
             // 
             this.label10.AutoSize = true;
             this.label10.Font = new System.Drawing.Font("Arial", 36F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label10.Location = new System.Drawing.Point(666, 81);
+            this.label10.Location = new System.Drawing.Point(444, 53);
+            this.label10.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label10.Name = "label10";
             this.label10.Size = new System.Drawing.Size(202, 56);
             this.label10.TabIndex = 1;
@@ -1556,7 +1508,8 @@
             // 
             this.label9.AutoSize = true;
             this.label9.Font = new System.Drawing.Font("Arial", 36F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label9.Location = new System.Drawing.Point(310, 78);
+            this.label9.Location = new System.Drawing.Point(207, 51);
+            this.label9.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label9.Name = "label9";
             this.label9.Size = new System.Drawing.Size(129, 56);
             this.label9.TabIndex = 1;
@@ -1566,7 +1519,8 @@
             // 
             this.lblTime1.AutoSize = true;
             this.lblTime1.Font = new System.Drawing.Font("Arial", 36F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblTime1.Location = new System.Drawing.Point(50, 75);
+            this.lblTime1.Location = new System.Drawing.Point(33, 49);
+            this.lblTime1.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblTime1.Name = "lblTime1";
             this.lblTime1.Size = new System.Drawing.Size(136, 56);
             this.lblTime1.TabIndex = 1;
@@ -1588,9 +1542,10 @@
             "4:00",
             "4:30",
             "5:00"});
-            this.lstRest.Location = new System.Drawing.Point(303, 168);
+            this.lstRest.Location = new System.Drawing.Point(202, 109);
+            this.lstRest.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.lstRest.Name = "lstRest";
-            this.lstRest.Size = new System.Drawing.Size(226, 953);
+            this.lstRest.Size = new System.Drawing.Size(152, 588);
             this.lstRest.TabIndex = 0;
             this.lstRest.SelectedIndexChanged += new System.EventHandler(this.lstRest_SelectedIndexChanged);
             // 
@@ -1610,19 +1565,19 @@
             "4:00",
             "4:30",
             "5:00"});
-            this.lstTime.Location = new System.Drawing.Point(34, 168);
+            this.lstTime.Location = new System.Drawing.Point(23, 109);
+            this.lstTime.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.lstTime.Name = "lstTime";
-            this.lstTime.Size = new System.Drawing.Size(226, 953);
+            this.lstTime.Size = new System.Drawing.Size(152, 588);
             this.lstTime.TabIndex = 0;
             this.lstTime.SelectedIndexChanged += new System.EventHandler(this.lstTime_SelectedIndexChanged);
             // 
             // btnTimer
             // 
             this.btnTimer.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnTimer.Location = new System.Drawing.Point(1605, 35);
-            this.btnTimer.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.btnTimer.Location = new System.Drawing.Point(1070, 23);
             this.btnTimer.Name = "btnTimer";
-            this.btnTimer.Size = new System.Drawing.Size(112, 89);
+            this.btnTimer.Size = new System.Drawing.Size(75, 58);
             this.btnTimer.TabIndex = 232;
             this.btnTimer.Text = "Timer";
             this.btnTimer.UseVisualStyleBackColor = true;
@@ -1640,26 +1595,12 @@
             this.cbxOpenSpotify.Checked = true;
             this.cbxOpenSpotify.CheckState = System.Windows.Forms.CheckState.Checked;
             this.cbxOpenSpotify.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.cbxOpenSpotify.Location = new System.Drawing.Point(1748, 65);
-            this.cbxOpenSpotify.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.cbxOpenSpotify.Location = new System.Drawing.Point(1165, 42);
             this.cbxOpenSpotify.Name = "cbxOpenSpotify";
             this.cbxOpenSpotify.Size = new System.Drawing.Size(137, 28);
             this.cbxOpenSpotify.TabIndex = 233;
             this.cbxOpenSpotify.Text = "Open Spotify";
             this.cbxOpenSpotify.UseVisualStyleBackColor = true;
-            // 
-            // lblStatusIndicator
-            // 
-            this.lblStatusIndicator.AutoSize = true;
-            this.lblStatusIndicator.BackColor = System.Drawing.Color.Blue;
-            this.lblStatusIndicator.Font = new System.Drawing.Font("Arial Black", 75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblStatusIndicator.ForeColor = System.Drawing.Color.White;
-            this.lblStatusIndicator.Location = new System.Drawing.Point(1021, 340);
-            this.lblStatusIndicator.Name = "lblStatusIndicator";
-            this.lblStatusIndicator.Size = new System.Drawing.Size(398, 141);
-            this.lblStatusIndicator.TabIndex = 4;
-            this.lblStatusIndicator.Text = "Ready";
-            this.lblStatusIndicator.TextAlign = System.Drawing.ContentAlignment.TopCenter;
             // 
             // tblStudentsBindingSource
             // 
@@ -1704,12 +1645,12 @@
             // 
             // frmSignIn2
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.AutoScroll = true;
             this.BackColor = System.Drawing.SystemColors.GradientInactiveCaption;
             this.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
-            this.ClientSize = new System.Drawing.Size(2886, 1632);
+            this.ClientSize = new System.Drawing.Size(1924, 1061);
             this.Controls.Add(this.pnlTimer);
             this.Controls.Add(this.cbxOpenSpotify);
             this.Controls.Add(this.btnTimer);
@@ -1755,7 +1696,6 @@
             this.Controls.Add(adultsClassCountLabel);
             this.Controls.Add(this.lblTime);
             this.Controls.Add(this.txtStudentUID);
-            this.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.Name = "frmSignIn2";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Sign-in Form";

@@ -1023,6 +1023,7 @@ namespace DojoSidekick
 
         private void btnTimer_Click_1(object sender, EventArgs e)
         {
+            appGlobals.roundMode = -2;  // Ready Status
             try
             {
                 if (cbxOpenSpotify.Checked)
@@ -1163,7 +1164,7 @@ namespace DojoSidekick
 
         private void lstTime_SelectedIndexChanged(object sender, EventArgs e)
         {
-            if (appGlobals.roundMode == 0)  // only set countdown if counter is not active, otherwise it will update on next cycle
+            if (appGlobals.roundMode == 0 || appGlobals.roundMode == -2)  // only set countdown if counter is not active, otherwise it will update on next cycle
             {   
                 appGlobals.countdown = (lstTime.SelectedIndex + 1) * 30;
                 ts = TimeSpan.FromSeconds(appGlobals.countdown);

@@ -75,7 +75,7 @@
             this.btnExit.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnExit.Image = global::DojoSidekick.Properties.Resources.Close___48x48;
             this.btnExit.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.btnExit.Location = new System.Drawing.Point(1198, 14);
+            this.btnExit.Location = new System.Drawing.Point(1204, 26);
             this.btnExit.Name = "btnExit";
             this.btnExit.Size = new System.Drawing.Size(120, 93);
             this.btnExit.TabIndex = 3;
@@ -445,9 +445,9 @@
             // sfDataGrid1
             // 
             this.sfDataGrid1.AccessibleName = "Table";
-            this.sfDataGrid1.Location = new System.Drawing.Point(21, 26);
+            this.sfDataGrid1.Location = new System.Drawing.Point(12, 26);
             this.sfDataGrid1.Name = "sfDataGrid1";
-            this.sfDataGrid1.Size = new System.Drawing.Size(1079, 261);
+            this.sfDataGrid1.Size = new System.Drawing.Size(1159, 261);
             this.sfDataGrid1.TabIndex = 40;
             this.sfDataGrid1.Text = "sfDataGrid1";
             this.sfDataGrid1.CurrentCellEndEdit += new Syncfusion.WinForms.DataGrid.Events.CurrentCellEndEditEventHandler(this.sfDataGrid1_CurrentCellEndEdit);

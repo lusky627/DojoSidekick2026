@@ -10,6 +10,8 @@ using System.Data.SqlClient;
 using System.Diagnostics;
 using System.Net;
 using System.Net.Mail;
+using System.Threading;
+using System.Windows.Forms.DataVisualization.Charting;
 
 
 namespace DojoSidekick
@@ -28,6 +30,7 @@ namespace DojoSidekick
         public static int countdown = 90;
         public static int roundMode = 0; // 0= stopped, 1=running, 2 = resting
         public static string roundStatus = "";
+        
 
     }
 
@@ -43,12 +46,31 @@ namespace DojoSidekick
         [STAThread]
         static void Main()
         {
-            Application.EnableVisualStyles();
-            Application.SetCompatibleTextRenderingDefault(false);
-            
-            Application.Run(new Main());
-            //Application.Run(new frmStudents());
+            //Application.EnableVisualStyles();
+            //Application.SetCompatibleTextRenderingDefault(false);
+
             //Application.Run(new Main());
+
+         
+            
+            bool instanceCountOne = false;
+
+            using (Mutex mtex = new Mutex(true, "DojoSidekick", out instanceCountOne))
+            {
+                if (instanceCountOne)
+                {
+                    Application.EnableVisualStyles();
+                    Application.SetCompatibleTextRenderingDefault(false);
+                    Application.Run(new Main());
+                    mtex.ReleaseMutex();
+                }
+                else
+                {
+                    MessageBox.Show("An application instance is already running");
+                }
+            }
+            
+
         }
 
        
@@ -62,6 +84,8 @@ namespace DojoSidekick
         {
 
         }
+
+        
 
 
         public static string getSetupParameter(string setupParameter, string parameterType)
