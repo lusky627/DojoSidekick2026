@@ -11,6 +11,7 @@ using System.Data.SqlClient;
 using Microsoft.VisualBasic;
 using Microsoft.ReportingServices.ReportProcessing.OnDemandReportObjectModel;
 
+
 namespace DojoSidekick
 {
     public partial class frmSetup : Form
@@ -44,26 +45,18 @@ namespace DojoSidekick
                 appGlobals.currentConnection.Open();
             int rowCnt = 1;
             cmd.CommandText = "SELECT setupParameter, setupValueString FROM tblSetup";
-            SqlDataReader rdr = cmd.ExecuteReader();
-            sfGridSetupParams.RowCount = 10;
-            sfGridSetupParams.ColCount = 2;
+            DataTable dt = new DataTable();
 
-            sfGridSetupParams.ColWidths[1] = 200;
-            sfGridSetupParams.ColWidths[2] = 900;
-            sfGridSetupParams.ShowColumnHeaders = false;
-            int rowHeight = 30;
-            for (int i = 1; i < 10; i++)    
-                sfGridSetupParams.RowHeights[i] = rowHeight;
+            SqlDataAdapter da = new SqlDataAdapter(cmd);
+            da.Fill(dt);
+            sfDataGrid1.DataSource = dt;
+            sfDataGrid1.Columns[0].Width = 200;
+            sfDataGrid1.Columns[1].Width = 600;
+            sfDataGrid1.Columns[0].HeaderText = "Col 1";
+            sfDataGrid1.Columns[1].HeaderText = "col2";
             
-
-            while (rdr.Read())
-            {
-                sfGridSetupParams.Model[rowCnt,1].CellValue = rdr["setupParameter"].ToString();
-                sfGridSetupParams.Model[rowCnt,2].CellValue = rdr["setupValueString"].ToString();
-                rowCnt++;
-            }
-            rdr.Close();
             appGlobals.currentConnection.Close();
+            da.Dispose();
         }
 
         private void loadAllSetup()
@@ -764,7 +757,18 @@ namespace DojoSidekick
 
         private void sfGridSetupParams_CurrentCellEditingComplete(object sender, EventArgs e)
         {
-            Console.WriteLine(e.ToString());
+
+
+        }
+
+        private void sfGridSetupParams_CurrentCellChanged(object sender, EventArgs e)
+        {
+            Console.WriteLine(e);
+            }
+
+        private void sfDataGrid1_CurrentCellEndEdit(object sender, Syncfusion.WinForms.DataGrid.Events.CurrentCellEndEditEventArgs e)
+        {
+            Console.WriteLine(e.DataRow.ToString());    
         }
     }
-}
+}   
