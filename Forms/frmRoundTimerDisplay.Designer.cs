@@ -33,6 +33,7 @@
             this.timer1 = new System.Windows.Forms.Timer(this.components);
             this.lblStatus = new System.Windows.Forms.Label();
             this.lblRoundMode = new System.Windows.Forms.Label();
+            this.txtRoundCounter = new System.Windows.Forms.TextBox();
             this.SuspendLayout();
             // 
             // lblCountdown
@@ -77,12 +78,27 @@
             this.lblRoundMode.TabIndex = 7;
             this.lblRoundMode.Text = "label1";
             // 
+            // txtRoundCounter
+            // 
+            this.txtRoundCounter.BackColor = System.Drawing.Color.Blue;
+            this.txtRoundCounter.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.txtRoundCounter.Font = new System.Drawing.Font("Arial Black", 75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtRoundCounter.ForeColor = System.Drawing.Color.White;
+            this.txtRoundCounter.Location = new System.Drawing.Point(2786, 1967);
+            this.txtRoundCounter.Name = "txtRoundCounter";
+            this.txtRoundCounter.Size = new System.Drawing.Size(1026, 142);
+            this.txtRoundCounter.TabIndex = 9;
+            this.txtRoundCounter.Text = "Round 1";
+            this.txtRoundCounter.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
+            // 
             // frmRoundTimerDisplay
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.AutoScroll = true;
             this.BackColor = System.Drawing.Color.Blue;
-            this.ClientSize = new System.Drawing.Size(2529, 1433);
+            this.ClientSize = new System.Drawing.Size(3824, 2121);
+            this.Controls.Add(this.txtRoundCounter);
             this.Controls.Add(this.lblRoundMode);
             this.Controls.Add(this.lblStatus);
             this.Controls.Add(this.lblCountdown);
@@ -99,5 +115,6 @@
         private System.Windows.Forms.Timer timer1;
         private System.Windows.Forms.Label lblStatus;
         private System.Windows.Forms.Label lblRoundMode;
+        private System.Windows.Forms.TextBox txtRoundCounter;
     }
 }

@@ -76,7 +76,8 @@ namespace DojoSidekick
             lstTime.SelectedIndex = 3;
             appGlobals.roundMode = -2;
             appGlobals.roundStatus = "Ready";
-
+            appGlobals.roundCount = 1;
+            appGlobals.roundMaxCount = 0;
         }
 
         public void loadSounds()
@@ -1071,14 +1072,17 @@ namespace DojoSidekick
         {
             lblRoundMode.Text = appGlobals.roundMode.ToString();
 
-            // 0 = Paused, 1=running, 2 = resting, -1 = starting, -2=Ready
+            if (appGlobals.roundMaxCount > 0)    // counting down
+                txtRoundCounter.Text = "Round " + appGlobals.roundCount.ToString() + " of " + appGlobals.roundMaxCount.ToString();
+            else
+                txtRoundCounter.Text = "Round " + appGlobals.roundCount.ToString();
+
+
+            // 0 = Paused, 1=running, 2 = resting, -1 = starting, -2=Ready 3 = Rounds Complete
             if (appGlobals.roundMode == 0)
             {
                 appGlobals.roundStatus = "Paused";
-                lblCountdown.BackColor = Color.Orange;
-                lblCountdown.ForeColor = Color.Black;
-                lblStatusIndicator.BackColor = Color.Orange;
-                lblStatusIndicator.ForeColor = Color.Black;
+                setControlColors(Color.Black, Color.Orange);
                 ts = TimeSpan.FromSeconds(appGlobals.countdown);
                 lblCountdown.Text = ts.ToString(@"m\:ss");
                 if (appGlobals.countdown == 0)
@@ -1096,10 +1100,7 @@ namespace DojoSidekick
             else if (appGlobals.roundMode == -1)
             {
                 appGlobals.roundStatus = "Starting...";
-                lblCountdown.BackColor = Color.Black;
-                lblCountdown.ForeColor = Color.White;
-                lblStatusIndicator.BackColor = Color.Black;
-                lblStatusIndicator.ForeColor = Color.White;
+                setControlColors(Color.White, Color.Black);
                 appGlobals.countdown = appGlobals.countdown - 1;
                 ts = TimeSpan.FromSeconds(appGlobals.countdown);
                 lblCountdown.Text = ts.ToString(@"m\:ss");
@@ -1116,58 +1117,82 @@ namespace DojoSidekick
             }
             else if (appGlobals.roundMode == 1)
             {
-                lblCountdown.BackColor = Color.Green;
-                lblCountdown.ForeColor = Color.White;
-                lblStatusIndicator.BackColor = Color.Green;
-                lblStatusIndicator.ForeColor = Color.White;
+                setControlColors(Color.White, Color.Green);               
                 appGlobals.roundStatus = "Active";
                 appGlobals.countdown = appGlobals.countdown - 1;
+
+
                 ts = TimeSpan.FromSeconds(appGlobals.countdown);
                 lblCountdown.Text = ts.ToString(@"m\:ss");
                 if (appGlobals.countdown == 0)
                 {
-                    roundChimePlayer.Stream = Properties.Resources._3BellDing;
-                    roundChimePlayer.Play();
-                    appGlobals.countdown = (lstRest.SelectedIndex + 1) * 30;
-                    ts = TimeSpan.FromSeconds(appGlobals.countdown);
-                    lblCountdown.Text = ts.ToString(@"m\:ss");
-                    appGlobals.roundMode = 2;
+                    if (manageRoundCount() == 0)    // Not expired
+                    {
+                        roundChimePlayer.Stream = Properties.Resources._3BellDing;
+                        roundChimePlayer.Play();
+                        appGlobals.countdown = (lstRest.SelectedIndex + 1) * 30;
+                        ts = TimeSpan.FromSeconds(appGlobals.countdown);
+                        lblCountdown.Text = ts.ToString(@"m\:ss");
+                        appGlobals.roundMode = 2;
+                    }
                 }
             }
             else if (appGlobals.roundMode == 2)
             {
                 appGlobals.roundStatus = "Rest";
-                lblCountdown.BackColor = Color.Red;
-                lblCountdown.ForeColor = Color.White;
-                lblStatusIndicator.BackColor = Color.Red;
-                lblStatusIndicator.ForeColor = Color.White;
+                
                 appGlobals.countdown = appGlobals.countdown - 1;
                 ts = TimeSpan.FromSeconds(appGlobals.countdown);
                 lblCountdown.Text = ts.ToString(@"m\:ss");
                 if (appGlobals.countdown == 0)
                 {
-                    roundChimePlayer.Stream = Properties.Resources._2BellDing;
-                    roundChimePlayer.Play();
-                    appGlobals.countdown = (lstTime.SelectedIndex + 1) * 30;
-                    lblCountdown.Text = appGlobals.countdown.ToString();
-                    ts = TimeSpan.FromSeconds(appGlobals.countdown);
-                    lblCountdown.Text = ts.ToString(@"m\:ss");
-                    appGlobals.roundMode = 1;
+                    if (manageRoundCount() == 0)    // Not expired
+                    {
+                        roundChimePlayer.Stream = Properties.Resources._2BellDing;
+                        roundChimePlayer.Play();
+                        appGlobals.countdown = (lstTime.SelectedIndex + 1) * 30;
+                        lblCountdown.Text = appGlobals.countdown.ToString();
+                        ts = TimeSpan.FromSeconds(appGlobals.countdown);
+                        lblCountdown.Text = ts.ToString(@"m\:ss");
+                        appGlobals.roundMode = 1;
+                    }
 
                 }
             }
 
             else
             {
-                lblCountdown.BackColor = Color.Blue;
-                lblCountdown.ForeColor = Color.White;
-                lblStatusIndicator.BackColor = Color.Blue;
-                lblStatusIndicator.ForeColor = Color.White;
-                appGlobals.roundStatus = "Ready";
+                setControlColors(Color.White, Color.Blue);
+                appGlobals.roundStatus       = "Ready";
             }
+
             lblStatusIndicator.Text = appGlobals.roundStatus;
         }
 
+        private void setControlColors(Color foreGround, Color backGround)
+        {
+            lblCountdown.BackColor = backGround;
+            lblCountdown.ForeColor = foreGround;
+            lblStatusIndicator.BackColor = backGround;
+            lblStatusIndicator.ForeColor = foreGround;
+            txtRoundCounter.BackColor = backGround;
+            txtRoundCounter.ForeColor = foreGround;
+        }
+
+        private int manageRoundCount()
+        {
+            if (appGlobals.roundCount == appGlobals.roundMaxCount)
+            {
+                appGlobals.roundMode = 3;  //Rounds complete
+                roundChimePlayer.Stream = Properties.Resources._3BellDing;
+                roundChimePlayer.Play();
+                roundChimePlayer.Play();
+                return 1;   // roundCount not expired
+            }
+            
+            appGlobals.roundCount++;
+            return 0;
+        }
         private void btnPlayChime_Click(object sender, EventArgs e)
         {
             roundChimePlayer.Stream = Properties.Resources._3BellDing;
@@ -1220,6 +1245,11 @@ namespace DojoSidekick
         private void btnReset_Click(object sender, EventArgs e)
         {
             appGlobals.roundMode = -2;
+            if (appGlobals.roundMaxCount == 0)
+                appGlobals.roundCount = 1;
+            else
+                appGlobals.roundCount = appGlobals.roundMaxCount;
+
             appGlobals.countdown = (lstTime.SelectedIndex + 1) * 30;
             ts = TimeSpan.FromSeconds(appGlobals.countdown);
             lblCountdown.Text = ts.ToString(@"m\:ss");
@@ -1254,6 +1284,21 @@ namespace DojoSidekick
                 p.Start();
             }
             catch { }
+        }
+
+        private void ddlRoundCounter_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (ddlRoundCounter.SelectedIndex == 0)
+            {
+                appGlobals.roundMaxCount = 0;   // Indicates we're in continuous mode
+                appGlobals.roundCount    = 0;   // Resets the counter
+            }                
+            else
+            {
+                appGlobals.roundMaxCount = Convert.ToInt16(ddlRoundCounter.Items[ddlRoundCounter.SelectedIndex].ToString());
+                appGlobals.roundCount = 1;
+            }
+                
         }
     }
 }

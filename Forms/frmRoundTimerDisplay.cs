@@ -24,52 +24,47 @@ namespace DojoSidekick.Forms
 
         }
 
+        private void setControlColors(Color foreGround, Color backGround)
+        {
+            this.BackColor            = backGround;
+            this.ForeColor            = foreGround;
+            lblCountdown.BackColor    = backGround;
+            lblCountdown.ForeColor    = foreGround;
+            lblStatus.BackColor       = backGround;
+            lblStatus.ForeColor       = foreGround;
+            txtRoundCounter.BackColor = backGround;
+            txtRoundCounter.ForeColor = foreGround;
+        }
+
         private void timer1_Tick(object sender, EventArgs e)
         {
-      
+            if (appGlobals.roundMaxCount > 0)    // counting down
+                txtRoundCounter.Text = "Round " + appGlobals.roundCount.ToString() + " of " + appGlobals.roundMaxCount.ToString();
+            else
+                txtRoundCounter.Text = "Round " + appGlobals.roundCount.ToString();
+
             switch (appGlobals.roundMode)
             {
                 case -1:
-                    this.BackColor = Color.Black;
-                    this.ForeColor = Color.White;
-                    lblCountdown.BackColor = Color.Black;
-                    lblCountdown.ForeColor = Color.White;
-                    lblStatus.BackColor = Color.Black;
-                    lblStatus.ForeColor = Color.White;
+                    setControlColors(Color.White, Color.Black);
                    break;
                 case 0:
-                    this.BackColor = Color.Orange;
-                    lblCountdown.BackColor = Color.Orange;
-                    lblCountdown.ForeColor = Color.Black;
-                    lblStatus.BackColor = Color.Orange;
-                    lblStatus.ForeColor = Color.Black;
+                    setControlColors(Color.Black, Color.Orange);
                     break;
                 case 1:
-                    this.BackColor = Color.Green;
-                    lblCountdown.BackColor = Color.Green;
-                    lblCountdown.ForeColor = Color.White;
-                    lblStatus.BackColor = Color.Green;
-                    lblStatus.ForeColor = Color.White;
+                    setControlColors(Color.White, Color.Green);
                     break;
                 case 2:
-                    this.BackColor = Color.Red;
-                    lblCountdown.BackColor = Color.Red;
-                    lblCountdown.ForeColor = Color.White;
-                    lblStatus.BackColor = Color.Red;
-                    lblStatus.ForeColor = Color.White;
+                    setControlColors(Color.White, Color.Red);
                     break;
                 default:
-                    this.BackColor = Color.Blue;
-                    lblCountdown.BackColor = Color.Blue ;
-                    lblCountdown.ForeColor = Color.White;
-                    lblStatus.BackColor = Color.Blue;
-                    lblStatus.ForeColor = Color.White;
+                    setControlColors(Color.White, Color.Blue);
                     break;
             }
 
             ts = TimeSpan.FromSeconds(appGlobals.countdown);
             lblCountdown.Text = ts.ToString(@"m\:ss");
-            lblStatus.Text = appGlobals.roundStatus;
+            lblStatus.Text    = appGlobals.roundStatus;
             lblRoundMode.Text = appGlobals.roundMode.ToString();
         }
     }
