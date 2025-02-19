@@ -55,6 +55,8 @@
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle12 = new System.Windows.Forms.DataGridViewCellStyle();
             this.dtpCurrentDate = new System.Windows.Forms.DateTimePicker();
             this.studentIDTextBox = new System.Windows.Forms.TextBox();
+            this.tblStudentsBindingSource = new System.Windows.Forms.BindingSource(this.components);
+            this.DojoSidekickData = new DojoSidekick.DojoSidekickData();
             this.lblClass = new System.Windows.Forms.Label();
             this.dgInstructors = new System.Windows.Forms.DataGridView();
             this.InstructorStudentIDColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -150,8 +152,6 @@
             this.btnTimer = new System.Windows.Forms.Button();
             this.tmrRounds = new System.Windows.Forms.Timer(this.components);
             this.cbxOpenSpotify = new System.Windows.Forms.CheckBox();
-            this.tblStudentsBindingSource = new System.Windows.Forms.BindingSource(this.components);
-            this.DojoSidekickData = new DojoSidekick.DojoSidekickData();
             this.tblStudentsWithMemberTypesBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.tableAdapterManager = new DojoSidekick.DojoSidekickDataTableAdapters.TableAdapterManager();
             this.tblRankTableAdapter = new DojoSidekick.DojoSidekickDataTableAdapters.tblRankTableAdapter();
@@ -169,6 +169,8 @@
             label7 = new System.Windows.Forms.Label();
             label8 = new System.Windows.Forms.Label();
             label5 = new System.Windows.Forms.Label();
+            ((System.ComponentModel.ISupportInitialize)(this.tblStudentsBindingSource)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.DojoSidekickData)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgInstructors)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgStudents)).BeginInit();
             this.pnlStudent.SuspendLayout();
@@ -181,8 +183,6 @@
             this.pnlPrepay.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgPrepay)).BeginInit();
             this.pnlTimer.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.tblStudentsBindingSource)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.DojoSidekickData)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.tblStudentsWithMemberTypesBindingSource)).BeginInit();
             this.SuspendLayout();
             // 
@@ -330,6 +330,16 @@
             this.studentIDTextBox.Name = "studentIDTextBox";
             this.studentIDTextBox.Size = new System.Drawing.Size(79, 19);
             this.studentIDTextBox.TabIndex = 8;
+            // 
+            // tblStudentsBindingSource
+            // 
+            this.tblStudentsBindingSource.DataMember = "tblstudents";
+            this.tblStudentsBindingSource.DataSource = this.DojoSidekickData;
+            // 
+            // DojoSidekickData
+            // 
+            this.DojoSidekickData.DataSetName = "DojoSidekickData";
+            this.DojoSidekickData.SchemaSerializationMode = System.Data.SchemaSerializationMode.IncludeSchema;
             // 
             // lblClass
             // 
@@ -1319,7 +1329,7 @@
             this.pnlTimer.Controls.Add(this.lstRest);
             this.pnlTimer.Controls.Add(this.lstTime);
             this.pnlTimer.Location = new System.Drawing.Point(2, -4);
-            this.pnlTimer.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.pnlTimer.Margin = new System.Windows.Forms.Padding(2);
             this.pnlTimer.Name = "pnlTimer";
             this.pnlTimer.Size = new System.Drawing.Size(1881, 1020);
             this.pnlTimer.TabIndex = 231;
@@ -1372,7 +1382,7 @@
             // btn2Bells
             // 
             this.btn2Bells.Location = new System.Drawing.Point(507, 701);
-            this.btn2Bells.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.btn2Bells.Margin = new System.Windows.Forms.Padding(2);
             this.btn2Bells.Name = "btn2Bells";
             this.btn2Bells.Size = new System.Drawing.Size(72, 52);
             this.btn2Bells.TabIndex = 8;
@@ -1421,7 +1431,7 @@
             this.btnReset.Font = new System.Drawing.Font("Arial", 36F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnReset.ForeColor = System.Drawing.Color.White;
             this.btnReset.Location = new System.Drawing.Point(415, 508);
-            this.btnReset.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.btnReset.Margin = new System.Windows.Forms.Padding(2);
             this.btnReset.Name = "btnReset";
             this.btnReset.Size = new System.Drawing.Size(192, 131);
             this.btnReset.TabIndex = 3;
@@ -1435,7 +1445,7 @@
             this.btnResume.Font = new System.Drawing.Font("Arial", 30F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnResume.ForeColor = System.Drawing.Color.White;
             this.btnResume.Location = new System.Drawing.Point(415, 357);
-            this.btnResume.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.btnResume.Margin = new System.Windows.Forms.Padding(2);
             this.btnResume.Name = "btnResume";
             this.btnResume.Size = new System.Drawing.Size(192, 131);
             this.btnResume.TabIndex = 3;
@@ -1450,7 +1460,7 @@
             this.btnPause.Font = new System.Drawing.Font("Arial", 36F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnPause.ForeColor = System.Drawing.Color.White;
             this.btnPause.Location = new System.Drawing.Point(415, 357);
-            this.btnPause.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.btnPause.Margin = new System.Windows.Forms.Padding(2);
             this.btnPause.Name = "btnPause";
             this.btnPause.Size = new System.Drawing.Size(192, 131);
             this.btnPause.TabIndex = 3;
@@ -1463,7 +1473,7 @@
             this.btnGo.BackColor = System.Drawing.Color.LawnGreen;
             this.btnGo.Font = new System.Drawing.Font("Arial", 36F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnGo.Location = new System.Drawing.Point(415, 203);
-            this.btnGo.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.btnGo.Margin = new System.Windows.Forms.Padding(2);
             this.btnGo.Name = "btnGo";
             this.btnGo.Size = new System.Drawing.Size(195, 131);
             this.btnGo.TabIndex = 3;
@@ -1487,7 +1497,7 @@
             "20",
             "25"});
             this.comboBox1.Location = new System.Drawing.Point(385, 109);
-            this.comboBox1.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.comboBox1.Margin = new System.Windows.Forms.Padding(2);
             this.comboBox1.Name = "comboBox1";
             this.comboBox1.Size = new System.Drawing.Size(269, 65);
             this.comboBox1.TabIndex = 2;
@@ -1543,7 +1553,7 @@
             "4:30",
             "5:00"});
             this.lstRest.Location = new System.Drawing.Point(202, 109);
-            this.lstRest.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.lstRest.Margin = new System.Windows.Forms.Padding(2);
             this.lstRest.Name = "lstRest";
             this.lstRest.Size = new System.Drawing.Size(152, 588);
             this.lstRest.TabIndex = 0;
@@ -1566,7 +1576,7 @@
             "4:30",
             "5:00"});
             this.lstTime.Location = new System.Drawing.Point(23, 109);
-            this.lstTime.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.lstTime.Margin = new System.Windows.Forms.Padding(2);
             this.lstTime.Name = "lstTime";
             this.lstTime.Size = new System.Drawing.Size(152, 588);
             this.lstTime.TabIndex = 0;
@@ -1601,16 +1611,6 @@
             this.cbxOpenSpotify.TabIndex = 233;
             this.cbxOpenSpotify.Text = "Open Spotify";
             this.cbxOpenSpotify.UseVisualStyleBackColor = true;
-            // 
-            // tblStudentsBindingSource
-            // 
-            this.tblStudentsBindingSource.DataMember = "tblstudents";
-            this.tblStudentsBindingSource.DataSource = this.DojoSidekickData;
-            // 
-            // DojoSidekickData
-            // 
-            this.DojoSidekickData.DataSetName = "DojoSidekickData";
-            this.DojoSidekickData.SchemaSerializationMode = System.Data.SchemaSerializationMode.IncludeSchema;
             // 
             // tblStudentsWithMemberTypesBindingSource
             // 
@@ -1701,6 +1701,8 @@
             this.Text = "Sign-in Form";
             this.WindowState = System.Windows.Forms.FormWindowState.Maximized;
             this.Load += new System.EventHandler(this.frmSignin_Load);
+            ((System.ComponentModel.ISupportInitialize)(this.tblStudentsBindingSource)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.DojoSidekickData)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgInstructors)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgStudents)).EndInit();
             this.pnlStudent.ResumeLayout(false);
@@ -1716,8 +1718,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.dgPrepay)).EndInit();
             this.pnlTimer.ResumeLayout(false);
             this.pnlTimer.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.tblStudentsBindingSource)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.DojoSidekickData)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.tblStudentsWithMemberTypesBindingSource)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();

@@ -30,19 +30,40 @@ namespace DojoSidekick.Forms
             switch (appGlobals.roundMode)
             {
                 case -1:
-                    this.BackColor = Color.Black;                    
+                    this.BackColor = Color.Black;
+                    this.ForeColor = Color.White;
+                    lblCountdown.BackColor = Color.Black;
+                    lblCountdown.ForeColor = Color.White;
+                    lblStatus.BackColor = Color.Black;
+                    lblStatus.ForeColor = Color.White;
                    break;
                 case 0:
-                    this.BackColor = Color.Red;
+                    this.BackColor = Color.Orange;
+                    lblCountdown.BackColor = Color.Orange;
+                    lblCountdown.ForeColor = Color.Black;
+                    lblStatus.BackColor = Color.Orange;
+                    lblStatus.ForeColor = Color.Black;
                     break;
                 case 1:
                     this.BackColor = Color.Green;
+                    lblCountdown.BackColor = Color.Green;
+                    lblCountdown.ForeColor = Color.White;
+                    lblStatus.BackColor = Color.Green;
+                    lblStatus.ForeColor = Color.White;
                     break;
                 case 2:
                     this.BackColor = Color.Red;
+                    lblCountdown.BackColor = Color.Red;
+                    lblCountdown.ForeColor = Color.White;
+                    lblStatus.BackColor = Color.Red;
+                    lblStatus.ForeColor = Color.White;
                     break;
                 default:
                     this.BackColor = Color.Blue;
+                    lblCountdown.BackColor = Color.Blue ;
+                    lblCountdown.ForeColor = Color.White;
+                    lblStatus.BackColor = Color.Blue;
+                    lblStatus.ForeColor = Color.White;
                     break;
             }
 

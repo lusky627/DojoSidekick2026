@@ -70,7 +70,7 @@
             this.lblRoundMode.AutoSize = true;
             this.lblRoundMode.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblRoundMode.ForeColor = System.Drawing.Color.White;
-            this.lblRoundMode.Location = new System.Drawing.Point(11, 302);
+            this.lblRoundMode.Location = new System.Drawing.Point(2, 346);
             this.lblRoundMode.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblRoundMode.Name = "lblRoundMode";
             this.lblRoundMode.Size = new System.Drawing.Size(57, 20);
