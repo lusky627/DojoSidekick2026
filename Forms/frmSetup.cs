@@ -12,6 +12,7 @@ using Microsoft.VisualBasic;
 using Microsoft.ReportingServices.ReportProcessing.OnDemandReportObjectModel;
 using Syncfusion.WinForms.DataGrid;
 using Syncfusion.WinForms.DataGrid.Events;
+using System.Windows.Forms.DataVisualization.Charting;
 
 
 namespace DojoSidekick
@@ -45,7 +46,6 @@ namespace DojoSidekick
             SqlCommand cmd = new SqlCommand("", appGlobals.currentConnection);
             if (appGlobals.currentConnection.State == ConnectionState.Closed)
                 appGlobals.currentConnection.Open();
-            int rowCnt = 1;
             cmd.CommandText = "SELECT setupParameter, setupValueString FROM tblSetup";
             DataTable dt = new DataTable();
 
@@ -64,19 +64,20 @@ namespace DojoSidekick
         private void loadAllSetup()
         {
 
-            SqlCommand cmd = new SqlCommand("", appGlobals.currentConnection);
-            if (appGlobals.currentConnection.State == ConnectionState.Closed)
-                appGlobals.currentConnection.Open();
+            //SqlCommand cmd = new SqlCommand("", appGlobals.currentConnection);
+            //if (appGlobals.currentConnection.State == ConnectionState.Closed)
+            //    appGlobals.currentConnection.Open();
 
-            cmd.CommandText = "SELECT setupParameter,setupValueString FROM tblSetup";
-            SqlDataReader rdr = cmd.ExecuteReader();
+            //cmd.CommandText = "SELECT setupParameter,setupValueString FROM tblSetup";
+            //SqlDataReader rdr = cmd.ExecuteReader();
+            //setupDataDict.Clear();
 
-            while (rdr.Read())
-            {
-                setupDataDict.Add(rdr["setupParameter"].ToString(),rdr["setupValueString"].ToString());                
-            }
-            rdr.Close();
-            appGlobals.currentConnection.Close();
+            //while (rdr.Read())
+            //{
+            //    setupDataDict.Add(rdr["setupParameter"].ToString(),rdr["setupValueString"].ToString());                
+            //}
+            //rdr.Close();
+            //appGlobals.currentConnection.Close();
         }
 
 
@@ -787,6 +788,44 @@ namespace DojoSidekick
             appGlobals.currentConnection.Close();
 
 
+        }
+
+        private void btnDelete_Click(object sender, EventArgs e)
+        {
+            int selRow = sfDataGrid1.SelectedIndex;
+            sfDataGrid1.View.GetPropertyAccessProvider().GetValue(sfDataGrid1.View.Records[1].Data, sfDataGrid1.Columns[1].MappingName);
+
+
+            var setupParameter = sfDataGrid1.View.GetPropertyAccessProvider().GetValue(sfDataGrid1.View.Records[selRow].Data, "setupParameter");
+            if (appGlobals.currentConnection.State == ConnectionState.Closed)
+                appGlobals.currentConnection.Open();
+            SqlCommand cmd = new SqlCommand("", appGlobals.currentConnection);
+
+            cmd.CommandText = "DELETE tblSetup WHERE setupParameter = '" + setupParameter.ToString() + "'";
+            cmd.ExecuteNonQuery();
+            cmd.Dispose();
+            appGlobals.currentConnection.Close();
+            loadSetupGrid();
+
+        }
+
+        private void btnNewSetupParam_Click(object sender, EventArgs e)
+        {
+            if (appGlobals.currentConnection.State == ConnectionState.Closed)
+                appGlobals.currentConnection.Open();
+            SqlCommand cmd = new SqlCommand("", appGlobals.currentConnection);
+
+            string value = "New Param";
+
+            if (Functions.InputBox("New document", "New document name:", ref value) == DialogResult.OK)
+            {
+                cmd.CommandText = "INSERT INTO tblSetup (setupParameter) VALUES ('" + value + "')";
+                cmd.ExecuteNonQuery();
+                cmd.Dispose();
+                appGlobals.currentConnection.Close();
+                loadSetupGrid();
+            }
+          
         }
     }
 }   

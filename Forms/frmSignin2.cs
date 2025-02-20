@@ -1089,7 +1089,10 @@ namespace DojoSidekick
                 {
                     roundChimePlayer.Stream = Properties.Resources._2BellDing;
                     roundChimePlayer.Play();
-                    appGlobals.countdown = (lstTime.SelectedIndex + 1) * 30;
+                    if (cbxTest.Checked)
+                        appGlobals.countdown = 10;
+                    else
+                        appGlobals.countdown = (lstTime.SelectedIndex + 1) * 30;
                     lblCountdown.Text = appGlobals.countdown.ToString();
                     ts = TimeSpan.FromSeconds(appGlobals.countdown);
                     lblCountdown.Text = ts.ToString(@"m\:ss");
@@ -1108,7 +1111,10 @@ namespace DojoSidekick
                 {
                     roundChimePlayer.Stream = Properties.Resources._3BellDing;
                     roundChimePlayer.Play();
-                    appGlobals.countdown = (lstTime.SelectedIndex + 1) * 30;
+                    if (cbxTest.Checked)
+                        appGlobals.countdown = 10;
+                    else
+                        appGlobals.countdown = (lstTime.SelectedIndex + 1) * 30;
                     ts = TimeSpan.FromSeconds(appGlobals.countdown);
                     lblCountdown.Text = ts.ToString(@"m\:ss");
                     appGlobals.roundMode = 1;
@@ -1130,7 +1136,10 @@ namespace DojoSidekick
                     {
                         roundChimePlayer.Stream = Properties.Resources._3BellDing;
                         roundChimePlayer.Play();
-                        appGlobals.countdown = (lstRest.SelectedIndex + 1) * 30;
+                        if (cbxTest.Checked)
+                            appGlobals.countdown = 10;
+                        else
+                            appGlobals.countdown = (lstRest.SelectedIndex + 1) * 30;
                         ts = TimeSpan.FromSeconds(appGlobals.countdown);
                         lblCountdown.Text = ts.ToString(@"m\:ss");
                         appGlobals.roundMode = 2;
@@ -1140,7 +1149,7 @@ namespace DojoSidekick
             else if (appGlobals.roundMode == 2)
             {
                 appGlobals.roundStatus = "Rest";
-                
+                setControlColors(Color.White, Color.Red);
                 appGlobals.countdown = appGlobals.countdown - 1;
                 ts = TimeSpan.FromSeconds(appGlobals.countdown);
                 lblCountdown.Text = ts.ToString(@"m\:ss");
@@ -1150,7 +1159,10 @@ namespace DojoSidekick
                     {
                         roundChimePlayer.Stream = Properties.Resources._2BellDing;
                         roundChimePlayer.Play();
-                        appGlobals.countdown = (lstTime.SelectedIndex + 1) * 30;
+                        if (cbxTest.Checked)
+                            appGlobals.countdown = 10;
+                        else
+                            appGlobals.countdown = (lstTime.SelectedIndex + 1) * 30;
                         lblCountdown.Text = appGlobals.countdown.ToString();
                         ts = TimeSpan.FromSeconds(appGlobals.countdown);
                         lblCountdown.Text = ts.ToString(@"m\:ss");
@@ -1171,28 +1183,36 @@ namespace DojoSidekick
 
         private void setControlColors(Color foreGround, Color backGround)
         {
-            lblCountdown.BackColor = backGround;
-            lblCountdown.ForeColor = foreGround;
+            lblCountdown.BackColor       = backGround;
+            lblCountdown.ForeColor       = foreGround;
             lblStatusIndicator.BackColor = backGround;
             lblStatusIndicator.ForeColor = foreGround;
-            txtRoundCounter.BackColor = backGround;
-            txtRoundCounter.ForeColor = foreGround;
+            txtRoundCounter.BackColor    = backGround;
+            txtRoundCounter.ForeColor    = foreGround;
         }
 
         private int manageRoundCount()
         {
-            if (appGlobals.roundCount == appGlobals.roundMaxCount)
+            if (appGlobals.roundMode == 2)
             {
-                appGlobals.roundMode = 3;  //Rounds complete
-                roundChimePlayer.Stream = Properties.Resources._3BellDing;
-                roundChimePlayer.Play();
-                roundChimePlayer.Play();
-                return 1;   // roundCount not expired
+                if (appGlobals.roundCount == appGlobals.roundMaxCount)
+                {
+                    appGlobals.roundMode = 3;  //Rounds complete
+                    roundChimePlayer.Stream = Properties.Resources._3BellDing;
+                    roundChimePlayer.Play();
+                    roundChimePlayer.Play();
+                    return 1;   // roundCount not expired
+                }
+
+                appGlobals.roundCount++;
+                return 0;
             }
+            else
+                return 0;
             
-            appGlobals.roundCount++;
-            return 0;
         }
+
+
         private void btnPlayChime_Click(object sender, EventArgs e)
         {
             roundChimePlayer.Stream = Properties.Resources._3BellDing;
@@ -1219,6 +1239,7 @@ namespace DojoSidekick
 
         private void lstTime_SelectedIndexChanged(object sender, EventArgs e)
         {
+            
             if (appGlobals.roundMode == 0 || appGlobals.roundMode == -2)  // only set countdown if counter is not active, otherwise it will update on next cycle
             {   
                 appGlobals.countdown = (lstTime.SelectedIndex + 1) * 30;
@@ -1300,5 +1321,12 @@ namespace DojoSidekick
             }
                 
         }
+
+        private void cbxTestMode_Click(object sender, EventArgs e)
+        {
+
+        }
+
+
     }
 }

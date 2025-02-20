@@ -65,6 +65,8 @@
             this.progBar = new System.Windows.Forms.ProgressBar();
             this.cbxUploadToFTP = new System.Windows.Forms.CheckBox();
             this.sfDataGrid1 = new Syncfusion.WinForms.DataGrid.SfDataGrid();
+            this.btnDelete = new System.Windows.Forms.Button();
+            this.btnNewSetupParam = new System.Windows.Forms.Button();
             this.panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.sfDataGrid1)).BeginInit();
             this.SuspendLayout();
@@ -452,6 +454,26 @@
             this.sfDataGrid1.Text = "sfDataGrid1";
             this.sfDataGrid1.CurrentCellEndEdit += new Syncfusion.WinForms.DataGrid.Events.CurrentCellEndEditEventHandler(this.sfDataGrid1_CurrentCellEndEdit);
             // 
+            // btnDelete
+            // 
+            this.btnDelete.Location = new System.Drawing.Point(1096, 293);
+            this.btnDelete.Name = "btnDelete";
+            this.btnDelete.Size = new System.Drawing.Size(75, 23);
+            this.btnDelete.TabIndex = 41;
+            this.btnDelete.Text = "Delete";
+            this.btnDelete.UseVisualStyleBackColor = true;
+            this.btnDelete.Click += new System.EventHandler(this.btnDelete_Click);
+            // 
+            // btnNewSetupParam
+            // 
+            this.btnNewSetupParam.Location = new System.Drawing.Point(1005, 293);
+            this.btnNewSetupParam.Name = "btnNewSetupParam";
+            this.btnNewSetupParam.Size = new System.Drawing.Size(75, 23);
+            this.btnNewSetupParam.TabIndex = 41;
+            this.btnNewSetupParam.Text = "New";
+            this.btnNewSetupParam.UseVisualStyleBackColor = true;
+            this.btnNewSetupParam.Click += new System.EventHandler(this.btnNewSetupParam_Click);
+            // 
             // frmSetup
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -459,6 +481,8 @@
             this.AutoScroll = true;
             this.BackColor = System.Drawing.Color.LightBlue;
             this.ClientSize = new System.Drawing.Size(1384, 729);
+            this.Controls.Add(this.btnNewSetupParam);
+            this.Controls.Add(this.btnDelete);
             this.Controls.Add(this.sfDataGrid1);
             this.Controls.Add(this.btnFullBackupMSSQL);
             this.Controls.Add(this.ddlExportLocation);
@@ -539,5 +563,7 @@
         private System.Windows.Forms.ProgressBar progBar;
         private System.Windows.Forms.CheckBox cbxUploadToFTP;
         private Syncfusion.WinForms.DataGrid.SfDataGrid sfDataGrid1;
+        private System.Windows.Forms.Button btnDelete;
+        private System.Windows.Forms.Button btnNewSetupParam;
     }
 }
