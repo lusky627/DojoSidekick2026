@@ -1001,15 +1001,17 @@ namespace DojoSidekick
 
         private void btnSlideshow_Click(object sender, EventArgs e)
         {
-            IntPtr hWnd = FindWindow(null, "Browser");
+            IntPtr hWnd = FindWindow(null, "DojoSidekick Slideshow");
 
             if (hWnd == IntPtr.Zero)    // If window is not found, then open it
             {
                 frmWebBrowser frmWebBrowser = new frmWebBrowser();
                 frmWebBrowser.Show();
+                
+
                 frmWebBrowser.Location = new Point(-3840, 0);
                 frmWebBrowser.WindowState = FormWindowState.Maximized;
-                Console.WriteLine("Window not found");
+                
             }
             else
             {

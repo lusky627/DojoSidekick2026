@@ -34,7 +34,7 @@
             // 
             this.ClientSize = new System.Drawing.Size(1023, 535);
             this.Name = "frmWebBrowser";
-            this.Text = "Browser";
+            this.Text = "DojoSidekick Slideshow";
             this.Load += new System.EventHandler(this.frmWebBrowser_Load_1);
             this.ResumeLayout(false);
 

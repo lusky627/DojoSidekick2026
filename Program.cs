@@ -27,11 +27,19 @@ namespace DojoSidekick
 
         public static Boolean boolPasswordActive = false;
         //public static MailAddress[] emailRecipients = [];
-        public static int countdown = 90;
-        public static int roundMode = 0; // 0= stopped, 1=running, 2 = resting, -1=starting, -2=Ready
+        public static int    countdown = 90;
+        public static int    roundMode = 0; // 0= stopped, 1=running, 2 = resting, -1=starting, -2=Ready
         public static string roundStatus = "";
-        public static int roundCount = 0;
-        public static int roundMaxCount = 10;
+        public static int    roundCount = 0;
+        public static int    roundMaxCount = 10;
+        public static int    slideshowXLocation = -3840;
+        public static int    slideshowYLocation = 0;
+        public static bool   slideshowMaximized = true;
+        public static int    timerXLocation = -3840;
+        public static int    timerYLocation = 0;
+        public static bool   timerMaximized = true;
+       
+
 
     }
 
@@ -86,6 +94,40 @@ namespace DojoSidekick
 
         }
 
+        public static void loadSetupGlobals()
+        {
+            SqlCommand cmd = new SqlCommand("", appGlobals.currentConnection);
+            string setupValueString = "";
+            int    setupValueInt = 0;
+            double setupValueReal = 0.0;
+            string setupParameter   = "";
+            
+            if (appGlobals.currentConnection.State == ConnectionState.Closed)
+                appGlobals.currentConnection.Open();
+            else
+            {
+                appGlobals.currentConnection.Close();
+                appGlobals.currentConnection.Open();
+            }
+            cmd.CommandText = @"SELECT setupParameter, setupValueString FROM  tblSetup ";
+           
+
+            SqlDataReader rdr = cmd.ExecuteReader();
+           
+            while (rdr.Read())
+            {
+                setupParameter = rdr["setupParameter"].ToString();
+                switch setupParameter
+
+                setupValueString = rdr["setupValueString"].ToString();
+
+            }
+            rdr.Close();
+            cmd.Dispose();
+
+            return setupValueString;
+
+        }
 
         public static DialogResult InputBox(string title, string promptText, ref string value)
         {
@@ -160,7 +202,6 @@ namespace DojoSidekick
             return setupValueString;
 
         }
-
 
         public static bool backupDatabase()
         {
@@ -916,8 +957,6 @@ namespace DojoSidekick
             smtp.Send(message);
             
         }
-
-
 
         public static System.Drawing.Color getRankColorCode(string rankColor)
         {

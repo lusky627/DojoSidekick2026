@@ -436,7 +436,7 @@
             this.cbxUploadToFTP.AutoSize = true;
             this.cbxUploadToFTP.Checked = true;
             this.cbxUploadToFTP.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.cbxUploadToFTP.ForeColor = System.Drawing.Color.White;
+            this.cbxUploadToFTP.ForeColor = System.Drawing.Color.Black;
             this.cbxUploadToFTP.Location = new System.Drawing.Point(467, 379);
             this.cbxUploadToFTP.Name = "cbxUploadToFTP";
             this.cbxUploadToFTP.Size = new System.Drawing.Size(95, 17);
@@ -458,7 +458,7 @@
             // 
             this.btnDelete.Location = new System.Drawing.Point(1096, 293);
             this.btnDelete.Name = "btnDelete";
-            this.btnDelete.Size = new System.Drawing.Size(75, 23);
+            this.btnDelete.Size = new System.Drawing.Size(75, 40);
             this.btnDelete.TabIndex = 41;
             this.btnDelete.Text = "Delete";
             this.btnDelete.UseVisualStyleBackColor = true;
@@ -468,7 +468,7 @@
             // 
             this.btnNewSetupParam.Location = new System.Drawing.Point(1005, 293);
             this.btnNewSetupParam.Name = "btnNewSetupParam";
-            this.btnNewSetupParam.Size = new System.Drawing.Size(75, 23);
+            this.btnNewSetupParam.Size = new System.Drawing.Size(75, 40);
             this.btnNewSetupParam.TabIndex = 41;
             this.btnNewSetupParam.Text = "New";
             this.btnNewSetupParam.UseVisualStyleBackColor = true;

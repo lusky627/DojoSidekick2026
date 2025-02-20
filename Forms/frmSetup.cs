@@ -817,7 +817,7 @@ namespace DojoSidekick
 
             string value = "New Param";
 
-            if (Functions.InputBox("New document", "New document name:", ref value) == DialogResult.OK)
+            if (Functions.InputBox("Create New Parameter", "New Parameter Name:", ref value) == DialogResult.OK)
             {
                 cmd.CommandText = "INSERT INTO tblSetup (setupParameter) VALUES ('" + value + "')";
                 cmd.ExecuteNonQuery();
