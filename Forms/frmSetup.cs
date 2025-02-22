@@ -37,8 +37,47 @@ namespace DojoSidekick
             loadAllSetup();
             getScreenInfo();
             loadSetupGrid();
+            populateControls();
 
         }
+
+        private void populateControls()
+        {
+            txtSlideshowWidth.Text       = appGlobals.slideshowWidth.ToString();
+            txtSlideshowHeight.Text      = appGlobals.slideshowHeight.ToString();
+            cbxSlideshowMaximize.Checked = appGlobals.slideshowMaximized;
+            if (cbxSlideshowMaximize.Checked )
+            {
+                txtSlideshowWidth.Enabled = false;
+                txtSlideshowHeight.Enabled = false;
+            }
+            else
+            {
+                txtSlideshowWidth.Enabled = true;
+                txtSlideshowHeight.Enabled = true;
+            }
+            txtSlideshowX.Text           = appGlobals.slideshowXLocation.ToString();
+            txtSlideshowY.Text           = appGlobals.slideshowYLocation.ToString();
+            txtSlideshowURL.Text         = appGlobals.slideshowURL.ToString();
+            cbxTimerMaximized.Checked = appGlobals.timerMaximized;
+            if (cbxTimerMaximized.Checked)
+            {
+                txtTimerHeight.Enabled = false;
+                txtTimerWidth.Enabled = false;
+            }
+            else
+            {
+                txtTimerWidth.Enabled = true;
+                txtTimerHeight.Enabled = true;
+            }
+            txtTimerX.Text               = appGlobals.timerXLocation.ToString();
+            txtTimerY.Text               = appGlobals.timerYLocation.ToString();
+            txtTimerWidth.Text           = appGlobals.timerWidth.ToString();
+            txtTimerHeight.Text          = appGlobals.timerHeight.ToString();
+
+        }
+
+
         private void loadSetupGrid()
         {
             
@@ -825,7 +864,29 @@ namespace DojoSidekick
                 appGlobals.currentConnection.Close();
                 loadSetupGrid();
             }
-          
+            appGlobals.currentConnection.Close();
+
+        }
+
+        private void cbxSlideshowMaximize_CheckedChanged(object sender, EventArgs e)
+        {
+            Functions.setSetupParameter("slideshowMaximized", "", Convert.ToInt32(cbxSlideshowMaximize.Checked), 0);
+            Functions.loadSetupGlobals();
+            populateControls();
+        }
+
+        private void txtSlideshowX_Leave(object sender, EventArgs e)
+        {
+            Functions.setSetupParameter("slideshowXLocation", "", Convert.ToInt32(txtSlideshowX.Text), 0);
+            Functions.loadSetupGlobals();
+            populateControls();
+        }
+
+        private void txtSlideshowY_Leave(object sender, EventArgs e)
+        {
+            Functions.setSetupParameter("slideshowYLocation", "", Convert.ToInt32(txtSlideshowY.Text), 0);
+            Functions.loadSetupGlobals();
+            populateControls();
         }
     }
 }   

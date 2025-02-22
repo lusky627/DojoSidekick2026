@@ -12,6 +12,7 @@ using System.Net;
 using System.Net.Mail;
 using System.Threading;
 using System.Windows.Forms.DataVisualization.Charting;
+using Syncfusion.Styles;
 
 
 namespace DojoSidekick
@@ -32,14 +33,21 @@ namespace DojoSidekick
         public static string roundStatus = "";
         public static int    roundCount = 0;
         public static int    roundMaxCount = 10;
+
+        // Setup Parameters
         public static int    slideshowXLocation = -3840;
         public static int    slideshowYLocation = 0;
         public static bool   slideshowMaximized = true;
-        public static int    timerXLocation = -3840;
-        public static int    timerYLocation = 0;
-        public static bool   timerMaximized = true;
-       
-
+        public static int    slideshowWidth     = 800;
+        public static int    slideshowHeight    = 800;
+        public static int    timerXLocation     = -3840;
+        public static int    timerYLocation     = 0;
+        public static int    timerWidth         = 800;
+        public static int    timerHeight        = 800;
+        public static bool   timerMaximized     = true;
+        public static string dojoName           = "The Lebanon Dojo";
+        public static string slideshowURL       = "";
+        public static string audioPlayer        = "";
 
     }
 
@@ -97,11 +105,8 @@ namespace DojoSidekick
         public static void loadSetupGlobals()
         {
             SqlCommand cmd = new SqlCommand("", appGlobals.currentConnection);
-            string setupValueString = "";
-            int    setupValueInt = 0;
-            double setupValueReal = 0.0;
-            string setupParameter   = "";
-            
+            string setupParameter = "";
+
             if (appGlobals.currentConnection.State == ConnectionState.Closed)
                 appGlobals.currentConnection.Open();
             else
@@ -109,24 +114,51 @@ namespace DojoSidekick
                 appGlobals.currentConnection.Close();
                 appGlobals.currentConnection.Open();
             }
-            cmd.CommandText = @"SELECT setupParameter, setupValueString FROM  tblSetup ";
-           
+            cmd.CommandText = @"SELECT setupParameter, setupValueInt,setupValueDouble, setupValueString FROM  tblSetup ";
+
 
             SqlDataReader rdr = cmd.ExecuteReader();
-           
+
             while (rdr.Read())
             {
                 setupParameter = rdr["setupParameter"].ToString();
-                switch setupParameter
-
-                setupValueString = rdr["setupValueString"].ToString();
+                switch (setupParameter)
+                {
+                    case "dojoName":
+                        appGlobals.dojoName = rdr["setupValueString"].ToString();
+                        break;
+                    case "slideshowURL":
+                        appGlobals.slideshowURL = rdr["setupValueString"].ToString();
+                        break;
+                    case "slideshowXLocation":
+                        appGlobals.slideshowXLocation = Convert.ToInt32(rdr["setupValueInt"]);
+                        break;
+                    case "slideshowYLocation":
+                        appGlobals.slideshowYLocation = Convert.ToInt32(rdr["setupValueInt"]);
+                        break;
+                    case "slideshowMaximized":
+                        appGlobals.slideshowMaximized = Convert.ToBoolean(rdr["setupValueInt"]);
+                        break;
+                    case "timerXLocation":
+                        appGlobals.timerXLocation = Convert.ToInt32(rdr["setupValueInt"]);
+                        break;
+                    case "timerYLocation":
+                        appGlobals.timerYLocation = Convert.ToInt32(rdr["setupValueInt"]);
+                        break;
+                    case "timerMaximized":
+                        appGlobals.timerMaximized = Convert.ToBoolean(rdr["setupValueInt"]);
+                        break;
+                    case "audioPlayer":
+                        appGlobals.audioPlayer = rdr["audioPlayer"].ToString();
+                        break;
+                    default:
+                        break;
+                }
 
             }
             rdr.Close();
             cmd.Dispose();
-
-            return setupValueString;
-
+            appGlobals.currentConnection.Close();
         }
 
         public static DialogResult InputBox(string title, string promptText, ref string value)
@@ -171,6 +203,34 @@ namespace DojoSidekick
             return dialogResult;
         }
 
+        public static void setSetupParameter(string setupParameter, string setupValueString, int setupValueInt, double setupValueDouble)
+        {
+            SqlCommand cmd = new SqlCommand("", appGlobals.currentConnection);
+
+            if (appGlobals.currentConnection.State == ConnectionState.Closed)
+                appGlobals.currentConnection.Open();
+            else
+            {
+                appGlobals.currentConnection.Close();
+                appGlobals.currentConnection.Open();
+            }
+            cmd.CommandText = @"UPDATE tblSetup 
+                                SET setupValueString     = @setupValueString, 
+                                    setupValueInt        = @setupValueInt,
+                                    setupValueDouble     = @setupValueDouble
+                                    WHERE setupParameter = @setupParameter";
+
+            cmd.Parameters.AddWithValue("@setupParameter",   setupParameter);
+            cmd.Parameters.AddWithValue("@setupValueString", setupValueString);
+            cmd.Parameters.AddWithValue("@setupValueInt",    setupValueInt);
+            cmd.Parameters.AddWithValue("@setupValueDouble", setupValueDouble);
+
+            cmd.ExecuteNonQuery();
+            cmd.Dispose();
+            appGlobals.currentConnection.Close();
+
+        }
+        
         public static string getSetupParameter(string setupParameter, string parameterType)
         {
             SqlCommand cmd = new SqlCommand("", appGlobals.currentConnection);
@@ -262,24 +322,23 @@ namespace DojoSidekick
 
         }
 
-
         public static DialogResult InputBox(string title, string promptText, ref string value, bool passwordMode)
         {
-            Form form = new Form();
-            Label label = new Label();
-            TextBox textBox = new TextBox();
-            Button buttonOk = new Button();
+            Form form           = new Form();
+            Label label         = new Label();
+            TextBox textBox     = new TextBox();
+            Button buttonOk     = new Button();
             Button buttonCancel = new Button();
 
-            form.Text = title;
-            label.Text = promptText;
+            form.Text    = title;
+            label.Text   = promptText;
             textBox.Text = value;
 
             textBox.UseSystemPasswordChar = passwordMode;
 
-            buttonOk.Text = "OK";
-            buttonCancel.Text = "Cancel";
-            buttonOk.DialogResult = DialogResult.OK;
+            buttonOk.Text             = "OK";
+            buttonCancel.Text         = "Cancel";
+            buttonOk.DialogResult     = DialogResult.OK;
             buttonCancel.DialogResult = DialogResult.Cancel;
 
             label.SetBounds(9, 20, 372, 13);
@@ -287,20 +346,20 @@ namespace DojoSidekick
             buttonOk.SetBounds(228, 72, 75, 23);
             buttonCancel.SetBounds(309, 72, 75, 23);
 
-            label.AutoSize = true;
-            textBox.Anchor = textBox.Anchor | AnchorStyles.Right;
-            buttonOk.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            label.AutoSize      = true;
+            textBox.Anchor      = textBox.Anchor | AnchorStyles.Right;
+            buttonOk.Anchor     = AnchorStyles.Bottom | AnchorStyles.Right;
             buttonCancel.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
 
-            form.ClientSize = new Size(396, 107);
+            form.ClientSize      = new Size(396, 107);
             form.Controls.AddRange(new Control[] { label, textBox, buttonOk, buttonCancel });
-            form.ClientSize = new Size(Math.Max(300, label.Right + 10), form.ClientSize.Height);
+            form.ClientSize      = new Size(Math.Max(300, label.Right + 10), form.ClientSize.Height);
             form.FormBorderStyle = FormBorderStyle.FixedDialog;
-            form.StartPosition = FormStartPosition.CenterScreen;
-            form.MinimizeBox = false;
-            form.MaximizeBox = false;
-            form.AcceptButton = buttonOk;
-            form.CancelButton = buttonCancel;
+            form.StartPosition   = FormStartPosition.CenterScreen;
+            form.MinimizeBox     = false;
+            form.MaximizeBox     = false;
+            form.AcceptButton    = buttonOk;
+            form.CancelButton    = buttonCancel;
 
             DialogResult dialogResult = form.ShowDialog();
             value = textBox.Text;
@@ -311,7 +370,7 @@ namespace DojoSidekick
         public static int NumberOfParticularDaysInMonth(int year, int month, DayOfWeek dayOfWeek)
         {
             DateTime startDate = new DateTime(year, month, 1);
-            int totalDays = startDate.AddMonths(1).Subtract(startDate).Days;
+            int totalDays      = startDate.AddMonths(1).Subtract(startDate).Days;
 
             int answer = Enumerable.Range(1, totalDays)
                 .Select(item => new DateTime(year, month, item))

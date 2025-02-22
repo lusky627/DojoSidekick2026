@@ -45,8 +45,9 @@ namespace DojoSidekick
             var version = System.Reflection.Assembly.GetExecutingAssembly().GetName().Version;
                 //AssemblyConfiguration("8-23-2019")
             lblVersion.Text = String.Format("Software Version: {0}", version);
+            Functions.loadSetupGlobals();
 
-        }        
+        }
         private void toolStripMenuItem1_Click(object sender, EventArgs e)
         {
 
