@@ -5,12 +5,44 @@ using System.Windows.Forms;
 using System.Data.SqlClient;
 using System.Diagnostics;
 using DojoSidekick.Forms;
+using System.Runtime.InteropServices;
+using System.Media;
 
 namespace DojoSidekick
 {
     public partial class frmSignIn2_small : Form
     {
+        [DllImport("user32.dll", SetLastError = true)]
+        static extern IntPtr FindWindow(string lpClassName, string lpWindowName);
+
+        [DllImport("user32.dll", SetLastError = true)]
+        static extern bool SetWindowPos(IntPtr hWnd, IntPtr hWndInsertAfter, int X, int Y, int cx, int cy, uint uFlags);
+
+        [DllImport("user32.dll")]
+        public static extern int SendMessage(IntPtr hWnd, uint Msg, int wParam, int lParam);
+
+        [DllImport("user32.dll")]
+        private static extern bool SetForegroundWindow(IntPtr hWnd);
+
+        public const int WM_SYSCOMMAND = 0x0112;
+        public const int SC_CLOSE = 0xF060;
+
+
+        public SoundPlayer roundChimePlayer = new SoundPlayer();
+        public SoundPlayer restChimePlayer = new SoundPlayer();
+        public string roundChimeLocation = "";
+        public string restChimeLocation = "";
+        public string appPath = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
+        public TimeSpan ts;
+
+        const UInt32 WM_CLOSE = 0x0010;
+
+        const uint SWP_NOSIZE = 0x0001;
+        static readonly IntPtr HWND_TOP = IntPtr.Zero;
+
         public frmSignIn2_small()
+     
+
         {
             InitializeComponent();
         }
@@ -913,6 +945,89 @@ namespace DojoSidekick
         {
             frmWebBrowser frmWebBrowser = new frmWebBrowser();
             frmWebBrowser.ShowDialog(this);
+        }
+
+        private void btnSlideshow_Click_1(object sender, EventArgs e)
+        {
+            IntPtr hWnd = FindWindow(null, "DojoSidekick Slideshow");
+
+            if (hWnd == IntPtr.Zero)    // If window is not found, then open it
+            {
+                frmWebBrowser frmWebBrowser = new frmWebBrowser();
+                frmWebBrowser.Show();
+
+
+                frmWebBrowser.Location = new Point(appGlobals.slideshowXLocation, appGlobals.slideshowYLocation);
+
+                if (appGlobals.slideshowMaximized)
+                    frmWebBrowser.WindowState = FormWindowState.Maximized;
+                else
+                {
+                    frmWebBrowser.WindowState = FormWindowState.Normal;
+                    frmWebBrowser.Height = appGlobals.slideshowHeight;
+                    frmWebBrowser.Width = appGlobals.slideshowWidth;
+                }
+
+
+            }
+            else
+            {
+                //SendMessage(hWnd, WM_SYSCOMMAND, SC_CLOSE, 0);
+                SendMessage(hWnd, WM_CLOSE, 0, 0);
+            }
+        }
+
+        private void btnTimer_Click(object sender, EventArgs e)
+        {
+            appGlobals.roundMode = -2;  // Ready Status
+            try
+            {
+                if (cbxOpenSpotify.Checked)
+                {
+                    Process p = new Process();
+                    // p.StartInfo.FileName = "C:\\Users\\TheLebanonDojo\\AppData\\Roaming\\Spotify\\Spotify.exe";                
+                    //p.StartInfo.FileName = appPath + "\\Spotify\\Spotify.exe";
+                    p.StartInfo.FileName = appGlobals.audioPlayer;
+
+                    p.Start();
+                }
+            }
+            catch { }
+
+            if (pnlTimer.Visible == false)
+            {
+                pnlTimer.Visible = true;
+                IntPtr hWnd = FindWindow(null, "Round Timer");
+
+                if (hWnd == IntPtr.Zero)    // If window is not found, then open it
+                {
+                    frmRoundTimerDisplay frmRoundTimer = new frmRoundTimerDisplay();
+                    frmRoundTimer.Show();
+                    frmRoundTimer.Location = new Point(appGlobals.timerXLocation, appGlobals.timerYLocation);
+                    if (appGlobals.timerMaximized == true)
+                        frmRoundTimer.WindowState = FormWindowState.Maximized;
+                    else
+                    {
+                        frmRoundTimer.WindowState = FormWindowState.Normal;
+                        frmRoundTimer.Height = appGlobals.timerHeight;
+                        frmRoundTimer.Width = appGlobals.timerWidth;
+                    }
+                }
+
+            }
+            else
+            {
+                pnlTimer.Visible = false;
+                IntPtr hWnd = FindWindow(null, "Timer");
+
+                if (hWnd != IntPtr.Zero)    // If window is not found, then open it
+                {
+                    //SendMessage(hWnd, WM_SYSCOMMAND, SC_CLOSE, 0);
+                    SendMessage(hWnd, WM_CLOSE, 0, 0);
+                }
+            }
+
+
         }
     }
 }
