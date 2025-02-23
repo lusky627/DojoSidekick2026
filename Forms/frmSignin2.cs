@@ -198,12 +198,7 @@ namespace DojoSidekick
         private void btnExit_Click(object sender, EventArgs e)
         {
 
-            Form frmMain = new Main();
-            frmMain.ShowDialog();
-
             this.Close();
-
-
         }
         private void btnToday_Click(object sender, EventArgs e)
         {
@@ -1009,9 +1004,18 @@ namespace DojoSidekick
                 frmWebBrowser.Show();
                 
 
-                frmWebBrowser.Location = new Point(-3840, 0);
-                frmWebBrowser.WindowState = FormWindowState.Maximized;
+                frmWebBrowser.Location = new Point(appGlobals.slideshowXLocation, appGlobals.slideshowYLocation);
                 
+                if(appGlobals.slideshowMaximized)
+                    frmWebBrowser.WindowState = FormWindowState.Maximized;
+                else
+                {
+                    frmWebBrowser.WindowState = FormWindowState.Normal;
+                    frmWebBrowser.Height      = appGlobals.slideshowHeight;
+                    frmWebBrowser.Width       = appGlobals.slideshowWidth;
+                }
+                    
+
             }
             else
             {
@@ -1035,7 +1039,9 @@ namespace DojoSidekick
                 {
                     Process p = new Process();
                     // p.StartInfo.FileName = "C:\\Users\\TheLebanonDojo\\AppData\\Roaming\\Spotify\\Spotify.exe";                
-                    p.StartInfo.FileName = appPath + "\\Spotify\\Spotify.exe";
+                    //p.StartInfo.FileName = appPath + "\\Spotify\\Spotify.exe";
+                    p.StartInfo.FileName = appGlobals.audioPlayer;
+                    
                     p.Start();
                 }
             }
@@ -1050,8 +1056,15 @@ namespace DojoSidekick
                 {
                     frmRoundTimerDisplay frmRoundTimer = new frmRoundTimerDisplay();
                     frmRoundTimer.Show();
-                    frmRoundTimer.Location = new Point(-3840, 0);
-                    frmRoundTimer.WindowState = FormWindowState.Maximized;
+                    frmRoundTimer.Location = new Point(appGlobals.timerXLocation, appGlobals.timerYLocation);
+                    if (appGlobals.timerMaximized == true)
+                        frmRoundTimer.WindowState = FormWindowState.Maximized;
+                    else
+                    {
+                        frmRoundTimer.WindowState = FormWindowState.Normal;
+                        frmRoundTimer.Height = appGlobals.timerHeight;
+                        frmRoundTimer.Width  = appGlobals.timerWidth;
+                    }
                 }
                 
             }

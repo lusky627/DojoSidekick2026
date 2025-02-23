@@ -59,7 +59,7 @@ namespace DojoSidekick.Forms
             Controls.Add(webView);
             await webView.EnsureCoreWebView2Async(null);
             //webView.CoreWebView2.Navigate("https://docs.google.com/presentation/d/e/2PACX-1vTxTgCPbhiorQcNQQr1AcmYykGoINcPyA0X-CiwSIgrjmHG3RL2BDBRs6Gq80hQmDA0MKdR1-j_OAmT/pub?start=true&loop=true&delayms=3000&slide=id.g2bc582bb28f_0_1145");
-            webView.CoreWebView2.Navigate(slideshowURL);
+            webView.CoreWebView2.Navigate(appGlobals.slideshowURL);
 
             webView.CoreWebView2.NavigationCompleted += async (sender, args) =>
             {

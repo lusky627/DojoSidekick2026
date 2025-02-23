@@ -149,7 +149,7 @@ namespace DojoSidekick
                         appGlobals.timerMaximized = Convert.ToBoolean(rdr["setupValueInt"]);
                         break;
                     case "audioPlayer":
-                        appGlobals.audioPlayer = rdr["audioPlayer"].ToString();
+                        appGlobals.audioPlayer = rdr["setupValueString"].ToString();
                         break;
                     default:
                         break;

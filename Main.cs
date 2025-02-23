@@ -115,7 +115,7 @@ namespace DojoSidekick
         private void btnSetup_Click(object sender, EventArgs e)
         {
             Form frmSetup = new frmSetup();
-            frmSetup.Show();
+            frmSetup.ShowDialog();
 
         }
 

@@ -74,6 +74,7 @@ namespace DojoSidekick
             txtTimerY.Text               = appGlobals.timerYLocation.ToString();
             txtTimerWidth.Text           = appGlobals.timerWidth.ToString();
             txtTimerHeight.Text          = appGlobals.timerHeight.ToString();
+            txtAudioPlayer.Text          = appGlobals.audioPlayer.ToString();
 
         }
 
@@ -199,8 +200,6 @@ namespace DojoSidekick
 
         private void btnExit_Click(object sender, EventArgs e)
         {
-            Form frmMain = new Main();
-            frmMain.ShowDialog();
             this.Close();
         }
 
@@ -887,6 +886,14 @@ namespace DojoSidekick
             Functions.setSetupParameter("slideshowYLocation", "", Convert.ToInt32(txtSlideshowY.Text), 0);
             Functions.loadSetupGlobals();
             populateControls();
+        }
+
+        private void txtAudioPlayer_Leave(object sender, EventArgs e)
+        {
+            Functions.setSetupParameter("audioPlayer", txtAudioPlayer.Text, 0, 0);
+            Functions.loadSetupGlobals();
+            populateControls();
+
         }
     }
 }   
