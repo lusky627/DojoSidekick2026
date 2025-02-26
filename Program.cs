@@ -13,11 +13,12 @@ using System.Net.Mail;
 using System.Threading;
 using System.Windows.Forms.DataVisualization.Charting;
 using Syncfusion.Styles;
+using System.Media;
 
 
 namespace DojoSidekick
 {
-    
+
 
 
     public static class appGlobals
@@ -56,6 +57,25 @@ namespace DojoSidekick
 
     static class Program
     {
+
+
+        public static SoundPlayer roundChimePlayer = new SoundPlayer();
+        public static SoundPlayer restChimePlayer = new SoundPlayer();
+        public static string roundChimeLocation = "";
+        public static string restChimeLocation = "";
+        public static string appPath = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
+        public static TimeSpan ts;
+
+        
+        public const UInt32 WM_CLOSE = 0x0010;
+        public const uint SWP_NOSIZE = 0x0001;
+        public static readonly IntPtr HWND_TOP = IntPtr.Zero;
+        public const int WM_SYSCOMMAND = 0x0112;
+        public const int SC_CLOSE = 0xF060;
+
+
+
+
 
         /// <summary>
         /// The main entry point for the application.
@@ -102,6 +122,12 @@ namespace DojoSidekick
 
         }
 
+        public static void loadProgramGlobals()
+        {
+            Program.roundChimePlayer.Stream = Properties.Resources._3BellDing;
+            Program.restChimePlayer.Stream = Properties.Resources._2BellDing;
+
+        }
         public static void loadSetupGlobals()
         {
             SqlCommand cmd = new SqlCommand("", appGlobals.currentConnection);
@@ -365,7 +391,6 @@ namespace DojoSidekick
             value = textBox.Text;
             return dialogResult;
         }
-
 
         public static int NumberOfParticularDaysInMonth(int year, int month, DayOfWeek dayOfWeek)
         {

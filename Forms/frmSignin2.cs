@@ -24,8 +24,6 @@ namespace DojoSidekick
         [DllImport("user32.dll")]
         private static extern bool SetForegroundWindow(IntPtr hWnd);
 
-        public const int WM_SYSCOMMAND = 0x0112;
-        public const int SC_CLOSE = 0xF060;
         
         public SoundPlayer roundChimePlayer = new SoundPlayer();
         public SoundPlayer restChimePlayer  = new SoundPlayer();
@@ -34,10 +32,7 @@ namespace DojoSidekick
         public string appPath = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData); 
         public TimeSpan ts;
 
-        const UInt32 WM_CLOSE = 0x0010;
 
-        const uint SWP_NOSIZE = 0x0001;
-        static readonly IntPtr HWND_TOP = IntPtr.Zero;
 
         public frmSignIn2()
         {
@@ -989,7 +984,7 @@ namespace DojoSidekick
             // Set the position (X, Y) to move the window to the second monitor
             // Replace X and Y with the coordinates you want for the second monitor
 
-            SetWindowPos(hWnd, HWND_TOP, slideshowXLocation, slideshowYLocation, 0, 0, SWP_NOSIZE);
+            SetWindowPos(hWnd, Program.HWND_TOP, slideshowXLocation, slideshowYLocation, 0, 0, Program.SWP_NOSIZE);
 
             Console.WriteLine("Window moved successfully");
         }
@@ -1020,7 +1015,7 @@ namespace DojoSidekick
             else
             {
                 //SendMessage(hWnd, WM_SYSCOMMAND, SC_CLOSE, 0);
-                SendMessage(hWnd, WM_CLOSE, 0, 0);
+                SendMessage(hWnd, Program.WM_CLOSE, 0, 0);
             }
         }
 
@@ -1041,7 +1036,6 @@ namespace DojoSidekick
                     // p.StartInfo.FileName = "C:\\Users\\TheLebanonDojo\\AppData\\Roaming\\Spotify\\Spotify.exe";                
                     //p.StartInfo.FileName = appPath + "\\Spotify\\Spotify.exe";
                     p.StartInfo.FileName = appGlobals.audioPlayer;
-                    
                     p.Start();
                 }
             }
@@ -1049,7 +1043,7 @@ namespace DojoSidekick
 
             if (pnlTimer.Visible == false)
             {
-                pnlTimer.Visible = true;
+               // pnlTimer.Visible = true;
                 IntPtr hWnd = FindWindow(null, "Round Timer");
 
                 if (hWnd == IntPtr.Zero)    // If window is not found, then open it
@@ -1065,6 +1059,12 @@ namespace DojoSidekick
                         frmRoundTimer.Height = appGlobals.timerHeight;
                         frmRoundTimer.Width  = appGlobals.timerWidth;
                     }
+
+                    frmTimerControl frmTimerControl = new frmTimerControl();
+                    frmTimerControl.ShowDialog();
+                    frmTimerControl.Location = new Point(0,0);
+                    frmTimerControl.WindowState = FormWindowState.Normal;
+                    
                 }
                 
             }
@@ -1076,11 +1076,15 @@ namespace DojoSidekick
                 if (hWnd != IntPtr.Zero)    // If window is not found, then open it
                 {
                     //SendMessage(hWnd, WM_SYSCOMMAND, SC_CLOSE, 0);
-                    SendMessage(hWnd, WM_CLOSE, 0, 0);
+                    SendMessage(hWnd, Program.WM_CLOSE, 0, 0);
                 }
+                
+                IntPtr hWnd2 = FindWindow(null, "Timer Control");
+                if (hWnd2 != IntPtr.Zero)
+                {
+                    SendMessage(hWnd, Program.WM_CLOSE, 0, 0);
+                }    
             }
-            
-
         }
 
         private void tmrRounds_Tick(object sender, EventArgs e)
@@ -1305,9 +1309,7 @@ namespace DojoSidekick
 
             IntPtr hWnd = FindWindow(null, "Round Timer");
             if (hWnd != IntPtr.Zero)    // If window is found, then close it
-                SendMessage(hWnd, WM_CLOSE, 0, 0);
-           
-
+                SendMessage(hWnd, Program.WM_CLOSE, 0, 0);
         }
 
         private void btnSpotify_Click(object sender, EventArgs e)
