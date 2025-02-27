@@ -29,7 +29,6 @@ namespace DojoSidekick.Forms
 
 
 
-
         public frmTimerControl()
         {
             InitializeComponent();
@@ -39,8 +38,6 @@ namespace DojoSidekick.Forms
         {
             appGlobals.roundMode = -2;  // Ready Status
             
-
-          
             IntPtr hWnd = FindWindow(null, "Round Timer");
             if (hWnd == IntPtr.Zero)    // If window is not found, then open it
             {
@@ -52,8 +49,8 @@ namespace DojoSidekick.Forms
                 else
                 {
                     frmRoundTimer.WindowState = FormWindowState.Normal;
-                    frmRoundTimer.Height = appGlobals.timerHeight;
-                    frmRoundTimer.Width = appGlobals.timerWidth;
+                    frmRoundTimer.Height      = appGlobals.timerHeight;
+                    frmRoundTimer.Width       = appGlobals.timerWidth;
                 }
             }
 
@@ -83,29 +80,27 @@ namespace DojoSidekick.Forms
         private void setCountdown(int secs)
         {
             appGlobals.countdown = secs;
-            numCountdown.Value = secs;
             Program.ts = TimeSpan.FromSeconds(appGlobals.countdown);
             lblCountdown.Text = Program.ts.ToString(@"m\:ss");
         }
 
-        private void clearButtonGroup()
+        private void clearTimeButtonGroup()
         {
             Color clrBackground = Color.GhostWhite;
             foreach (Control btnTime in gbTime.Controls)
                 btnTime.BackColor = clrBackground;
         }
-        
+       
         private void processTimeButtonPress(object sender, EventArgs e)
         {
             Button btnTime = ( Button ) sender;
             int buttonIndex = btnTime.TabIndex;
-            manageButtonGroup(ref btnTime,buttonIndex * 30);
-
-        }
-                
-        private void manageButtonGroup(ref Button btnTimeSelection, int countDownSecs)
+            manageTimeButtonGroup(ref btnTime,buttonIndex * 30);
+            appGlobals.countdownReset = buttonIndex * 30;
+        }                
+        private void manageTimeButtonGroup(ref Button btnTimeSelection, int countDownSecs)
         {
-            clearButtonGroup();
+            clearTimeButtonGroup();
             btnTimeSelection.BackColor = Color.DarkTurquoise;
             setCountdown(countDownSecs);
         }
@@ -156,7 +151,7 @@ namespace DojoSidekick.Forms
             else
                 appGlobals.roundCount = appGlobals.roundMaxCount;
 
-            appGlobals.countdown = (lstTime.SelectedIndex + 1) * 30;
+            appGlobals.countdown = (int) numCountdown.Value;
 
             Program.ts = TimeSpan.FromSeconds(appGlobals.countdown);
             lblCountdown.Text = Program.ts.ToString(@"m\:ss");
@@ -164,6 +159,11 @@ namespace DojoSidekick.Forms
         }
 
         private void button1_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void button8_Click(object sender, EventArgs e)
         {
 
         }

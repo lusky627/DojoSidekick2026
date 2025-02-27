@@ -1394,7 +1394,7 @@
             this.btnSpotify.TabIndex = 21;
             this.btnSpotify.Text = "Audio Player";
             this.btnSpotify.UseVisualStyleBackColor = true;
-            this.btnSpotify.Click += new System.EventHandler(this.btnSpotify_Click);
+
             // 
             // btnClose
             // 
@@ -1405,7 +1405,7 @@
             this.btnClose.Size = new System.Drawing.Size(80, 72);
             this.btnClose.TabIndex = 20;
             this.btnClose.UseVisualStyleBackColor = true;
-            this.btnClose.Click += new System.EventHandler(this.btnClose_Click);
+
             // 
             // btn2Bells
             // 
@@ -1416,7 +1416,7 @@
             this.btn2Bells.TabIndex = 8;
             this.btn2Bells.Text = "Play 2 Bells";
             this.btn2Bells.UseVisualStyleBackColor = true;
-            this.btn2Bells.Click += new System.EventHandler(this.btn2Bells_Click);
+
             // 
             // btnPlayChime
             // 
@@ -1426,7 +1426,7 @@
             this.btnPlayChime.TabIndex = 7;
             this.btnPlayChime.Text = "Play 3 Bells";
             this.btnPlayChime.UseVisualStyleBackColor = true;
-            this.btnPlayChime.Click += new System.EventHandler(this.btnPlayChime_Click);
+
             // 
             // lblCountdown
             // 
@@ -1465,7 +1465,7 @@
             this.btnReset.TabIndex = 3;
             this.btnReset.Text = "Reset";
             this.btnReset.UseVisualStyleBackColor = false;
-            this.btnReset.Click += new System.EventHandler(this.btnReset_Click);
+
             // 
             // btnResume
             // 
@@ -1480,7 +1480,7 @@
             this.btnResume.Text = "Resume";
             this.btnResume.UseVisualStyleBackColor = false;
             this.btnResume.Visible = false;
-            this.btnResume.Click += new System.EventHandler(this.btnPause_Click);
+
             // 
             // btnPause
             // 
@@ -1494,7 +1494,7 @@
             this.btnPause.TabIndex = 3;
             this.btnPause.Text = "Pause";
             this.btnPause.UseVisualStyleBackColor = false;
-            this.btnPause.Click += new System.EventHandler(this.btnPause_Click);
+
             // 
             // btnGo
             // 
@@ -1507,7 +1507,7 @@
             this.btnGo.TabIndex = 3;
             this.btnGo.Text = "GO";
             this.btnGo.UseVisualStyleBackColor = false;
-            this.btnGo.Click += new System.EventHandler(this.btnGo_Click);
+
             // 
             // ddlRoundCounter
             // 
@@ -1530,7 +1530,7 @@
             this.ddlRoundCounter.Size = new System.Drawing.Size(269, 65);
             this.ddlRoundCounter.TabIndex = 2;
             this.ddlRoundCounter.Text = "Continuous";
-            this.ddlRoundCounter.SelectedIndexChanged += new System.EventHandler(this.ddlRoundCounter_SelectedIndexChanged);
+
             // 
             // label10
             // 
@@ -1586,7 +1586,7 @@
             this.lstRest.Name = "lstRest";
             this.lstRest.Size = new System.Drawing.Size(152, 829);
             this.lstRest.TabIndex = 0;
-            this.lstRest.SelectedIndexChanged += new System.EventHandler(this.lstRest_SelectedIndexChanged);
+
             // 
             // lstTime
             // 
@@ -1609,7 +1609,7 @@
             this.lstTime.Name = "lstTime";
             this.lstTime.Size = new System.Drawing.Size(152, 829);
             this.lstTime.TabIndex = 0;
-            this.lstTime.SelectedIndexChanged += new System.EventHandler(this.lstTime_SelectedIndexChanged);
+
             // 
             // btnTimer
             // 
@@ -1626,7 +1626,7 @@
             // 
             this.tmrRounds.Enabled = true;
             this.tmrRounds.Interval = 1000;
-            this.tmrRounds.Tick += new System.EventHandler(this.tmrRounds_Tick);
+
             // 
             // cbxOpenSpotify
             // 

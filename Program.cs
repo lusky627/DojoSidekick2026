@@ -29,11 +29,13 @@ namespace DojoSidekick
 
         public static Boolean boolPasswordActive = false;
         //public static MailAddress[] emailRecipients = [];
-        public static int    countdown = 90;
-        public static int    roundMode = 0; // 0= stopped, 1=running, 2 = resting, -1=starting, -2=Ready
-        public static string roundStatus = "";
-        public static int    roundCount = 0;
-        public static int    roundMaxCount = 10;
+        public static int    countdown      = 90;
+        public static int    roundMode      = 0; // 0= stopped, 1=running, 2 = resting, -1=starting, -2=Ready
+        public static string roundStatus    = "";
+        public static int    roundCount     = 0;
+        public static int    roundMaxCount  = 10;
+        public static int    countdownReset = 30;
+        public static int    restSecs       = 30;
 
         // Setup Parameters
         public static int    slideshowXLocation = -3840;

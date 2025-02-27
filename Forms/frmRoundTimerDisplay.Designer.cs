@@ -103,7 +103,7 @@
             this.Controls.Add(this.lblStatus);
             this.Controls.Add(this.lblCountdown);
             this.Name = "frmRoundTimerDisplay";
-            this.Text = "Round Timer";
+            this.Text = "Round Timer Display";
             this.ResumeLayout(false);
             this.PerformLayout();
 
