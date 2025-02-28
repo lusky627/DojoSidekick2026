@@ -68,15 +68,7 @@ namespace DojoSidekick.Forms
             catch { }
         }
 
-        private void lstTime_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            if (appGlobals.roundMode == 0 || appGlobals.roundMode == -2)  // only set countdown if counter is not active, otherwise it will update on next cycle
-            {
-                appGlobals.countdown = (int) numCountdown.Value;
-                Program.ts = TimeSpan.FromSeconds(appGlobals.countdown);
-                lblCountdown.Text = Program.ts.ToString(@"m\:ss");
-            }
-        }
+       
         private void setCountdown(int secs)
         {
             appGlobals.countdown = secs;
@@ -89,14 +81,14 @@ namespace DojoSidekick.Forms
             Color clrBackground = Color.GhostWhite;
             foreach (Control btnTime in gbTime.Controls)
                 btnTime.BackColor = clrBackground;
-        }
-       
+        }    
         private void processTimeButtonPress(object sender, EventArgs e)
         {
             Button btnTime = ( Button ) sender;
             int buttonIndex = btnTime.TabIndex;
             manageTimeButtonGroup(ref btnTime,buttonIndex * 30);
             appGlobals.countdownReset = buttonIndex * 30;
+            txtRoundData.Text = TimeSpan.FromSeconds(appGlobals.countdownReset).ToString(@"m\:ss") + " - " + TimeSpan.FromSeconds(appGlobals.restSecs).ToString(@"m\:ss");
         }                
         private void manageTimeButtonGroup(ref Button btnTimeSelection, int countDownSecs)
         {
@@ -104,6 +96,28 @@ namespace DojoSidekick.Forms
             btnTimeSelection.BackColor = Color.DarkTurquoise;
             setCountdown(countDownSecs);
         }
+
+        private void clearRestButtonGroup()
+        {
+            Color clrBackground = Color.GhostWhite;
+            foreach (Control btnRest in gbRest.Controls)
+                btnRest.BackColor = clrBackground;
+        }
+        private void processRestButtonPress(object sender, EventArgs e)
+        {
+            Button btnRest = (Button)sender;
+            int buttonIndex = btnRest.TabIndex;
+            manageRestButtonGroup(ref btnRest, buttonIndex * 30);
+            appGlobals.restSecs = buttonIndex * 30;
+            txtRoundData.Text =  TimeSpan.FromSeconds(appGlobals.countdownReset).ToString(@"m\:ss") + " - " + TimeSpan.FromSeconds(appGlobals.restSecs).ToString(@"m\:ss");
+        }
+        private void manageRestButtonGroup(ref Button btnRestSelection, int restSecs)
+        {
+            clearRestButtonGroup();
+            btnRestSelection.BackColor = Color.DarkTurquoise;
+            appGlobals.restSecs = restSecs;
+        }
+
 
         private void btnGo_Click(object sender, EventArgs e)
         {
@@ -164,6 +178,11 @@ namespace DojoSidekick.Forms
         }
 
         private void button8_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void tmrRounds_Tick(object sender, EventArgs e)
         {
 
         }
