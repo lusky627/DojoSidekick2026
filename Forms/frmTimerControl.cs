@@ -1,4 +1,5 @@
-﻿using iText.IO.Font;
+﻿using DojoSidekick;
+using iText.IO.Font;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -6,6 +7,7 @@ using System.Data;
 using System.Diagnostics;
 using System.Drawing;
 using System.Linq;
+using System.Media;
 using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading.Tasks;
@@ -27,6 +29,8 @@ namespace DojoSidekick.Forms
         [DllImport("user32.dll")]
         private static extern bool SetForegroundWindow(IntPtr hWnd);
 
+        public SoundPlayer roundChimePlayer = new SoundPlayer();
+        public SoundPlayer restChimePlayer = new SoundPlayer();
 
 
         public frmTimerControl()
@@ -184,7 +188,138 @@ namespace DojoSidekick.Forms
 
         private void tmrRounds_Tick(object sender, EventArgs e)
         {
+            lblRoundMode.Text = appGlobals.roundMode.ToString();
 
+            if (appGlobals.roundMaxCount > 0)    // counting down
+                txtRoundCounter.Text = "Round " + appGlobals.roundCount.ToString() + " of " + appGlobals.roundMaxCount.ToString();
+            else
+                txtRoundCounter.Text = "Round " + appGlobals.roundCount.ToString();
+
+
+            // 0 = Paused, 1=running, 2 = resting, -1 = starting, -2=Ready 3 = Rounds Complete
+            if (appGlobals.roundMode == 0)
+            {
+                appGlobals.roundStatus = "Paused";
+                setControlColors(Color.Black, Color.Orange);
+                Program.ts = TimeSpan.FromSeconds(appGlobals.countdown);
+                lblCountdown.Text = Program.ts.ToString(@"m\:ss");
+                if (appGlobals.countdown == 0)
+                {
+                    roundChimePlayer.Stream = Properties.Resources._2BellDing;
+                    roundChimePlayer.Play();
+                    
+                    lblCountdown.Text = appGlobals.countdown.ToString();
+                    Program.ts = TimeSpan.FromSeconds(appGlobals.countdown);
+                    lblCountdown.Text = Program.ts.ToString(@"m\:ss");
+                    appGlobals.roundMode = 1;
+
+                }
+            }
+            else if (appGlobals.roundMode == -1)
+            {
+                appGlobals.roundStatus = "Starting...";
+                setControlColors(Color.White, Color.Black);
+                appGlobals.countdown = appGlobals.countdown - 1;
+                Program.ts = TimeSpan.FromSeconds(appGlobals.countdown);
+                lblCountdown.Text = Program.ts.ToString(@"m\:ss");
+                if (appGlobals.countdown == 0)
+                {
+                    roundChimePlayer.Stream = Properties.Resources._3BellDing;
+                    roundChimePlayer.Play();
+                    appGlobals.countdown = appGlobals.countdownReset;
+                    Program.ts = TimeSpan.FromSeconds(appGlobals.countdown);
+                    lblCountdown.Text = Program.ts.ToString(@"m\:ss");
+                    appGlobals.roundMode = 1;
+                }
+
+            }
+            else if (appGlobals.roundMode == 1)
+            {
+                setControlColors(Color.White, Color.Green);
+                appGlobals.roundStatus = "Active";
+                appGlobals.countdown = appGlobals.countdown - 1;
+
+
+                Program.ts = TimeSpan.FromSeconds(appGlobals.countdown);
+                lblCountdown.Text = Program.ts.ToString(@"m\:ss");
+                if (appGlobals.countdown == 0)
+                {
+                    if (manageRoundCount() == 0)    // Not expired
+                    {
+                        roundChimePlayer.Stream = Properties.Resources._3BellDing;
+                        roundChimePlayer.Play();
+                        appGlobals.countdown = appGlobals.restSecs;
+                        Program.ts = TimeSpan.FromSeconds(appGlobals.countdown);
+                        lblCountdown.Text = Program.ts.ToString(@"m\:ss");
+                        appGlobals.roundMode = 2;
+                    }
+                }
+            }
+            else if (appGlobals.roundMode == 2)
+            {
+                appGlobals.roundStatus = "Rest";
+                setControlColors(Color.White, Color.Red);
+                appGlobals.countdown = appGlobals.countdown - 1;
+                Program.ts = TimeSpan.FromSeconds(appGlobals.countdown);
+                lblCountdown.Text = Program.ts.ToString(@"m\:ss");
+                if (appGlobals.countdown == 0)
+                {
+                    if (manageRoundCount() == 0)    // Not expired
+                    {
+                        roundChimePlayer.Stream = Properties.Resources._2BellDing;
+                        roundChimePlayer.Play();
+                        appGlobals.countdown = appGlobals.countdownReset;
+                        lblCountdown.Text = appGlobals.countdown.ToString();
+                        Program.ts = TimeSpan.FromSeconds(appGlobals.countdown);
+                        lblCountdown.Text = Program.ts.ToString(@"m\:ss");
+                        appGlobals.roundMode = 1;
+                    }
+
+                }
+            }
+
+            else
+            {
+                setControlColors(Color.White, Color.Blue);
+                appGlobals.roundStatus = "Ready";
+            }
+
+            lblStatusIndicator.Text = appGlobals.roundStatus;
         }
+
+       
+       
+
+        private void setControlColors(Color foreGround, Color backGround)
+        {
+            lblCountdown.BackColor = backGround;
+            lblCountdown.ForeColor = foreGround;
+            lblStatusIndicator.BackColor = backGround;
+            lblStatusIndicator.ForeColor = foreGround;
+            txtRoundCounter.BackColor = backGround;
+            txtRoundCounter.ForeColor = foreGround;
+        }
+
+private int manageRoundCount()
+{
+    if (appGlobals.roundMode == 2)
+    {
+        if (appGlobals.roundCount == appGlobals.roundMaxCount)
+        {
+            appGlobals.roundMode = 3;  //Rounds complete
+            roundChimePlayer.Stream = Properties.Resources._3BellDing;
+            roundChimePlayer.Play();
+            roundChimePlayer.Play();
+            return 1;   // roundCount not expired
+        }
+
+        appGlobals.roundCount++;
+        return 0;
+    }
+    else
+        return 0;
+
+}
+
     }
 }
