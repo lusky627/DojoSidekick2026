@@ -34,6 +34,7 @@
             this.lblStatus = new System.Windows.Forms.Label();
             this.lblRoundMode = new System.Windows.Forms.Label();
             this.txtRoundCounter = new System.Windows.Forms.TextBox();
+            this.txtRoundData = new System.Windows.Forms.TextBox();
             this.SuspendLayout();
             // 
             // lblCountdown
@@ -91,6 +92,19 @@
             this.txtRoundCounter.Text = "Round 1";
             this.txtRoundCounter.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
             // 
+            // txtRoundData
+            // 
+            this.txtRoundData.BackColor = System.Drawing.Color.Blue;
+            this.txtRoundData.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.txtRoundData.Font = new System.Drawing.Font("Microsoft Sans Serif", 60F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtRoundData.ForeColor = System.Drawing.Color.White;
+            this.txtRoundData.Location = new System.Drawing.Point(3276, 12);
+            this.txtRoundData.Name = "txtRoundData";
+            this.txtRoundData.Size = new System.Drawing.Size(536, 91);
+            this.txtRoundData.TabIndex = 10;
+            this.txtRoundData.Text = "1:00 / 2:00";
+            this.txtRoundData.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
+            // 
             // frmRoundTimerDisplay
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -98,6 +112,7 @@
             this.AutoScroll = true;
             this.BackColor = System.Drawing.Color.Blue;
             this.ClientSize = new System.Drawing.Size(3824, 2121);
+            this.Controls.Add(this.txtRoundData);
             this.Controls.Add(this.txtRoundCounter);
             this.Controls.Add(this.lblRoundMode);
             this.Controls.Add(this.lblStatus);
@@ -116,5 +131,6 @@
         private System.Windows.Forms.Label lblStatus;
         private System.Windows.Forms.Label lblRoundMode;
         private System.Windows.Forms.TextBox txtRoundCounter;
+        private System.Windows.Forms.TextBox txtRoundData;
     }
 }

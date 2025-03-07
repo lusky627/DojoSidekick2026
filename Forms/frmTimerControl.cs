@@ -41,8 +41,9 @@ namespace DojoSidekick.Forms
         private void frmTimerControl_Load(object sender, EventArgs e)
         {
             appGlobals.roundMode = -2;  // Ready Status
-            
-            IntPtr hWnd = FindWindow(null, "Round Timer");
+            appGlobals.countdown = 60;
+
+            IntPtr hWnd = FindWindow(null, "Round Timer Display");
             if (hWnd == IntPtr.Zero)    // If window is not found, then open it
             {
                 frmRoundTimerDisplay frmRoundTimer = new frmRoundTimerDisplay();
@@ -315,21 +316,21 @@ private int manageRoundCount()
             roundChimePlayer.Play();
             return 1;   // roundCount not expired
         }
-
         appGlobals.roundCount++;
         return 0;
     }
     else
         return 0;
-
 }
 
         private void btnCloseRoundTimer_Click(object sender, EventArgs e)
         {
             IntPtr hWnd = FindWindow(null, "Round Timer Display");
-            if (hWnd != IntPtr.Zero)    // If window is found, then close it
+            if (hWnd == IntPtr.Zero)    // If window is found, then close it
+                Console.WriteLine("Window not found");
+            else
+                //Close timer display
                 SendMessage(hWnd, Program.WM_CLOSE, 0, 0);
-
             this.Close();
         }
     }

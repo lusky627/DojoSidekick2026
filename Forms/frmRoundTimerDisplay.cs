@@ -34,10 +34,14 @@ namespace DojoSidekick.Forms
             lblStatus.ForeColor       = foreGround;
             txtRoundCounter.BackColor = backGround;
             txtRoundCounter.ForeColor = foreGround;
+            txtRoundData.BackColor    = backGround;
+            txtRoundData.ForeColor    = foreGround;
         }
 
         private void timer1_Tick(object sender, EventArgs e)
         {
+            txtRoundData.Text = TimeSpan.FromSeconds(appGlobals.countdownReset).ToString(@"m\:ss") + " / " + TimeSpan.FromSeconds(appGlobals.restSecs).ToString(@"m\:ss") + " rest";
+            
             if (appGlobals.roundMaxCount > 0)    // counting down
                 txtRoundCounter.Text = "Round " + appGlobals.roundCount.ToString() + " of " + appGlobals.roundMaxCount.ToString();
             else
