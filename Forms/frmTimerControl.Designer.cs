@@ -70,6 +70,7 @@
             this.btnRest10 = new System.Windows.Forms.Button();
             this.pnlDisplay = new System.Windows.Forms.Panel();
             this.txtRoundData = new System.Windows.Forms.TextBox();
+            this.btnCloseRoundTimer = new System.Windows.Forms.Button();
             this.gbTime.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.numCountdown)).BeginInit();
             this.gbRest.SuspendLayout();
@@ -82,7 +83,7 @@
             this.txtRoundCounter.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.txtRoundCounter.Font = new System.Drawing.Font("Arial Black", 20F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtRoundCounter.ForeColor = System.Drawing.Color.White;
-            this.txtRoundCounter.Location = new System.Drawing.Point(362, 251);
+            this.txtRoundCounter.Location = new System.Drawing.Point(13, 203);
             this.txtRoundCounter.Name = "txtRoundCounter";
             this.txtRoundCounter.Size = new System.Drawing.Size(231, 38);
             this.txtRoundCounter.TabIndex = 39;
@@ -95,7 +96,7 @@
             this.lblStatusIndicator.BackColor = System.Drawing.Color.Blue;
             this.lblStatusIndicator.Font = new System.Drawing.Font("Arial Black", 15F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblStatusIndicator.ForeColor = System.Drawing.Color.White;
-            this.lblStatusIndicator.Location = new System.Drawing.Point(357, 130);
+            this.lblStatusIndicator.Location = new System.Drawing.Point(0, 1);
             this.lblStatusIndicator.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblStatusIndicator.Name = "lblStatusIndicator";
             this.lblStatusIndicator.Size = new System.Drawing.Size(79, 28);
@@ -116,7 +117,7 @@
             // 
             this.btnClose.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.btnClose.Image = global::DojoSidekick.Properties.Resources.Close___48x48;
-            this.btnClose.Location = new System.Drawing.Point(764, 3);
+            this.btnClose.Location = new System.Drawing.Point(763, 3);
             this.btnClose.Name = "btnClose";
             this.btnClose.Size = new System.Drawing.Size(80, 72);
             this.btnClose.TabIndex = 37;
@@ -126,12 +127,11 @@
             // 
             this.lblCountdown.AutoSize = true;
             this.lblCountdown.BackColor = System.Drawing.Color.Blue;
-            this.lblCountdown.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
-            this.lblCountdown.Font = new System.Drawing.Font("Arial Black", 40F, System.Drawing.FontStyle.Bold);
+            this.lblCountdown.Font = new System.Drawing.Font("Arial Black", 70F, System.Drawing.FontStyle.Bold);
             this.lblCountdown.ForeColor = System.Drawing.Color.White;
-            this.lblCountdown.Location = new System.Drawing.Point(358, 170);
+            this.lblCountdown.Location = new System.Drawing.Point(-5, 4);
             this.lblCountdown.Name = "lblCountdown";
-            this.lblCountdown.Size = new System.Drawing.Size(160, 78);
+            this.lblCountdown.Size = new System.Drawing.Size(275, 132);
             this.lblCountdown.TabIndex = 36;
             this.lblCountdown.Text = "1:30";
             this.lblCountdown.TextAlign = System.Drawing.ContentAlignment.TopCenter;
@@ -140,7 +140,7 @@
             // 
             this.label11.AutoSize = true;
             this.label11.Font = new System.Drawing.Font("Arial Black", 50F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label11.Location = new System.Drawing.Point(68, -10);
+            this.label11.Location = new System.Drawing.Point(-8, -22);
             this.label11.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label11.Name = "label11";
             this.label11.Size = new System.Drawing.Size(504, 95);
@@ -218,7 +218,7 @@
             "15",
             "20",
             "25"});
-            this.ddlRoundCounter.Location = new System.Drawing.Point(354, 387);
+            this.ddlRoundCounter.Location = new System.Drawing.Point(24, 361);
             this.ddlRoundCounter.Margin = new System.Windows.Forms.Padding(2);
             this.ddlRoundCounter.Name = "ddlRoundCounter";
             this.ddlRoundCounter.Size = new System.Drawing.Size(227, 54);
@@ -229,7 +229,7 @@
             // 
             this.label10.AutoSize = true;
             this.label10.Font = new System.Drawing.Font("Arial", 30F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label10.Location = new System.Drawing.Point(386, 342);
+            this.label10.Location = new System.Drawing.Point(56, 316);
             this.label10.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label10.Name = "label10";
             this.label10.Size = new System.Drawing.Size(165, 46);
@@ -240,7 +240,7 @@
             // 
             this.label9.AutoSize = true;
             this.label9.Font = new System.Drawing.Font("Arial", 30F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label9.Location = new System.Drawing.Point(137, 268);
+            this.label9.Location = new System.Drawing.Point(421, 260);
             this.label9.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label9.Name = "label9";
             this.label9.Size = new System.Drawing.Size(106, 46);
@@ -251,7 +251,7 @@
             // 
             this.lblTime1.AutoSize = true;
             this.lblTime1.Font = new System.Drawing.Font("Arial", 30F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblTime1.Location = new System.Drawing.Point(131, 85);
+            this.lblTime1.Location = new System.Drawing.Point(412, 55);
             this.lblTime1.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblTime1.Name = "lblTime1";
             this.lblTime1.Size = new System.Drawing.Size(112, 46);
@@ -283,7 +283,7 @@
             this.gbTime.Controls.Add(this.btnTime1);
             this.gbTime.Controls.Add(this.btnTime4);
             this.gbTime.Controls.Add(this.btnTime10);
-            this.gbTime.Location = new System.Drawing.Point(15, 130);
+            this.gbTime.Location = new System.Drawing.Point(296, 103);
             this.gbTime.Name = "gbTime";
             this.gbTime.Size = new System.Drawing.Size(324, 141);
             this.gbTime.TabIndex = 235;
@@ -421,7 +421,7 @@
             // 
             // numCountdown
             // 
-            this.numCountdown.Location = new System.Drawing.Point(15, 108);
+            this.numCountdown.Location = new System.Drawing.Point(296, 81);
             this.numCountdown.Maximum = new decimal(new int[] {
             1000,
             0,
@@ -430,6 +430,7 @@
             this.numCountdown.Name = "numCountdown";
             this.numCountdown.Size = new System.Drawing.Size(50, 20);
             this.numCountdown.TabIndex = 237;
+            this.numCountdown.Visible = false;
             // 
             // gbRest
             // 
@@ -444,7 +445,7 @@
             this.gbRest.Controls.Add(this.btnRest1);
             this.gbRest.Controls.Add(this.btnRest4);
             this.gbRest.Controls.Add(this.btnRest10);
-            this.gbRest.Location = new System.Drawing.Point(12, 317);
+            this.gbRest.Location = new System.Drawing.Point(296, 309);
             this.gbRest.Name = "gbRest";
             this.gbRest.Size = new System.Drawing.Size(324, 141);
             this.gbRest.TabIndex = 235;
@@ -576,34 +577,53 @@
             // 
             // pnlDisplay
             // 
-            this.pnlDisplay.Controls.Add(this.txtRoundData);
-            this.pnlDisplay.Location = new System.Drawing.Point(354, 130);
+            this.pnlDisplay.BackColor = System.Drawing.Color.Blue;
+            this.pnlDisplay.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
+            this.pnlDisplay.Controls.Add(this.lblStatusIndicator);
+            this.pnlDisplay.Controls.Add(this.lblCountdown);
+            this.pnlDisplay.Location = new System.Drawing.Point(5, 82);
             this.pnlDisplay.Name = "pnlDisplay";
-            this.pnlDisplay.Size = new System.Drawing.Size(279, 184);
+            this.pnlDisplay.Size = new System.Drawing.Size(279, 166);
             this.pnlDisplay.TabIndex = 238;
             // 
             // txtRoundData
             // 
-            this.txtRoundData.Location = new System.Drawing.Point(176, 0);
+            this.txtRoundData.BackColor = System.Drawing.Color.Blue;
+            this.txtRoundData.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.txtRoundData.ForeColor = System.Drawing.Color.White;
+            this.txtRoundData.Location = new System.Drawing.Point(181, 83);
             this.txtRoundData.Name = "txtRoundData";
-            this.txtRoundData.Size = new System.Drawing.Size(100, 20);
+            this.txtRoundData.Size = new System.Drawing.Size(100, 13);
             this.txtRoundData.TabIndex = 0;
+            this.txtRoundData.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
+            // 
+            // btnCloseRoundTimer
+            // 
+            this.btnCloseRoundTimer.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnCloseRoundTimer.Image = global::DojoSidekick.Properties.Resources.Close___48x48;
+            this.btnCloseRoundTimer.Location = new System.Drawing.Point(552, 12);
+            this.btnCloseRoundTimer.Name = "btnCloseRoundTimer";
+            this.btnCloseRoundTimer.Size = new System.Drawing.Size(80, 72);
+            this.btnCloseRoundTimer.TabIndex = 239;
+            this.btnCloseRoundTimer.UseVisualStyleBackColor = true;
+            this.btnCloseRoundTimer.Click += new System.EventHandler(this.btnCloseRoundTimer_Click);
             // 
             // frmTimerControl
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(645, 611);
+            this.ClientSize = new System.Drawing.Size(644, 611);
+            this.Controls.Add(this.lblTime1);
+            this.Controls.Add(this.txtRoundData);
+            this.Controls.Add(this.label11);
+            this.Controls.Add(this.btnCloseRoundTimer);
             this.Controls.Add(this.numCountdown);
             this.Controls.Add(this.gbRest);
             this.Controls.Add(this.gbTime);
             this.Controls.Add(this.btnOpenAudio);
             this.Controls.Add(this.txtRoundCounter);
-            this.Controls.Add(this.lblStatusIndicator);
             this.Controls.Add(this.lblRoundMode);
             this.Controls.Add(this.btnClose);
-            this.Controls.Add(this.lblCountdown);
-            this.Controls.Add(this.label11);
             this.Controls.Add(this.btnReset);
             this.Controls.Add(this.btnResume);
             this.Controls.Add(this.btnPause);
@@ -611,7 +631,6 @@
             this.Controls.Add(this.ddlRoundCounter);
             this.Controls.Add(this.label10);
             this.Controls.Add(this.label9);
-            this.Controls.Add(this.lblTime1);
             this.Controls.Add(this.pnlDisplay);
             this.Name = "frmTimerControl";
             this.Text = "Timer Control";
@@ -669,5 +688,6 @@
         private System.Windows.Forms.Button btnRest10;
         private System.Windows.Forms.Panel pnlDisplay;
         private System.Windows.Forms.TextBox txtRoundData;
+        private System.Windows.Forms.Button btnCloseRoundTimer;
     }
 }

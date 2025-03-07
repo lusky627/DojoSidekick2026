@@ -1404,6 +1404,7 @@
             this.btnClose.Size = new System.Drawing.Size(80, 72);
             this.btnClose.TabIndex = 20;
             this.btnClose.UseVisualStyleBackColor = true;
+            this.btnClose.Click += new System.EventHandler(this.btnClose_Click_1);
             // 
             // btn2Bells
             // 

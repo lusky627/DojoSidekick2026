@@ -1027,7 +1027,7 @@ namespace DojoSidekick
 
         private void btnTimer_Click_1(object sender, EventArgs e)
         {
-            appGlobals.roundMode = -2;  // Ready Status
+            1   appGlobals.roundMode = -2;  // Ready Status
             // Try to open spotify
             try
             {
@@ -1063,7 +1063,8 @@ namespace DojoSidekick
                 if (hWnd2 == IntPtr.Zero)
                 {
                     frmTimerControl frmTimerControl = new frmTimerControl();
-                    frmTimerControl.ShowDialog();
+                    frmTimerControl.Show();
+                    frmTimerControl.TopMost = true;
                     frmTimerControl.Location = new Point(0, 0);
                     frmTimerControl.WindowState = FormWindowState.Normal;
                 }
@@ -1352,6 +1353,11 @@ namespace DojoSidekick
         }
 
         private void tmrRounds_Tick_1(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnClose_Click_1(object sender, EventArgs e)
         {
 
         }

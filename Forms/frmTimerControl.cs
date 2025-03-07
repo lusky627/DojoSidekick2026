@@ -98,7 +98,8 @@ namespace DojoSidekick.Forms
         {
             clearTimeButtonGroup();
             btnTimeSelection.BackColor = Color.DarkTurquoise;
-            setCountdown(countDownSecs);
+            if (appGlobals.roundMode == -2)
+                setCountdown(countDownSecs);
         }
 
         private void clearRestButtonGroup()
@@ -171,7 +172,7 @@ namespace DojoSidekick.Forms
 
             appGlobals.countdown = (int) numCountdown.Value;
 
-            Program.ts = TimeSpan.FromSeconds(appGlobals.countdown);
+            Program.ts = TimeSpan.FromSeconds(appGlobals.countdownReset);
             lblCountdown.Text = Program.ts.ToString(@"m\:ss");
             btnResume.Visible = false;
         }
@@ -298,6 +299,8 @@ namespace DojoSidekick.Forms
             lblStatusIndicator.ForeColor = foreGround;
             txtRoundCounter.BackColor = backGround;
             txtRoundCounter.ForeColor = foreGround;
+            pnlDisplay.BackColor = backGround;
+            txtRoundData.BackColor = backGround;
         }
 
 private int manageRoundCount()
@@ -321,5 +324,13 @@ private int manageRoundCount()
 
 }
 
+        private void btnCloseRoundTimer_Click(object sender, EventArgs e)
+        {
+            IntPtr hWnd = FindWindow(null, "Round Timer Display");
+            if (hWnd != IntPtr.Zero)    // If window is found, then close it
+                SendMessage(hWnd, Program.WM_CLOSE, 0, 0);
+
+            this.Close();
+        }
     }
 }
