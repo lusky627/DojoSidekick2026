@@ -61,6 +61,9 @@ namespace DojoSidekick.Forms
                 case 2:
                     setControlColors(Color.White, Color.Red);
                     break;
+                case 3:
+                    setControlColors(Color.White, Color.Green);
+                    break;
                 default:
                     setControlColors(Color.White, Color.Blue);
                     break;

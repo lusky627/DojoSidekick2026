@@ -67,8 +67,6 @@ namespace DojoSidekick
             lblAdultPct.Visible = false;
             lblKidsPct.Visible = false;
 
-            lstRest.SelectedIndex = 0;
-            lstTime.SelectedIndex = 3;
             appGlobals.roundMode = -2;
             appGlobals.roundStatus = "Ready";
             appGlobals.roundCount = 1;
@@ -1047,6 +1045,12 @@ namespace DojoSidekick
             IntPtr hWnd = FindWindow(null, "Round Timer Display");
             if (hWnd == IntPtr.Zero)    // If Display window is not found, then open it
             {
+                // Set default timer params
+                appGlobals.roundCount = 1;                
+                appGlobals.countdownReset = 60;
+                appGlobals.countdown = appGlobals.countdownReset;
+                appGlobals.restSecs = 30;
+
                 frmRoundTimerDisplay frmRoundTimer = new frmRoundTimerDisplay();
                 frmRoundTimer.Show();
                 frmRoundTimer.Location = new Point(appGlobals.timerXLocation, appGlobals.timerYLocation);
@@ -1056,9 +1060,9 @@ namespace DojoSidekick
                 {
                     frmRoundTimer.WindowState = FormWindowState.Normal;
                     frmRoundTimer.Height = appGlobals.timerHeight;
-                    frmRoundTimer.Width  = appGlobals.timerWidth;
+                    frmRoundTimer.Width = appGlobals.timerWidth;
                 }
-
+                
                 IntPtr hWnd2 = FindWindow(null, "Round Timer Control");
                 if (hWnd2 == IntPtr.Zero)
                 {
@@ -1067,19 +1071,22 @@ namespace DojoSidekick
                     frmTimerControl.TopMost = true;
                     frmTimerControl.Location = new Point(1275, 0);
                     frmTimerControl.WindowState = FormWindowState.Normal;
+                    //Program.ts = TimeSpan.FromSeconds(appGlobals.countdown);
+                    //frmTimerControl.Controls["lblCountdown"].Text = Program.ts.ToString(@"m\:ss");
                 }
                 else
                 {
 
+
                 }
-                    
+
             }
             else
-            {                
+            {
 
-               //Close timer display
-               SendMessage(hWnd, Program.WM_CLOSE, 0, 0);
-               
+                //Close timer display
+                SendMessage(hWnd, Program.WM_CLOSE, 0, 0);
+
                 // Close Timer Control window
                 IntPtr hWnd2 = FindWindow(null, "Round Timer Control");
                 if (hWnd2 != IntPtr.Zero)
@@ -1087,136 +1094,7 @@ namespace DojoSidekick
                     SendMessage(hWnd, Program.WM_CLOSE, 0, 0);
                 }
             }
-
-        }
-
-
-
-            
-    
-
-        private void tmrRounds_Tick(object sender, EventArgs e)
-        {
-            lblRoundMode.Text = appGlobals.roundMode.ToString();
-
-            if (appGlobals.roundMaxCount > 0)    // counting down
-                txtRoundCounter.Text = "Round " + appGlobals.roundCount.ToString() + " of " + appGlobals.roundMaxCount.ToString();
-            else
-                txtRoundCounter.Text = "Round " + appGlobals.roundCount.ToString();
-
-
-            // 0 = Paused, 1=running, 2 = resting, -1 = starting, -2=Ready 3 = Rounds Complete
-            if (appGlobals.roundMode == 0)
-            {
-                appGlobals.roundStatus = "Paused";
-                setControlColors(Color.Black, Color.Orange);
-                ts = TimeSpan.FromSeconds(appGlobals.countdown);
-                lblCountdown.Text = ts.ToString(@"m\:ss");
-                if (appGlobals.countdown == 0)
-                {
-                    roundChimePlayer.Stream = Properties.Resources._2BellDing;
-                    roundChimePlayer.Play();
-                    if (cbxTest.Checked)
-                        appGlobals.countdown = 10;
-                    else
-                        appGlobals.countdown = (lstTime.SelectedIndex + 1) * 30;
-                    lblCountdown.Text = appGlobals.countdown.ToString();
-                    ts = TimeSpan.FromSeconds(appGlobals.countdown);
-                    lblCountdown.Text = ts.ToString(@"m\:ss");
-                    appGlobals.roundMode = 1;
-
-                }
-            }
-            else if (appGlobals.roundMode == -1)
-            {
-                appGlobals.roundStatus = "Starting...";
-                setControlColors(Color.White, Color.Black);
-                appGlobals.countdown = appGlobals.countdown - 1;
-                ts = TimeSpan.FromSeconds(appGlobals.countdown);
-                lblCountdown.Text = ts.ToString(@"m\:ss");
-                if (appGlobals.countdown == 0)
-                {
-                    roundChimePlayer.Stream = Properties.Resources._3BellDing;
-                    roundChimePlayer.Play();
-                    if (cbxTest.Checked)
-                        appGlobals.countdown = 10;
-                    else
-                        appGlobals.countdown = (lstTime.SelectedIndex + 1) * 30;
-                    ts = TimeSpan.FromSeconds(appGlobals.countdown);
-                    lblCountdown.Text = ts.ToString(@"m\:ss");
-                    appGlobals.roundMode = 1;
-                }
-
-            }
-            else if (appGlobals.roundMode == 1)
-            {
-                setControlColors(Color.White, Color.Green);               
-                appGlobals.roundStatus = "Active";
-                appGlobals.countdown = appGlobals.countdown - 1;
-
-
-                ts = TimeSpan.FromSeconds(appGlobals.countdown);
-                lblCountdown.Text = ts.ToString(@"m\:ss");
-                if (appGlobals.countdown == 0)
-                {
-                    if (manageRoundCount() == 0)    // Not expired
-                    {
-                        roundChimePlayer.Stream = Properties.Resources._3BellDing;
-                        roundChimePlayer.Play();
-                        if (cbxTest.Checked)
-                            appGlobals.countdown = 10;
-                        else
-                            appGlobals.countdown = (lstRest.SelectedIndex + 1) * 30;
-                        ts = TimeSpan.FromSeconds(appGlobals.countdown);
-                        lblCountdown.Text = ts.ToString(@"m\:ss");
-                        appGlobals.roundMode = 2;
-                    }
-                }
-            }
-            else if (appGlobals.roundMode == 2)
-            {
-                appGlobals.roundStatus = "Rest";
-                setControlColors(Color.White, Color.Red);
-                appGlobals.countdown = appGlobals.countdown - 1;
-                ts = TimeSpan.FromSeconds(appGlobals.countdown);
-                lblCountdown.Text = ts.ToString(@"m\:ss");
-                if (appGlobals.countdown == 0)
-                {
-                    if (manageRoundCount() == 0)    // Not expired
-                    {
-                        roundChimePlayer.Stream = Properties.Resources._2BellDing;
-                        roundChimePlayer.Play();
-                        if (cbxTest.Checked)
-                            appGlobals.countdown = 10;
-                        else
-                            appGlobals.countdown = (lstTime.SelectedIndex + 1) * 30;
-                        lblCountdown.Text = appGlobals.countdown.ToString();
-                        ts = TimeSpan.FromSeconds(appGlobals.countdown);
-                        lblCountdown.Text = ts.ToString(@"m\:ss");
-                        appGlobals.roundMode = 1;
-                    }
-
-                }
-            }
-
-            else
-            {
-                setControlColors(Color.White, Color.Blue);
-                appGlobals.roundStatus       = "Ready";
-            }
-
-            lblStatusIndicator.Text = appGlobals.roundStatus;
-        }
-
-        private void setControlColors(Color foreGround, Color backGround)
-        {
-            lblCountdown.BackColor       = backGround;
-            lblCountdown.ForeColor       = foreGround;
-            lblStatusIndicator.BackColor = backGround;
-            lblStatusIndicator.ForeColor = foreGround;
-            txtRoundCounter.BackColor    = backGround;
-            txtRoundCounter.ForeColor    = foreGround;
-        }
+        }    
 
         private int manageRoundCount()
         {
@@ -1264,61 +1142,7 @@ namespace DojoSidekick
 
         }
 
-        private void lstTime_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            
-            if (appGlobals.roundMode == 0 || appGlobals.roundMode == -2)  // only set countdown if counter is not active, otherwise it will update on next cycle
-            {   
-                appGlobals.countdown = (lstTime.SelectedIndex + 1) * 30;
-                ts = TimeSpan.FromSeconds(appGlobals.countdown);
-                lblCountdown.Text = ts.ToString(@"m\:ss");
-            }
-            
-        }
-
-        private void btnPause_Click(object sender, EventArgs e)
-        {
-            if (appGlobals.roundMode == 0)
-            {
-                btnResume.Visible = false;
-                appGlobals.roundMode = 1;
-            }
-            else
-            {
-                btnResume.Visible = true;
-                appGlobals.roundMode = 0;
-            }
-        }
-
-        private void btnReset_Click(object sender, EventArgs e)
-        {
-            appGlobals.roundMode = -2;
-            if (appGlobals.roundMaxCount == 0)
-                appGlobals.roundCount = 1;
-            else
-                appGlobals.roundCount = appGlobals.roundMaxCount;
-
-            appGlobals.countdown = (lstTime.SelectedIndex + 1) * 30;
-            ts = TimeSpan.FromSeconds(appGlobals.countdown);
-            lblCountdown.Text = ts.ToString(@"m\:ss");
-            btnResume.Visible = false;
-        }
-
-        private void lstRest_SelectedIndexChanged(object sender, EventArgs e)
-        {
-
-        }
-
-        private void btnClose_Click(object sender, EventArgs e)
-        {
-            pnlTimer.Visible = false;
-            appGlobals.roundMode = 0;
-            tmrRounds.Stop();
-
-            IntPtr hWnd = FindWindow(null, "Round Timer");
-            if (hWnd != IntPtr.Zero)    // If window is found, then close it
-                SendMessage(hWnd, Program.WM_CLOSE, 0, 0);
-        }
+        
 
         private void btnSpotify_Click(object sender, EventArgs e)
         {
@@ -1332,20 +1156,7 @@ namespace DojoSidekick
             catch { }
         }
 
-        private void ddlRoundCounter_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            if (ddlRoundCounter.SelectedIndex == 0)
-            {
-                appGlobals.roundMaxCount = 0;   // Indicates we're in continuous mode
-                appGlobals.roundCount    = 0;   // Resets the counter
-            }                
-            else
-            {
-                appGlobals.roundMaxCount = Convert.ToInt16(ddlRoundCounter.Items[ddlRoundCounter.SelectedIndex].ToString());
-                appGlobals.roundCount = 1;
-            }
-                
-        }
+        
 
         private void cbxTestMode_Click(object sender, EventArgs e)
         {
