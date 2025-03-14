@@ -1454,6 +1454,7 @@
             this.ddlRoundCounter.Size = new System.Drawing.Size(227, 54);
             this.ddlRoundCounter.TabIndex = 2;
             this.ddlRoundCounter.Text = "Continuous";
+            this.ddlRoundCounter.SelectedIndexChanged += new System.EventHandler(this.ddlRoundCounter_SelectedIndexChanged);
             // 
             // label10
             // 

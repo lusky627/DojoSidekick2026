@@ -126,8 +126,8 @@ namespace DojoSidekick.Forms
 
         private void btnGo_Click(object sender, EventArgs e)
         {
-            // 0= stopped, 1=running, 2 = resting, -1 = starting, -2 = ready 3 = Stopwatch
-            if (appGlobals.roundMode == 3)
+            // 0= stopped, 1=running, 2 = resting, -1 = starting, -2 = ready 4 = countdown done
+            if (appGlobals.stopwatchMode == true)
             {                
                 tmrRounds.Enabled = true;
                 tmrRounds.Start();
@@ -139,24 +139,22 @@ namespace DojoSidekick.Forms
                 tmrRounds.Enabled = true;
                 tmrRounds.Start();
             }
+            btnGo.Visible = false;
+            btnPause.Visible = true;
+            btnResume.Visible = false;
+
         }
 
         private void btnResume_Click(object sender, EventArgs e)
         {
-            if (appGlobals.roundMode == 0)
-            {
-                btnResume.Visible = false;
-                appGlobals.roundMode = 1;
-            }
-            else
-            {
-                btnResume.Visible = true;
-                appGlobals.roundMode = 0;
-            }
+            btnResume.Visible = false;
+            appGlobals.roundMode = appGlobals.lastRoundMode;            
         }
 
         private void btnPause_Click(object sender, EventArgs e)
         {
+            appGlobals.lastRoundMode = appGlobals.roundMode;
+
             if (appGlobals.roundMode == 0)
             {
                 btnResume.Visible = false;
@@ -167,6 +165,7 @@ namespace DojoSidekick.Forms
                 btnResume.Visible = true;
                 appGlobals.roundMode = 0;
             }
+
         }
 
         private void btnReset_Click(object sender, EventArgs e)
@@ -182,17 +181,9 @@ namespace DojoSidekick.Forms
             Program.ts = TimeSpan.FromSeconds(appGlobals.countdownReset);
             lblCountdown.Text = Program.ts.ToString(@"m\:ss");
             btnResume.Visible = false;
-        }
-
-        private void button1_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void button8_Click(object sender, EventArgs e)
-        {
-
-        }
+            btnGo.Visible     = true;
+            btnPause.Visible  = false;
+        }        
 
         private void tmrRounds_Tick(object sender, EventArgs e)
         {
@@ -226,12 +217,7 @@ namespace DojoSidekick.Forms
             }
             else if (appGlobals.roundMode == -1)
             {
-                appGlobals.roundStatus = "Starting...";
-                setControlColors(Color.White, Color.Black);
-                appGlobals.countdown = appGlobals.countdown - 1;
-                Program.ts = TimeSpan.FromSeconds(appGlobals.countdown);
-                lblCountdown.Text = Program.ts.ToString(@"m\:ss");
-                if (appGlobals.countdown == 0)
+                if (appGlobals.stopwatchMode == true)
                 {
                     roundChimePlayer.Stream = Properties.Resources._3BellDing;
                     roundChimePlayer.Play();
@@ -240,17 +226,36 @@ namespace DojoSidekick.Forms
                     lblCountdown.Text = Program.ts.ToString(@"m\:ss");
                     appGlobals.roundMode = 1;
                 }
-
+                else
+                {
+                    appGlobals.roundStatus = "Starting...";
+                    setControlColors(Color.White, Color.Black);
+                    appGlobals.countdown = appGlobals.countdown - 1;
+                    Program.ts = TimeSpan.FromSeconds(appGlobals.countdown);
+                    lblCountdown.Text = Program.ts.ToString(@"m\:ss");
+                    if (appGlobals.countdown == 0)
+                    {
+                        roundChimePlayer.Stream = Properties.Resources._3BellDing;
+                        roundChimePlayer.Play();
+                        appGlobals.countdown = appGlobals.countdownReset;
+                        Program.ts = TimeSpan.FromSeconds(appGlobals.countdown);
+                        lblCountdown.Text = Program.ts.ToString(@"m\:ss");
+                        appGlobals.roundMode = 1;
+                    }
+                }
             }
             else if (appGlobals.roundMode == 1)
             {
                 setControlColors(Color.White, Color.Green);
                 appGlobals.roundStatus = "Active";
-                appGlobals.countdown = appGlobals.countdown - 1;
-
+                if (appGlobals.stopwatchMode == true)
+                    appGlobals.countdown = appGlobals.countdown + 1 ;
+                else
+                    appGlobals.countdown = appGlobals.countdown - 1;
 
                 Program.ts = TimeSpan.FromSeconds(appGlobals.countdown);
                 lblCountdown.Text = Program.ts.ToString(@"m\:ss");
+
                 if (appGlobals.countdown == 0)
                 {
                     if (manageRoundCount() == 0)    // Not expired
@@ -285,21 +290,20 @@ namespace DojoSidekick.Forms
                     }
 
                 }
-            }
-            else if (appGlobals.roundMode == 3) // Stopwatch mode
-            {
-                setControlColors(Color.White, Color.Green);
-                appGlobals.roundStatus = "Active";
-                appGlobals.countdown = appGlobals.countdown + 1;
-
-                Program.ts = TimeSpan.FromSeconds(appGlobals.countdown);
-                lblCountdown.Text = Program.ts.ToString(@"m\:ss");                
-            }
-
+            }            
             else
             {
+                if (appGlobals.stopwatchMode == true)
+                {
+                    appGlobals.roundStatus = "Stopwatch";
+                    Program.ts = TimeSpan.FromSeconds(0);
+                    lblCountdown.Text = Program.ts.ToString(@"m\:ss");
+                }
+                else
+                    appGlobals.roundStatus = "Ready";
+                
                 setControlColors(Color.White, Color.Blue);
-                appGlobals.roundStatus = "Ready";
+                
             }
 
             lblStatusIndicator.Text = appGlobals.roundStatus;
@@ -330,11 +334,11 @@ private int manageRoundCount()
             roundChimePlayer.Stream = Properties.Resources._3BellDing;
             roundChimePlayer.Play();
             roundChimePlayer.Play();
-            return 1;   // roundCount not expired
+            return 1;   
         }
         appGlobals.roundCount++;
-        return 0;
-    }
+        return 0; // roundCount not expired
+            }
     else
         return 0;
 }
@@ -353,18 +357,33 @@ private int manageRoundCount()
         private void btnRoundsMode_Click(object sender, EventArgs e)
         {
             btnRoundsMode.BackColor = Color.DarkTurquoise;
-            btnStopwatchMode.BackColor = Color.White;
-            appGlobals.roundMode = 2;
+            btnStopwatchMode.BackColor = Color.White;            
+            manageTimeButtonGroup(ref btnTime2, 60);
+            manageRestButtonGroup(ref btnRest1, 30);
+            
 
+            appGlobals.stopwatchMode = false;
         }
 
         private void btnStopwatchMode_Click(object sender, EventArgs e)
         {
-            // 0 = Paused, 1=running, 2 = resting, -1 = starting, -2=Ready 3 = Stopwatch 4 = Rounds complete 
+            // 0 = Paused, 1=running, 2 = resting, -1 = starting, -2=Ready 4 = Rounds complete
+            appGlobals.roundMode = -2;
             btnRoundsMode.BackColor = Color.White;
             btnStopwatchMode.BackColor = Color.DarkTurquoise;
-            appGlobals.roundMode = 3;
+            appGlobals.countdownReset = 0;
+            appGlobals.countdown = 0;
+            appGlobals.stopwatchMode = true;
+            txtRoundCounter.Text = "Stopwatch";
 
+        }
+
+        private void ddlRoundCounter_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (ddlRoundCounter.SelectedIndex == 0)
+                appGlobals.roundMaxCount = 0;
+            else
+                appGlobals.roundMaxCount = Convert.ToInt16( ddlRoundCounter.Items[ddlRoundCounter.SelectedIndex]);
         }
     }
 }
