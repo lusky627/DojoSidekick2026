@@ -71,8 +71,8 @@
             this.txtRoundData = new System.Windows.Forms.TextBox();
             this.btnCloseRoundTimer = new System.Windows.Forms.Button();
             this.gbxMode = new System.Windows.Forms.GroupBox();
-            this.btnRoundsMode = new System.Windows.Forms.Button();
             this.btnStopwatchMode = new System.Windows.Forms.Button();
+            this.btnRoundsMode = new System.Windows.Forms.Button();
             this.gbTime.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.numCountdown)).BeginInit();
             this.gbRest.SuspendLayout();
@@ -409,6 +409,7 @@
             // tmrRounds
             // 
             this.tmrRounds.Enabled = true;
+            this.tmrRounds.Interval = 1000;
             this.tmrRounds.Tick += new System.EventHandler(this.tmrRounds_Tick);
             // 
             // numCountdown
@@ -612,6 +613,17 @@
             this.gbxMode.TabStop = false;
             this.gbxMode.Text = "groupBox1";
             // 
+            // btnStopwatchMode
+            // 
+            this.btnStopwatchMode.Font = new System.Drawing.Font("Arial Black", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnStopwatchMode.Location = new System.Drawing.Point(181, 9);
+            this.btnStopwatchMode.Name = "btnStopwatchMode";
+            this.btnStopwatchMode.Size = new System.Drawing.Size(192, 60);
+            this.btnStopwatchMode.TabIndex = 3;
+            this.btnStopwatchMode.Text = "Stopwatch";
+            this.btnStopwatchMode.UseVisualStyleBackColor = true;
+            this.btnStopwatchMode.Click += new System.EventHandler(this.btnStopwatchMode_Click);
+            // 
             // btnRoundsMode
             // 
             this.btnRoundsMode.BackColor = System.Drawing.Color.DarkTurquoise;
@@ -623,17 +635,6 @@
             this.btnRoundsMode.Text = "Rounds";
             this.btnRoundsMode.UseVisualStyleBackColor = false;
             this.btnRoundsMode.Click += new System.EventHandler(this.btnRoundsMode_Click);
-            // 
-            // btnStopwatchMode
-            // 
-            this.btnStopwatchMode.Font = new System.Drawing.Font("Arial Black", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnStopwatchMode.Location = new System.Drawing.Point(181, 9);
-            this.btnStopwatchMode.Name = "btnStopwatchMode";
-            this.btnStopwatchMode.Size = new System.Drawing.Size(192, 60);
-            this.btnStopwatchMode.TabIndex = 3;
-            this.btnStopwatchMode.Text = "Stopwatch";
-            this.btnStopwatchMode.UseVisualStyleBackColor = true;
-            this.btnStopwatchMode.Click += new System.EventHandler(this.btnStopwatchMode_Click);
             // 
             // frmTimerControl
             // 

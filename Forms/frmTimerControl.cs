@@ -1,5 +1,7 @@
 ﻿using DojoSidekick;
 using iText.IO.Font;
+using iText.StyledXmlParser.Jsoup.Parser;
+using Microsoft.ReportingServices.Interfaces;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -8,6 +10,7 @@ using System.Diagnostics;
 using System.Drawing;
 using System.Linq;
 using System.Media;
+using System.Numerics;
 using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading.Tasks;
@@ -128,7 +131,8 @@ namespace DojoSidekick.Forms
         {
             // 0= stopped, 1=running, 2 = resting, -1 = starting, -2 = ready 4 = countdown done
             if (appGlobals.stopwatchMode == true)
-            {                
+            {
+                appGlobals.roundMode = 1;
                 tmrRounds.Enabled = true;
                 tmrRounds.Start();
             }
@@ -171,6 +175,7 @@ namespace DojoSidekick.Forms
         private void btnReset_Click(object sender, EventArgs e)
         {
             appGlobals.roundMode = -2;
+
             if (appGlobals.roundMaxCount == 0)
                 appGlobals.roundCount = 1;
             else
@@ -178,7 +183,17 @@ namespace DojoSidekick.Forms
 
             appGlobals.countdown = (int) numCountdown.Value;
 
-            Program.ts = TimeSpan.FromSeconds(appGlobals.countdownReset);
+            if (appGlobals.stopwatchMode == true)
+                Program.ts = TimeSpan.FromSeconds(0);
+            else
+            {
+                clearTimeButtonGroup();
+                btnTime2.BackColor = Color.DarkTurquoise;
+                appGlobals.countdownReset = 60;
+                Program.ts = TimeSpan.FromSeconds(appGlobals.countdownReset);
+            }
+                
+
             lblCountdown.Text = Program.ts.ToString(@"m\:ss");
             btnResume.Visible = false;
             btnGo.Visible     = true;
@@ -215,7 +230,7 @@ namespace DojoSidekick.Forms
 
                 }
             }
-            else if (appGlobals.roundMode == -1)
+            else if (appGlobals.roundMode == -1) // -1 = starting
             {
                 if (appGlobals.stopwatchMode == true)
                 {
@@ -244,10 +259,11 @@ namespace DojoSidekick.Forms
                     }
                 }
             }
-            else if (appGlobals.roundMode == 1)
+            else if (appGlobals.roundMode == 1) //  1=running
             {
                 setControlColors(Color.White, Color.Green);
                 appGlobals.roundStatus = "Active";
+
                 if (appGlobals.stopwatchMode == true)
                     appGlobals.countdown = appGlobals.countdown + 1 ;
                 else
@@ -256,7 +272,7 @@ namespace DojoSidekick.Forms
                 Program.ts = TimeSpan.FromSeconds(appGlobals.countdown);
                 lblCountdown.Text = Program.ts.ToString(@"m\:ss");
 
-                if (appGlobals.countdown == 0)
+                if (appGlobals.countdown == 0) //0 = Paused
                 {
                     if (manageRoundCount() == 0)    // Not expired
                     {
@@ -269,7 +285,7 @@ namespace DojoSidekick.Forms
                     }
                 }
             }
-            else if (appGlobals.roundMode == 2)
+            else if (appGlobals.roundMode == 2) //2 = resting
             {
                 appGlobals.roundStatus = "Rest";
                 setControlColors(Color.White, Color.Red);
@@ -290,8 +306,8 @@ namespace DojoSidekick.Forms
                     }
 
                 }
-            }            
-            else
+            }
+            else // -2 = Ready 
             {
                 if (appGlobals.stopwatchMode == true)
                 {
@@ -360,7 +376,9 @@ private int manageRoundCount()
             btnStopwatchMode.BackColor = Color.White;            
             manageTimeButtonGroup(ref btnTime2, 60);
             manageRestButtonGroup(ref btnRest1, 30);
-            
+            gbTime.Enabled = true;
+            gbRest.Enabled = true;
+            ddlRoundCounter.Enabled = true;
 
             appGlobals.stopwatchMode = false;
         }
@@ -375,7 +393,9 @@ private int manageRoundCount()
             appGlobals.countdown = 0;
             appGlobals.stopwatchMode = true;
             txtRoundCounter.Text = "Stopwatch";
-
+            gbTime.Enabled = false;
+            gbRest.Enabled = false;
+            ddlRoundCounter.Enabled = false;
         }
 
         private void ddlRoundCounter_SelectedIndexChanged(object sender, EventArgs e)
