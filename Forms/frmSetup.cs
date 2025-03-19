@@ -895,5 +895,10 @@ namespace DojoSidekick
             populateControls();
 
         }
+
+        private void richTextBox1_TextChanged(object sender, EventArgs e)
+        {
+
+        }
     }
 }   
