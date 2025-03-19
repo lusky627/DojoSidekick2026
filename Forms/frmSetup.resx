@@ -118,7 +118,12 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="richTextBox1.Text" xml:space="preserve">
-    <value>Feb 18, 2025 v4.0.20
+    <value>Mar 18, 2025 v4.0.21
+ - Changed timer control to floating window
+ - Added stopwatch to timer control window
+ - Additional info on timer display (rounds/rest, round counter)
+
+Feb 18, 2025 v4.0.20
  - Setup panel now uses table for updates
  - Tweaks on timer
 

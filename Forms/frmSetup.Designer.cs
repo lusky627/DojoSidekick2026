@@ -68,29 +68,29 @@
             this.btnDelete = new System.Windows.Forms.Button();
             this.btnNewSetupParam = new System.Windows.Forms.Button();
             this.panel2 = new System.Windows.Forms.Panel();
-            this.txtSlideshowURL = new System.Windows.Forms.TextBox();
-            this.label7 = new System.Windows.Forms.Label();
-            this.label6 = new System.Windows.Forms.Label();
-            this.label8 = new System.Windows.Forms.Label();
-            this.label9 = new System.Windows.Forms.Label();
-            this.txtSlideshowX = new System.Windows.Forms.TextBox();
-            this.txtSlideshowY = new System.Windows.Forms.TextBox();
             this.cbxSlideshowMaximize = new System.Windows.Forms.CheckBox();
-            this.label10 = new System.Windows.Forms.Label();
-            this.txtSlideshowWidth = new System.Windows.Forms.TextBox();
             this.txtSlideshowHeight = new System.Windows.Forms.TextBox();
+            this.txtSlideshowWidth = new System.Windows.Forms.TextBox();
+            this.txtSlideshowY = new System.Windows.Forms.TextBox();
+            this.txtSlideshowX = new System.Windows.Forms.TextBox();
+            this.txtSlideshowURL = new System.Windows.Forms.TextBox();
             this.label11 = new System.Windows.Forms.Label();
+            this.label10 = new System.Windows.Forms.Label();
+            this.label9 = new System.Windows.Forms.Label();
+            this.label8 = new System.Windows.Forms.Label();
+            this.label6 = new System.Windows.Forms.Label();
+            this.label7 = new System.Windows.Forms.Label();
             this.panel3 = new System.Windows.Forms.Panel();
             this.cbxTimerMaximized = new System.Windows.Forms.CheckBox();
             this.txtTimerHeight = new System.Windows.Forms.TextBox();
             this.txtTimerWidth = new System.Windows.Forms.TextBox();
             this.txtTimerY = new System.Windows.Forms.TextBox();
             this.txtTimerX = new System.Windows.Forms.TextBox();
-            this.label12 = new System.Windows.Forms.Label();
             this.label13 = new System.Windows.Forms.Label();
             this.label14 = new System.Windows.Forms.Label();
             this.label15 = new System.Windows.Forms.Label();
             this.label16 = new System.Windows.Forms.Label();
+            this.label12 = new System.Windows.Forms.Label();
             this.txtAudioPlayer = new System.Windows.Forms.TextBox();
             this.label17 = new System.Windows.Forms.Label();
             this.panel1.SuspendLayout();
@@ -522,78 +522,6 @@
             this.panel2.Size = new System.Drawing.Size(417, 160);
             this.panel2.TabIndex = 43;
             // 
-            // txtSlideshowURL
-            // 
-            this.txtSlideshowURL.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtSlideshowURL.Location = new System.Drawing.Point(73, 112);
-            this.txtSlideshowURL.Name = "txtSlideshowURL";
-            this.txtSlideshowURL.Size = new System.Drawing.Size(309, 31);
-            this.txtSlideshowURL.TabIndex = 45;
-            // 
-            // label7
-            // 
-            this.label7.AutoSize = true;
-            this.label7.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label7.ForeColor = System.Drawing.Color.Black;
-            this.label7.Location = new System.Drawing.Point(26, 187);
-            this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(140, 25);
-            this.label7.TabIndex = 43;
-            this.label7.Text = "Audio Player:";
-            // 
-            // label6
-            // 
-            this.label6.AutoSize = true;
-            this.label6.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label6.ForeColor = System.Drawing.Color.Black;
-            this.label6.Location = new System.Drawing.Point(14, 115);
-            this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(60, 25);
-            this.label6.TabIndex = 44;
-            this.label6.Text = "URL:";
-            // 
-            // label8
-            // 
-            this.label8.AutoSize = true;
-            this.label8.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label8.ForeColor = System.Drawing.Color.Black;
-            this.label8.Location = new System.Drawing.Point(25, 41);
-            this.label8.Name = "label8";
-            this.label8.Size = new System.Drawing.Size(120, 25);
-            this.label8.TabIndex = 44;
-            this.label8.Text = "Location X:";
-            // 
-            // label9
-            // 
-            this.label9.AutoSize = true;
-            this.label9.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label9.ForeColor = System.Drawing.Color.Black;
-            this.label9.Location = new System.Drawing.Point(281, 44);
-            this.label9.Name = "label9";
-            this.label9.Size = new System.Drawing.Size(33, 25);
-            this.label9.TabIndex = 44;
-            this.label9.Text = "Y:";
-            // 
-            // txtSlideshowX
-            // 
-            this.txtSlideshowX.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtSlideshowX.Location = new System.Drawing.Point(151, 38);
-            this.txtSlideshowX.Name = "txtSlideshowX";
-            this.txtSlideshowX.Size = new System.Drawing.Size(67, 31);
-            this.txtSlideshowX.TabIndex = 45;
-            this.txtSlideshowX.Text = "-3840";
-            this.txtSlideshowX.Leave += new System.EventHandler(this.txtSlideshowX_Leave);
-            // 
-            // txtSlideshowY
-            // 
-            this.txtSlideshowY.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtSlideshowY.Location = new System.Drawing.Point(316, 38);
-            this.txtSlideshowY.Name = "txtSlideshowY";
-            this.txtSlideshowY.Size = new System.Drawing.Size(67, 31);
-            this.txtSlideshowY.TabIndex = 45;
-            this.txtSlideshowY.Text = "-3840";
-            this.txtSlideshowY.Leave += new System.EventHandler(this.txtSlideshowY_Leave);
-            // 
             // cbxSlideshowMaximize
             // 
             this.cbxSlideshowMaximize.AutoSize = true;
@@ -606,16 +534,14 @@
             this.cbxSlideshowMaximize.UseVisualStyleBackColor = true;
             this.cbxSlideshowMaximize.CheckedChanged += new System.EventHandler(this.cbxSlideshowMaximize_CheckedChanged);
             // 
-            // label10
+            // txtSlideshowHeight
             // 
-            this.label10.AutoSize = true;
-            this.label10.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label10.ForeColor = System.Drawing.Color.Black;
-            this.label10.Location = new System.Drawing.Point(68, 78);
-            this.label10.Name = "label10";
-            this.label10.Size = new System.Drawing.Size(73, 25);
-            this.label10.TabIndex = 44;
-            this.label10.Text = "Width:";
+            this.txtSlideshowHeight.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtSlideshowHeight.Location = new System.Drawing.Point(316, 75);
+            this.txtSlideshowHeight.Name = "txtSlideshowHeight";
+            this.txtSlideshowHeight.Size = new System.Drawing.Size(67, 31);
+            this.txtSlideshowHeight.TabIndex = 45;
+            this.txtSlideshowHeight.Text = "-3840";
             // 
             // txtSlideshowWidth
             // 
@@ -626,14 +552,33 @@
             this.txtSlideshowWidth.TabIndex = 45;
             this.txtSlideshowWidth.Text = "-3840";
             // 
-            // txtSlideshowHeight
+            // txtSlideshowY
             // 
-            this.txtSlideshowHeight.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtSlideshowHeight.Location = new System.Drawing.Point(316, 75);
-            this.txtSlideshowHeight.Name = "txtSlideshowHeight";
-            this.txtSlideshowHeight.Size = new System.Drawing.Size(67, 31);
-            this.txtSlideshowHeight.TabIndex = 45;
-            this.txtSlideshowHeight.Text = "-3840";
+            this.txtSlideshowY.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtSlideshowY.Location = new System.Drawing.Point(316, 38);
+            this.txtSlideshowY.Name = "txtSlideshowY";
+            this.txtSlideshowY.Size = new System.Drawing.Size(67, 31);
+            this.txtSlideshowY.TabIndex = 45;
+            this.txtSlideshowY.Text = "-3840";
+            this.txtSlideshowY.Leave += new System.EventHandler(this.txtSlideshowY_Leave);
+            // 
+            // txtSlideshowX
+            // 
+            this.txtSlideshowX.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtSlideshowX.Location = new System.Drawing.Point(151, 38);
+            this.txtSlideshowX.Name = "txtSlideshowX";
+            this.txtSlideshowX.Size = new System.Drawing.Size(67, 31);
+            this.txtSlideshowX.TabIndex = 45;
+            this.txtSlideshowX.Text = "-3840";
+            this.txtSlideshowX.Leave += new System.EventHandler(this.txtSlideshowX_Leave);
+            // 
+            // txtSlideshowURL
+            // 
+            this.txtSlideshowURL.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtSlideshowURL.Location = new System.Drawing.Point(73, 112);
+            this.txtSlideshowURL.Name = "txtSlideshowURL";
+            this.txtSlideshowURL.Size = new System.Drawing.Size(309, 31);
+            this.txtSlideshowURL.TabIndex = 45;
             // 
             // label11
             // 
@@ -645,6 +590,61 @@
             this.label11.Size = new System.Drawing.Size(80, 25);
             this.label11.TabIndex = 44;
             this.label11.Text = "Height:";
+            // 
+            // label10
+            // 
+            this.label10.AutoSize = true;
+            this.label10.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label10.ForeColor = System.Drawing.Color.Black;
+            this.label10.Location = new System.Drawing.Point(68, 78);
+            this.label10.Name = "label10";
+            this.label10.Size = new System.Drawing.Size(73, 25);
+            this.label10.TabIndex = 44;
+            this.label10.Text = "Width:";
+            // 
+            // label9
+            // 
+            this.label9.AutoSize = true;
+            this.label9.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label9.ForeColor = System.Drawing.Color.Black;
+            this.label9.Location = new System.Drawing.Point(281, 44);
+            this.label9.Name = "label9";
+            this.label9.Size = new System.Drawing.Size(33, 25);
+            this.label9.TabIndex = 44;
+            this.label9.Text = "Y:";
+            // 
+            // label8
+            // 
+            this.label8.AutoSize = true;
+            this.label8.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label8.ForeColor = System.Drawing.Color.Black;
+            this.label8.Location = new System.Drawing.Point(25, 41);
+            this.label8.Name = "label8";
+            this.label8.Size = new System.Drawing.Size(120, 25);
+            this.label8.TabIndex = 44;
+            this.label8.Text = "Location X:";
+            // 
+            // label6
+            // 
+            this.label6.AutoSize = true;
+            this.label6.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label6.ForeColor = System.Drawing.Color.Black;
+            this.label6.Location = new System.Drawing.Point(14, 115);
+            this.label6.Name = "label6";
+            this.label6.Size = new System.Drawing.Size(60, 25);
+            this.label6.TabIndex = 44;
+            this.label6.Text = "URL:";
+            // 
+            // label7
+            // 
+            this.label7.AutoSize = true;
+            this.label7.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label7.ForeColor = System.Drawing.Color.Black;
+            this.label7.Location = new System.Drawing.Point(26, 187);
+            this.label7.Name = "label7";
+            this.label7.Size = new System.Drawing.Size(140, 25);
+            this.label7.TabIndex = 43;
+            this.label7.Text = "Audio Player:";
             // 
             // panel3
             // 
@@ -711,17 +711,6 @@
             this.txtTimerX.TabIndex = 45;
             this.txtTimerX.Text = "-3840";
             // 
-            // label12
-            // 
-            this.label12.AutoSize = true;
-            this.label12.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label12.ForeColor = System.Drawing.Color.Black;
-            this.label12.Location = new System.Drawing.Point(472, -2);
-            this.label12.Name = "label12";
-            this.label12.Size = new System.Drawing.Size(217, 25);
-            this.label12.TabIndex = 43;
-            this.label12.Text = "Round Timer Window";
-            // 
             // label13
             // 
             this.label13.AutoSize = true;
@@ -765,6 +754,17 @@
             this.label16.Size = new System.Drawing.Size(120, 25);
             this.label16.TabIndex = 44;
             this.label16.Text = "Location X:";
+            // 
+            // label12
+            // 
+            this.label12.AutoSize = true;
+            this.label12.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label12.ForeColor = System.Drawing.Color.Black;
+            this.label12.Location = new System.Drawing.Point(472, -2);
+            this.label12.Name = "label12";
+            this.label12.Size = new System.Drawing.Size(217, 25);
+            this.label12.TabIndex = 43;
+            this.label12.Text = "Round Timer Window";
             // 
             // txtAudioPlayer
             // 

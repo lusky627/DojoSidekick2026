@@ -9,7 +9,7 @@ using System.Runtime.InteropServices;
 [assembly: AssemblyConfiguration("9-10-2024")]
 [assembly: AssemblyCompany("The Lebanon Dojo")]
 [assembly: AssemblyProduct("DojoSidekick")]
-[assembly: AssemblyCopyright("Copyright ©  2015-2024")]
+[assembly: AssemblyCopyright("Copyright ©  2015-2025")]
 [assembly: AssemblyTrademark("")]
 [assembly: AssemblyCulture("")]
 
@@ -29,8 +29,8 @@ using System.Runtime.InteropServices;
 //      Build Number
 //      Revision
 //
-[assembly: AssemblyVersion("4.0.20")]
-[assembly: AssemblyFileVersion("4.0.20")]
+[assembly: AssemblyVersion("4.0.21")]
+[assembly: AssemblyFileVersion("4.0.21")]
 
 
 /* 
