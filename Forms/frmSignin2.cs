@@ -192,6 +192,8 @@ namespace DojoSidekick
         {
 
             this.Close();
+            Form frmMain = new Main();
+            frmMain.Show();
         }
         private void btnToday_Click(object sender, EventArgs e)
         {
