@@ -486,22 +486,24 @@
             // 
             // btnDelete
             // 
-            this.btnDelete.Location = new System.Drawing.Point(1096, 293);
+            this.btnDelete.Location = new System.Drawing.Point(1168, 688);
             this.btnDelete.Name = "btnDelete";
             this.btnDelete.Size = new System.Drawing.Size(75, 40);
             this.btnDelete.TabIndex = 41;
             this.btnDelete.Text = "Delete";
             this.btnDelete.UseVisualStyleBackColor = true;
+            this.btnDelete.Visible = false;
             this.btnDelete.Click += new System.EventHandler(this.btnDelete_Click);
             // 
             // btnNewSetupParam
             // 
-            this.btnNewSetupParam.Location = new System.Drawing.Point(1005, 293);
+            this.btnNewSetupParam.Location = new System.Drawing.Point(1077, 688);
             this.btnNewSetupParam.Name = "btnNewSetupParam";
             this.btnNewSetupParam.Size = new System.Drawing.Size(75, 40);
             this.btnNewSetupParam.TabIndex = 41;
             this.btnNewSetupParam.Text = "New";
             this.btnNewSetupParam.UseVisualStyleBackColor = true;
+            this.btnNewSetupParam.Visible = false;
             this.btnNewSetupParam.Click += new System.EventHandler(this.btnNewSetupParam_Click);
             // 
             // panel2
@@ -794,7 +796,7 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.AutoScroll = true;
             this.BackColor = System.Drawing.Color.LightBlue;
-            this.ClientSize = new System.Drawing.Size(1384, 729);
+            this.ClientSize = new System.Drawing.Size(1401, 729);
             this.Controls.Add(this.label17);
             this.Controls.Add(this.label12);
             this.Controls.Add(this.label7);
