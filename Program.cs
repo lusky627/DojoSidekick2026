@@ -36,7 +36,7 @@ namespace DojoSidekick
         public static int    roundMaxCount  = 10;
         public static int    countdownReset = 30;
         public static int    restSecs       = 30;
-        public static bool   stopwatchMode  = false;
+        public static bool   stopwatchMode  = false;  
         public static int    lastRoundMode  = 0;
 
 
