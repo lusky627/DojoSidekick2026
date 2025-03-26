@@ -169,9 +169,22 @@ namespace DojoSidekick
         }
         private void btnExit_Click(object sender, EventArgs e)
         {
-            
-            Form mainForm = new Main();
-            mainForm.ShowDialog();
+
+            bool mainformFound = false;
+            foreach (Form frm in Application.OpenForms)
+            {
+                if (frm.Name == "Main")
+                {
+                    mainformFound = true;
+                    frm.Show();
+                    break;
+                }
+            }
+            if (mainformFound == false)
+            {
+                Form frmMain = new Main();
+                frmMain.Show();
+            }
             this.Close();
 
         }
@@ -994,38 +1007,7 @@ namespace DojoSidekick
             }
             catch { }
 
-            if (pnlTimer.Visible == false)
-            {
-                pnlTimer.Visible = true;
-                IntPtr hWnd = FindWindow(null, "Round Timer");
-
-                if (hWnd == IntPtr.Zero)    // If window is not found, then open it
-                {
-                    frmRoundTimerDisplay frmRoundTimer = new frmRoundTimerDisplay();
-                    frmRoundTimer.Show();
-                    frmRoundTimer.Location = new Point(appGlobals.timerXLocation, appGlobals.timerYLocation);
-                    if (appGlobals.timerMaximized == true)
-                        frmRoundTimer.WindowState = FormWindowState.Maximized;
-                    else
-                    {
-                        frmRoundTimer.WindowState = FormWindowState.Normal;
-                        frmRoundTimer.Height = appGlobals.timerHeight;
-                        frmRoundTimer.Width = appGlobals.timerWidth;
-                    }
-                }
-
-            }
-            else
-            {
-                pnlTimer.Visible = false;
-                IntPtr hWnd = FindWindow(null, "Timer");
-
-                if (hWnd != IntPtr.Zero)    // If window is not found, then open it
-                {
-                    //SendMessage(hWnd, WM_SYSCOMMAND, SC_CLOSE, 0);
-                    SendMessage(hWnd, WM_CLOSE, 0, 0);
-                }
-            }
+           
 
 
         }

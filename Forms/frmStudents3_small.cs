@@ -297,8 +297,22 @@ namespace DojoSidekick.Forms
             dgPayments.Visible = false;
 
             btnSave_Click(sender, e);
-            Form main = new Main();
-            main.ShowDialog();
+
+            bool mainformFound = false;
+            foreach (Form frm in Application.OpenForms)
+            {
+                if (frm.Name == "Main")
+                {
+                    mainformFound = true;
+                    frm.Show();
+                    break;
+                }
+            }
+            if (mainformFound == false)
+            {
+                Form frmMain = new Main();
+                frmMain.Show();
+            }
             this.Close();
 
 

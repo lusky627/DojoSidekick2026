@@ -190,10 +190,23 @@ namespace DojoSidekick
         }
         private void btnExit_Click(object sender, EventArgs e)
         {
-
+            bool mainformFound = false;
+            foreach (Form frm in Application.OpenForms)
+            {
+                if (frm.Name == "Main")
+                {
+                    mainformFound = true;
+                    frm.Show();
+                    break;
+                }                                    
+            }
+            if (mainformFound == false)
+            {
+                Form frmMain = new Main();
+                frmMain.Show();
+            }
             this.Close();
-            Form frmMain = new Main();
-            frmMain.Show();
+
         }
         private void btnToday_Click(object sender, EventArgs e)
         {
@@ -681,11 +694,13 @@ namespace DojoSidekick
             string strStudentUID = txtStudentUID.Text;
             studentForm.ShowDialog(strStudentUID);
             refreshTables();
+            this.Close();
         }
         private void btnVisitor_Click(object sender, EventArgs e)
         {
             Form frmManageVisitors = new frmManageVisitors();
             frmManageVisitors.Show();
+            this.Close();
         }
         private void tmrDateCheck_Tick(object sender, EventArgs e)
         {

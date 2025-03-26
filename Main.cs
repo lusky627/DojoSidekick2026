@@ -31,7 +31,6 @@ namespace DojoSidekick
                 Form students3 = new Forms.frmStudents3();
                 students3.ShowDialog();
                 this.Close();
-
             }
             else
             {
@@ -56,9 +55,8 @@ namespace DojoSidekick
 
         private void btnSignin_Click(object sender, EventArgs e)
         {
-            
-            if (Screen.PrimaryScreen.Bounds.Width > 1600)
-                
+            this.Hide();
+            if (Screen.PrimaryScreen.Bounds.Width > 1600)                
             {
                 Form frmSignin = new frmSignIn2();
                 frmSignin.ShowDialog();

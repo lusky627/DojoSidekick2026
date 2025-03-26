@@ -118,7 +118,10 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="richTextBox1.Text" xml:space="preserve">
-    <value>Mar 19, 2025 v4.0.22
+    <value>Mar 20, 2025 v4.0.23
+ - Fixed issue with windows opening multiple instances
+
+Mar 19, 2025 v4.0.22
  - Fixed setup panel issues
  - Fixed close on signin window
 
