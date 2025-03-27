@@ -129,27 +129,6 @@
             this.pnlPrepay = new System.Windows.Forms.Panel();
             this.btnPrePayOK = new System.Windows.Forms.Button();
             this.dgPrepay = new System.Windows.Forms.DataGridView();
-            this.pnlTimer = new System.Windows.Forms.Panel();
-            this.cbxTest = new System.Windows.Forms.CheckBox();
-            this.txtRoundCounter = new System.Windows.Forms.TextBox();
-            this.lblStatusIndicator = new System.Windows.Forms.Label();
-            this.lblRoundMode = new System.Windows.Forms.Label();
-            this.btnSpotify = new System.Windows.Forms.Button();
-            this.btnClose = new System.Windows.Forms.Button();
-            this.btn2Bells = new System.Windows.Forms.Button();
-            this.btnPlayChime = new System.Windows.Forms.Button();
-            this.lblCountdown = new System.Windows.Forms.Label();
-            this.label11 = new System.Windows.Forms.Label();
-            this.btnReset = new System.Windows.Forms.Button();
-            this.btnResume = new System.Windows.Forms.Button();
-            this.btnPause = new System.Windows.Forms.Button();
-            this.btnGo = new System.Windows.Forms.Button();
-            this.ddlRoundCounter = new System.Windows.Forms.ComboBox();
-            this.label10 = new System.Windows.Forms.Label();
-            this.label9 = new System.Windows.Forms.Label();
-            this.lblTime1 = new System.Windows.Forms.Label();
-            this.lstRest = new System.Windows.Forms.ListBox();
-            this.lstTime = new System.Windows.Forms.ListBox();
             this.cbxOpenSpotify = new System.Windows.Forms.CheckBox();
             this.btnTimer = new System.Windows.Forms.Button();
             this.btnSlideshow = new System.Windows.Forms.Button();
@@ -179,7 +158,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.picKidsX)).BeginInit();
             this.pnlPrepay.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgPrepay)).BeginInit();
-            this.pnlTimer.SuspendLayout();
             this.SuspendLayout();
             // 
             // lastPromotionLabel1
@@ -1240,299 +1218,6 @@
             this.dgPrepay.Size = new System.Drawing.Size(647, 399);
             this.dgPrepay.TabIndex = 228;
             // 
-            // pnlTimer
-            // 
-            this.pnlTimer.BackColor = System.Drawing.Color.Moccasin;
-            this.pnlTimer.Controls.Add(this.cbxTest);
-            this.pnlTimer.Controls.Add(this.txtRoundCounter);
-            this.pnlTimer.Controls.Add(this.lblStatusIndicator);
-            this.pnlTimer.Controls.Add(this.lblRoundMode);
-            this.pnlTimer.Controls.Add(this.btnSpotify);
-            this.pnlTimer.Controls.Add(this.btnClose);
-            this.pnlTimer.Controls.Add(this.btn2Bells);
-            this.pnlTimer.Controls.Add(this.btnPlayChime);
-            this.pnlTimer.Controls.Add(this.lblCountdown);
-            this.pnlTimer.Controls.Add(this.label11);
-            this.pnlTimer.Controls.Add(this.btnReset);
-            this.pnlTimer.Controls.Add(this.btnResume);
-            this.pnlTimer.Controls.Add(this.btnPause);
-            this.pnlTimer.Controls.Add(this.btnGo);
-            this.pnlTimer.Controls.Add(this.ddlRoundCounter);
-            this.pnlTimer.Controls.Add(this.label10);
-            this.pnlTimer.Controls.Add(this.label9);
-            this.pnlTimer.Controls.Add(this.lblTime1);
-            this.pnlTimer.Controls.Add(this.lstRest);
-            this.pnlTimer.Controls.Add(this.lstTime);
-            this.pnlTimer.Location = new System.Drawing.Point(0, 120);
-            this.pnlTimer.Margin = new System.Windows.Forms.Padding(2);
-            this.pnlTimer.Name = "pnlTimer";
-            this.pnlTimer.Size = new System.Drawing.Size(1314, 597);
-            this.pnlTimer.TabIndex = 232;
-            this.pnlTimer.Visible = false;
-            // 
-            // cbxTest
-            // 
-            this.cbxTest.AutoSize = true;
-            this.cbxTest.Location = new System.Drawing.Point(1820, 1025);
-            this.cbxTest.Name = "cbxTest";
-            this.cbxTest.Size = new System.Drawing.Size(77, 17);
-            this.cbxTest.TabIndex = 24;
-            this.cbxTest.Text = "Test Mode";
-            this.cbxTest.UseVisualStyleBackColor = true;
-            // 
-            // txtRoundCounter
-            // 
-            this.txtRoundCounter.BackColor = System.Drawing.Color.Blue;
-            this.txtRoundCounter.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.txtRoundCounter.Font = new System.Drawing.Font("Arial Black", 30F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtRoundCounter.ForeColor = System.Drawing.Color.White;
-            this.txtRoundCounter.Location = new System.Drawing.Point(329, 483);
-            this.txtRoundCounter.Name = "txtRoundCounter";
-            this.txtRoundCounter.Size = new System.Drawing.Size(455, 57);
-            this.txtRoundCounter.TabIndex = 23;
-            this.txtRoundCounter.Text = "Round 1 of 10";
-            this.txtRoundCounter.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
-            // 
-            // lblStatusIndicator
-            // 
-            this.lblStatusIndicator.AutoSize = true;
-            this.lblStatusIndicator.BackColor = System.Drawing.Color.Blue;
-            this.lblStatusIndicator.Font = new System.Drawing.Font("Arial Black", 40F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblStatusIndicator.ForeColor = System.Drawing.Color.White;
-            this.lblStatusIndicator.Location = new System.Drawing.Point(11, 166);
-            this.lblStatusIndicator.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            this.lblStatusIndicator.Name = "lblStatusIndicator";
-            this.lblStatusIndicator.Size = new System.Drawing.Size(214, 76);
-            this.lblStatusIndicator.TabIndex = 4;
-            this.lblStatusIndicator.Text = "Ready";
-            this.lblStatusIndicator.TextAlign = System.Drawing.ContentAlignment.TopCenter;
-            // 
-            // lblRoundMode
-            // 
-            this.lblRoundMode.AutoSize = true;
-            this.lblRoundMode.Location = new System.Drawing.Point(3, 123);
-            this.lblRoundMode.Name = "lblRoundMode";
-            this.lblRoundMode.Size = new System.Drawing.Size(41, 13);
-            this.lblRoundMode.TabIndex = 22;
-            this.lblRoundMode.Text = "label12";
-            // 
-            // btnSpotify
-            // 
-            this.btnSpotify.Font = new System.Drawing.Font("Microsoft Sans Serif", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnSpotify.Location = new System.Drawing.Point(26, 772);
-            this.btnSpotify.Name = "btnSpotify";
-            this.btnSpotify.Size = new System.Drawing.Size(130, 66);
-            this.btnSpotify.TabIndex = 21;
-            this.btnSpotify.Text = "Audio Player";
-            this.btnSpotify.UseVisualStyleBackColor = true;
-            // 
-            // btnClose
-            // 
-            this.btnClose.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnClose.Image = global::DojoSidekick.Properties.Resources.Close___48x48;
-            this.btnClose.Location = new System.Drawing.Point(1219, 8);
-            this.btnClose.Name = "btnClose";
-            this.btnClose.Size = new System.Drawing.Size(80, 72);
-            this.btnClose.TabIndex = 20;
-            this.btnClose.UseVisualStyleBackColor = true;
-            this.btnClose.Click += new System.EventHandler(this.btnClose_Click);
-            // 
-            // btn2Bells
-            // 
-            this.btn2Bells.Location = new System.Drawing.Point(1731, 790);
-            this.btn2Bells.Margin = new System.Windows.Forms.Padding(2);
-            this.btn2Bells.Name = "btn2Bells";
-            this.btn2Bells.Size = new System.Drawing.Size(75, 50);
-            this.btn2Bells.TabIndex = 8;
-            this.btn2Bells.Text = "Play 2 Bells";
-            this.btn2Bells.UseVisualStyleBackColor = true;
-            // 
-            // btnPlayChime
-            // 
-            this.btnPlayChime.Location = new System.Drawing.Point(1647, 790);
-            this.btnPlayChime.Name = "btnPlayChime";
-            this.btnPlayChime.Size = new System.Drawing.Size(75, 50);
-            this.btnPlayChime.TabIndex = 7;
-            this.btnPlayChime.Text = "Play 3 Bells";
-            this.btnPlayChime.UseVisualStyleBackColor = true;
-            // 
-            // lblCountdown
-            // 
-            this.lblCountdown.AutoSize = true;
-            this.lblCountdown.BackColor = System.Drawing.Color.Blue;
-            this.lblCountdown.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
-            this.lblCountdown.Font = new System.Drawing.Font("Arial Black", 200F, System.Drawing.FontStyle.Bold);
-            this.lblCountdown.ForeColor = System.Drawing.Color.White;
-            this.lblCountdown.Location = new System.Drawing.Point(10, 163);
-            this.lblCountdown.Name = "lblCountdown";
-            this.lblCountdown.Size = new System.Drawing.Size(783, 379);
-            this.lblCountdown.TabIndex = 5;
-            this.lblCountdown.Text = "1:30";
-            this.lblCountdown.TextAlign = System.Drawing.ContentAlignment.TopCenter;
-            // 
-            // label11
-            // 
-            this.label11.AutoSize = true;
-            this.label11.Font = new System.Drawing.Font("Arial Black", 50F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label11.Location = new System.Drawing.Point(2, 7);
-            this.label11.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            this.label11.Name = "label11";
-            this.label11.Size = new System.Drawing.Size(504, 95);
-            this.label11.TabIndex = 4;
-            this.label11.Text = "Round Timer";
-            // 
-            // btnReset
-            // 
-            this.btnReset.BackColor = System.Drawing.Color.Blue;
-            this.btnReset.Font = new System.Drawing.Font("Arial", 30F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnReset.ForeColor = System.Drawing.Color.White;
-            this.btnReset.Location = new System.Drawing.Point(1120, 461);
-            this.btnReset.Margin = new System.Windows.Forms.Padding(2);
-            this.btnReset.Name = "btnReset";
-            this.btnReset.Size = new System.Drawing.Size(150, 100);
-            this.btnReset.TabIndex = 3;
-            this.btnReset.Text = "Reset";
-            this.btnReset.UseVisualStyleBackColor = false;
-            // 
-            // btnResume
-            // 
-            this.btnResume.BackColor = System.Drawing.Color.Brown;
-            this.btnResume.Font = new System.Drawing.Font("Arial", 24F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnResume.ForeColor = System.Drawing.Color.White;
-            this.btnResume.Location = new System.Drawing.Point(1118, 305);
-            this.btnResume.Margin = new System.Windows.Forms.Padding(2);
-            this.btnResume.Name = "btnResume";
-            this.btnResume.Size = new System.Drawing.Size(150, 100);
-            this.btnResume.TabIndex = 3;
-            this.btnResume.Text = "Resume";
-            this.btnResume.UseVisualStyleBackColor = false;
-            this.btnResume.Visible = false;
-            // 
-            // btnPause
-            // 
-            this.btnPause.BackColor = System.Drawing.Color.Crimson;
-            this.btnPause.Font = new System.Drawing.Font("Arial", 30F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnPause.ForeColor = System.Drawing.Color.White;
-            this.btnPause.Location = new System.Drawing.Point(1118, 305);
-            this.btnPause.Margin = new System.Windows.Forms.Padding(2);
-            this.btnPause.Name = "btnPause";
-            this.btnPause.Size = new System.Drawing.Size(150, 100);
-            this.btnPause.TabIndex = 3;
-            this.btnPause.Text = "Pause";
-            this.btnPause.UseVisualStyleBackColor = false;
-            // 
-            // btnGo
-            // 
-            this.btnGo.BackColor = System.Drawing.Color.LawnGreen;
-            this.btnGo.Font = new System.Drawing.Font("Arial", 36F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnGo.Location = new System.Drawing.Point(1118, 157);
-            this.btnGo.Margin = new System.Windows.Forms.Padding(2);
-            this.btnGo.Name = "btnGo";
-            this.btnGo.Size = new System.Drawing.Size(150, 100);
-            this.btnGo.TabIndex = 3;
-            this.btnGo.Text = "GO";
-            this.btnGo.UseVisualStyleBackColor = false;
-            // 
-            // ddlRoundCounter
-            // 
-            this.ddlRoundCounter.Font = new System.Drawing.Font("Arial Narrow", 30F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.ddlRoundCounter.FormattingEnabled = true;
-            this.ddlRoundCounter.Items.AddRange(new object[] {
-            "Continuous",
-            "1",
-            "2",
-            "3",
-            "4",
-            "5",
-            "10",
-            "15",
-            "20",
-            "25"});
-            this.ddlRoundCounter.Location = new System.Drawing.Point(557, 94);
-            this.ddlRoundCounter.Margin = new System.Windows.Forms.Padding(2);
-            this.ddlRoundCounter.Name = "ddlRoundCounter";
-            this.ddlRoundCounter.Size = new System.Drawing.Size(227, 54);
-            this.ddlRoundCounter.TabIndex = 2;
-            this.ddlRoundCounter.Text = "Continuous";
-            this.ddlRoundCounter.SelectedIndexChanged += new System.EventHandler(this.ddlRoundCounter_SelectedIndexChanged);
-            // 
-            // label10
-            // 
-            this.label10.AutoSize = true;
-            this.label10.Font = new System.Drawing.Font("Arial", 30F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label10.Location = new System.Drawing.Point(589, 49);
-            this.label10.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            this.label10.Name = "label10";
-            this.label10.Size = new System.Drawing.Size(165, 46);
-            this.label10.TabIndex = 1;
-            this.label10.Text = "Rounds";
-            // 
-            // label9
-            // 
-            this.label9.AutoSize = true;
-            this.label9.Font = new System.Drawing.Font("Arial", 30F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label9.Location = new System.Drawing.Point(973, 49);
-            this.label9.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            this.label9.Name = "label9";
-            this.label9.Size = new System.Drawing.Size(106, 46);
-            this.label9.TabIndex = 1;
-            this.label9.Text = "Rest";
-            // 
-            // lblTime1
-            // 
-            this.lblTime1.AutoSize = true;
-            this.lblTime1.Font = new System.Drawing.Font("Arial", 30F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblTime1.Location = new System.Drawing.Point(806, 49);
-            this.lblTime1.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            this.lblTime1.Name = "lblTime1";
-            this.lblTime1.Size = new System.Drawing.Size(112, 46);
-            this.lblTime1.TabIndex = 1;
-            this.lblTime1.Text = "Time";
-            // 
-            // lstRest
-            // 
-            this.lstRest.Font = new System.Drawing.Font("Arial", 36F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lstRest.FormattingEnabled = true;
-            this.lstRest.ItemHeight = 56;
-            this.lstRest.Items.AddRange(new object[] {
-            "30s",
-            "1:00",
-            "1:30",
-            "2:00",
-            "2:30",
-            "3:00",
-            "3:30",
-            "4:00",
-            "4:30",
-            "5:00"});
-            this.lstRest.Location = new System.Drawing.Point(974, 97);
-            this.lstRest.Margin = new System.Windows.Forms.Padding(2);
-            this.lstRest.Name = "lstRest";
-            this.lstRest.Size = new System.Drawing.Size(105, 564);
-            this.lstRest.TabIndex = 0;
-            // 
-            // lstTime
-            // 
-            this.lstTime.Font = new System.Drawing.Font("Arial", 36F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lstTime.FormattingEnabled = true;
-            this.lstTime.ItemHeight = 56;
-            this.lstTime.Items.AddRange(new object[] {
-            "30s",
-            "1:00",
-            "1:30",
-            "2:00",
-            "2:30",
-            "3:00",
-            "3:30",
-            "4:00",
-            "4:30",
-            "5:00"});
-            this.lstTime.Location = new System.Drawing.Point(811, 97);
-            this.lstTime.Margin = new System.Windows.Forms.Padding(2);
-            this.lstTime.Name = "lstTime";
-            this.lstTime.Size = new System.Drawing.Size(107, 564);
-            this.lstTime.TabIndex = 0;
-            // 
             // cbxOpenSpotify
             // 
             this.cbxOpenSpotify.AutoSize = true;
@@ -1576,7 +1261,6 @@
             this.BackColor = System.Drawing.SystemColors.GradientInactiveCaption;
             this.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.ClientSize = new System.Drawing.Size(1346, 711);
-            this.Controls.Add(this.pnlTimer);
             this.Controls.Add(this.cbxOpenSpotify);
             this.Controls.Add(this.btnTimer);
             this.Controls.Add(this.btnSlideshow);
@@ -1638,8 +1322,6 @@
             this.pnlPrepay.ResumeLayout(false);
             this.pnlPrepay.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgPrepay)).EndInit();
-            this.pnlTimer.ResumeLayout(false);
-            this.pnlTimer.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -1740,27 +1422,6 @@
         private System.Windows.Forms.DataGridViewImageColumn visitorAdultIcon;
         private System.Windows.Forms.DataGridViewCheckBoxColumn VisitorKidsColumn;
         private System.Windows.Forms.DataGridViewCheckBoxColumn VisitorAdultColumn;
-        private System.Windows.Forms.Panel pnlTimer;
-        private System.Windows.Forms.CheckBox cbxTest;
-        private System.Windows.Forms.TextBox txtRoundCounter;
-        private System.Windows.Forms.Label lblStatusIndicator;
-        private System.Windows.Forms.Label lblRoundMode;
-        private System.Windows.Forms.Button btnSpotify;
-        private System.Windows.Forms.Button btnClose;
-        private System.Windows.Forms.Button btn2Bells;
-        private System.Windows.Forms.Button btnPlayChime;
-        private System.Windows.Forms.Label lblCountdown;
-        private System.Windows.Forms.Label label11;
-        private System.Windows.Forms.Button btnReset;
-        private System.Windows.Forms.Button btnResume;
-        private System.Windows.Forms.Button btnPause;
-        private System.Windows.Forms.Button btnGo;
-        private System.Windows.Forms.ComboBox ddlRoundCounter;
-        private System.Windows.Forms.Label label10;
-        private System.Windows.Forms.Label label9;
-        private System.Windows.Forms.Label lblTime1;
-        private System.Windows.Forms.ListBox lstRest;
-        private System.Windows.Forms.ListBox lstTime;
         private System.Windows.Forms.CheckBox cbxOpenSpotify;
         private System.Windows.Forms.Button btnTimer;
         private System.Windows.Forms.Button btnSlideshow;

@@ -980,6 +980,7 @@ namespace DojoSidekick
         private void btnTimer_Click(object sender, EventArgs e)
         {
             appGlobals.roundMode = -2;  // Ready Status
+            // Try to open spotify
             try
             {
                 if (cbxOpenSpotify.Checked)
@@ -988,42 +989,63 @@ namespace DojoSidekick
                     // p.StartInfo.FileName = "C:\\Users\\TheLebanonDojo\\AppData\\Roaming\\Spotify\\Spotify.exe";                
                     //p.StartInfo.FileName = appPath + "\\Spotify\\Spotify.exe";
                     p.StartInfo.FileName = appGlobals.audioPlayer;
-
                     p.Start();
                 }
             }
             catch { }
 
-            if (pnlTimer.Visible == false)
-            {
-                pnlTimer.Visible = true;
-                IntPtr hWnd = FindWindow(null, "Round Timer");
 
-                if (hWnd == IntPtr.Zero)    // If window is not found, then open it
+
+            IntPtr hWnd = FindWindow(null, "Round Timer Display");
+            if (hWnd == IntPtr.Zero)    // If Display window is not found, then open it
+            {
+                // Set default timer params
+                appGlobals.roundCount = 1;
+                appGlobals.countdownReset = 60;
+                appGlobals.countdown = appGlobals.countdownReset;
+                appGlobals.restSecs = 30;
+
+                frmRoundTimerDisplay frmRoundTimer = new frmRoundTimerDisplay();
+                frmRoundTimer.Show();
+                frmRoundTimer.Location = new Point(appGlobals.timerXLocation, appGlobals.timerYLocation);
+                if (appGlobals.timerMaximized == true)
+                    frmRoundTimer.WindowState = FormWindowState.Maximized;
+                else
                 {
-                    frmRoundTimerDisplay frmRoundTimer = new frmRoundTimerDisplay();
-                    frmRoundTimer.Show();
-                    frmRoundTimer.Location = new Point(appGlobals.timerXLocation, appGlobals.timerYLocation);
-                    if (appGlobals.timerMaximized == true)
-                        frmRoundTimer.WindowState = FormWindowState.Maximized;
-                    else
-                    {
-                        frmRoundTimer.WindowState = FormWindowState.Normal;
-                        frmRoundTimer.Height = appGlobals.timerHeight;
-                        frmRoundTimer.Width = appGlobals.timerWidth;
-                    }
+                    frmRoundTimer.WindowState = FormWindowState.Normal;
+                    frmRoundTimer.Height = appGlobals.timerHeight;
+                    frmRoundTimer.Width = appGlobals.timerWidth;
+                }
+
+                IntPtr hWnd2 = FindWindow(null, "Round Timer Control");
+                if (hWnd2 == IntPtr.Zero)
+                {
+                    frmTimerControl frmTimerControl = new frmTimerControl();
+                    frmTimerControl.Show();
+                    frmTimerControl.TopMost = true;
+                    frmTimerControl.Location = new Point(1275, 0);
+                    frmTimerControl.WindowState = FormWindowState.Normal;
+                    //Program.ts = TimeSpan.FromSeconds(appGlobals.countdown);
+                    //frmTimerControl.Controls["lblCountdown"].Text = Program.ts.ToString(@"m\:ss");
+                }
+                else
+                {
+
+
                 }
 
             }
             else
             {
-                pnlTimer.Visible = false;
-                IntPtr hWnd = FindWindow(null, "Timer");
 
-                if (hWnd != IntPtr.Zero)    // If window is not found, then open it
+                //Close timer display
+                SendMessage(hWnd, Program.WM_CLOSE, 0, 0);
+
+                // Close Timer Control window
+                IntPtr hWnd2 = FindWindow(null, "Round Timer Control");
+                if (hWnd2 != IntPtr.Zero)
                 {
-                    //SendMessage(hWnd, WM_SYSCOMMAND, SC_CLOSE, 0);
-                    SendMessage(hWnd, WM_CLOSE, 0, 0);
+                    SendMessage(hWnd, Program.WM_CLOSE, 0, 0);
                 }
             }
 
