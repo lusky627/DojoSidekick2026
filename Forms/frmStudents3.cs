@@ -302,23 +302,10 @@ namespace DojoSidekick.Forms
         {
             monthlyDuesTextBox.Visible = false;
             dgPayments.Visible = false;
+            this.Hide();
             btnSave_Click(sender, e);
-            bool mainformFound = false;
-            foreach (Form frm in Application.OpenForms)
-            {
-                if (frm.Name == "Main")
-                {
-                    mainformFound = true;
-                    frm.Show();
-                    break;
-                }
-            }
-            if (mainformFound == false)
-            {
-                Form frmMain = new Main();
-                frmMain.Show();
-            }
-            this.Close();
+            Form main = new Main();
+            main.ShowDialog();
 
 
         }

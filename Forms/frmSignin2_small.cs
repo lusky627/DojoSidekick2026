@@ -169,22 +169,9 @@ namespace DojoSidekick
         }
         private void btnExit_Click(object sender, EventArgs e)
         {
-
-            bool mainformFound = false;
-            foreach (Form frm in Application.OpenForms)
-            {
-                if (frm.Name == "Main")
-                {
-                    mainformFound = true;
-                    frm.Show();
-                    break;
-                }
-            }
-            if (mainformFound == false)
-            {
-                Form frmMain = new Main();
-                frmMain.Show();
-            }
+            
+            Form mainForm = new Main();
+            mainForm.ShowDialog();
             this.Close();
 
         }
@@ -993,6 +980,7 @@ namespace DojoSidekick
         private void btnTimer_Click(object sender, EventArgs e)
         {
             appGlobals.roundMode = -2;  // Ready Status
+            // Try to open spotify
             try
             {
                 if (cbxOpenSpotify.Checked)
@@ -1001,13 +989,65 @@ namespace DojoSidekick
                     // p.StartInfo.FileName = "C:\\Users\\TheLebanonDojo\\AppData\\Roaming\\Spotify\\Spotify.exe";                
                     //p.StartInfo.FileName = appPath + "\\Spotify\\Spotify.exe";
                     p.StartInfo.FileName = appGlobals.audioPlayer;
-
                     p.Start();
                 }
             }
             catch { }
 
-           
+
+
+            IntPtr hWnd = FindWindow(null, "Round Timer Display");
+            if (hWnd == IntPtr.Zero)    // If Display window is not found, then open it
+            {
+                // Set default timer params
+                appGlobals.roundCount = 1;
+                appGlobals.countdownReset = 60;
+                appGlobals.countdown = appGlobals.countdownReset;
+                appGlobals.restSecs = 30;
+
+                frmRoundTimerDisplay frmRoundTimer = new frmRoundTimerDisplay();
+                frmRoundTimer.Show();
+                frmRoundTimer.Location = new Point(appGlobals.timerXLocation, appGlobals.timerYLocation);
+                if (appGlobals.timerMaximized == true)
+                    frmRoundTimer.WindowState = FormWindowState.Maximized;
+                else
+                {
+                    frmRoundTimer.WindowState = FormWindowState.Normal;
+                    frmRoundTimer.Height = appGlobals.timerHeight;
+                    frmRoundTimer.Width = appGlobals.timerWidth;
+                }
+
+                IntPtr hWnd2 = FindWindow(null, "Round Timer Control");
+                if (hWnd2 == IntPtr.Zero)
+                {
+                    frmTimerControl frmTimerControl = new frmTimerControl();
+                    frmTimerControl.Show();
+                    frmTimerControl.TopMost = true;
+                    frmTimerControl.Location = new Point(1275, 0);
+                    frmTimerControl.WindowState = FormWindowState.Normal;
+                    //Program.ts = TimeSpan.FromSeconds(appGlobals.countdown);
+                    //frmTimerControl.Controls["lblCountdown"].Text = Program.ts.ToString(@"m\:ss");
+                }
+                else
+                {
+
+
+                }
+
+            }
+            else
+            {
+
+                //Close timer display
+                SendMessage(hWnd, Program.WM_CLOSE, 0, 0);
+
+                // Close Timer Control window
+                IntPtr hWnd2 = FindWindow(null, "Round Timer Control");
+                if (hWnd2 != IntPtr.Zero)
+                {
+                    SendMessage(hWnd, Program.WM_CLOSE, 0, 0);
+                }
+            }
 
 
         }

@@ -31,6 +31,7 @@ namespace DojoSidekick
                 Form students3 = new Forms.frmStudents3();
                 students3.ShowDialog();
                 this.Close();
+
             }
             else
             {
@@ -42,7 +43,6 @@ namespace DojoSidekick
         private void Main_Load(object sender, EventArgs e)
         {
             var version = System.Reflection.Assembly.GetExecutingAssembly().GetName().Version;
-                //AssemblyConfiguration("8-23-2019")
             lblVersion.Text = String.Format("Software Version: {0}", version);
 
             Functions.loadSetupGlobals();
@@ -55,8 +55,9 @@ namespace DojoSidekick
 
         private void btnSignin_Click(object sender, EventArgs e)
         {
-            this.Hide();
-            if (Screen.PrimaryScreen.Bounds.Width > 1600)                
+            
+            if (Screen.PrimaryScreen.Bounds.Width > 1600)
+                
             {
                 Form frmSignin = new frmSignIn2();
                 frmSignin.ShowDialog();

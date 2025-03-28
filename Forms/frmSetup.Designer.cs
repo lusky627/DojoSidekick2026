@@ -455,9 +455,9 @@
             // 
             // progBar
             // 
-            this.progBar.Location = new System.Drawing.Point(461, 378);
+            this.progBar.Location = new System.Drawing.Point(568, 310);
             this.progBar.Name = "progBar";
-            this.progBar.Size = new System.Drawing.Size(101, 23);
+            this.progBar.Size = new System.Drawing.Size(208, 23);
             this.progBar.Style = System.Windows.Forms.ProgressBarStyle.Continuous;
             this.progBar.TabIndex = 37;
             // 
@@ -467,7 +467,7 @@
             this.cbxUploadToFTP.Checked = true;
             this.cbxUploadToFTP.CheckState = System.Windows.Forms.CheckState.Checked;
             this.cbxUploadToFTP.ForeColor = System.Drawing.Color.Black;
-            this.cbxUploadToFTP.Location = new System.Drawing.Point(337, 357);
+            this.cbxUploadToFTP.Location = new System.Drawing.Point(467, 379);
             this.cbxUploadToFTP.Name = "cbxUploadToFTP";
             this.cbxUploadToFTP.Size = new System.Drawing.Size(95, 17);
             this.cbxUploadToFTP.TabIndex = 38;
