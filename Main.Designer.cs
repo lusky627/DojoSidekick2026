@@ -48,6 +48,7 @@ namespace DojoSidekick
             this.btnAttendanceRanking = new System.Windows.Forms.Button();
             this.btnRank = new System.Windows.Forms.Button();
             this.btnClose = new System.Windows.Forms.Button();
+            this.btnSmallSignIn = new System.Windows.Forms.Button();
             this.gbxDBConnection.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -286,6 +287,16 @@ namespace DojoSidekick
             this.btnClose.UseVisualStyleBackColor = true;
             this.btnClose.Click += new System.EventHandler(this.btnClose_Click);
             // 
+            // btnSmallSignIn
+            // 
+            this.btnSmallSignIn.Location = new System.Drawing.Point(264, 27);
+            this.btnSmallSignIn.Name = "btnSmallSignIn";
+            this.btnSmallSignIn.Size = new System.Drawing.Size(75, 23);
+            this.btnSmallSignIn.TabIndex = 20;
+            this.btnSmallSignIn.Text = "Small SignIn";
+            this.btnSmallSignIn.UseVisualStyleBackColor = true;
+            this.btnSmallSignIn.Click += new System.EventHandler(this.btnSmallSignIn_Click);
+            // 
             // Main
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -293,6 +304,7 @@ namespace DojoSidekick
             this.BackgroundImage = global::DojoSidekick.Properties.Resources.DojoSidekickMainBackground_Reverse1;
             this.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
             this.ClientSize = new System.Drawing.Size(1179, 598);
+            this.Controls.Add(this.btnSmallSignIn);
             this.Controls.Add(this.btnClose);
             this.Controls.Add(this.btnRank);
             this.Controls.Add(this.lblVersion);
@@ -341,6 +353,7 @@ namespace DojoSidekick
         private System.Windows.Forms.Button btnAttendanceRanking;
         private System.Windows.Forms.Button btnRank;
         private System.Windows.Forms.Button btnClose;
+        private System.Windows.Forms.Button btnSmallSignIn;
     }
 }
 
