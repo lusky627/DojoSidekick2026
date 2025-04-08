@@ -158,10 +158,6 @@ namespace DojoSidekick
             Application.Exit(); 
         }
 
-        private void btnSmallSignIn_Click(object sender, EventArgs e)
-        {
-            Form frmSignin = new frmSignIn2_small();
-            frmSignin.ShowDialog();
-        }
+      
     }
 }

@@ -1238,7 +1238,7 @@
             this.pnlPrepay.Controls.Add(this.lblStatus);
             this.pnlPrepay.Location = new System.Drawing.Point(209, 202);
             this.pnlPrepay.Name = "pnlPrepay";
-            this.pnlPrepay.Size = new System.Drawing.Size(1391, 635);
+            this.pnlPrepay.Size = new System.Drawing.Size(1428, 648);
             this.pnlPrepay.TabIndex = 226;
             this.pnlPrepay.Visible = false;
             this.pnlPrepay.Paint += new System.Windows.Forms.PaintEventHandler(this.panel1_Paint);

@@ -78,6 +78,7 @@
             this.lblRoundMode.Size = new System.Drawing.Size(57, 20);
             this.lblRoundMode.TabIndex = 7;
             this.lblRoundMode.Text = "label1";
+            this.lblRoundMode.Visible = false;
             // 
             // txtRoundCounter
             // 
@@ -111,7 +112,7 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.AutoScroll = true;
             this.BackColor = System.Drawing.Color.Blue;
-            this.ClientSize = new System.Drawing.Size(3824, 2121);
+            this.ClientSize = new System.Drawing.Size(1924, 1061);
             this.Controls.Add(this.txtRoundData);
             this.Controls.Add(this.txtRoundCounter);
             this.Controls.Add(this.lblRoundMode);
