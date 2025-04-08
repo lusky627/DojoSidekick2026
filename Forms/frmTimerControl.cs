@@ -187,14 +187,16 @@ namespace DojoSidekick.Forms
                 Program.ts = TimeSpan.FromSeconds(0);
             else
             {
-                clearTimeButtonGroup();
-                btnTime2.BackColor = Color.DarkTurquoise;
-                appGlobals.countdownReset = 60;
+                //clearTimeButtonGroup();
+                //btnTime2.BackColor = Color.DarkTurquoise;
+                //appGlobals.countdownReset = 60;
                 Program.ts = TimeSpan.FromSeconds(appGlobals.countdownReset);
+                appGlobals.countdown = appGlobals.countdownReset;
             }
                 
 
             lblCountdown.Text = Program.ts.ToString(@"m\:ss");
+            
             btnResume.Visible = false;
             btnGo.Visible     = true;
             btnPause.Visible  = false;

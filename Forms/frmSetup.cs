@@ -869,16 +869,17 @@ namespace DojoSidekick
 
         private void cbxSlideshowMaximize_CheckedChanged(object sender, EventArgs e)
         {
-            Functions.setSetupParameter("slideshowMaximized", "", Convert.ToInt32(cbxSlideshowMaximize.Checked), 0);
+            CheckBox thisCbx = sender as CheckBox;
+            Functions.setSetupParameter("slideshowMaximized", "", Convert.ToInt32(thisCbx.CheckState), 0);
             Functions.loadSetupGlobals();
-            populateControls();
+            //populateControls();
         }
 
         private void txtSlideshowX_Leave(object sender, EventArgs e)
         {
             Functions.setSetupParameter("slideshowXLocation", "", Convert.ToInt32(txtSlideshowX.Text), 0);
             Functions.loadSetupGlobals();
-            populateControls();
+            //populateControls();
         }
 
         private void txtSlideshowY_Leave(object sender, EventArgs e)
@@ -899,6 +900,25 @@ namespace DojoSidekick
         private void richTextBox1_TextChanged(object sender, EventArgs e)
         {
 
+        }
+
+        private void cbxTimerMaximized_CheckedChanged(object sender, EventArgs e)
+        {
+            CheckBox thisCbx = sender as CheckBox;
+            Functions.setSetupParameter("timerMaximized", "", Convert.ToInt32(thisCbx.CheckState), 0);
+            Functions.loadSetupGlobals();
+           //populateControls();
+
+        }
+
+        private void label6_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnRefreshScreens_Click(object sender, EventArgs e)
+        {
+            getScreenInfo();
         }
     }
 }   

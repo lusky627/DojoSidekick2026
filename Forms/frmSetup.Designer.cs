@@ -93,6 +93,7 @@
             this.label12 = new System.Windows.Forms.Label();
             this.txtAudioPlayer = new System.Windows.Forms.TextBox();
             this.label17 = new System.Windows.Forms.Label();
+            this.btnRefreshScreens = new System.Windows.Forms.Button();
             this.panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.sfDataGrid1)).BeginInit();
             this.panel2.SuspendLayout();
@@ -515,15 +516,13 @@
             this.panel2.Controls.Add(this.txtSlideshowWidth);
             this.panel2.Controls.Add(this.txtSlideshowY);
             this.panel2.Controls.Add(this.txtSlideshowX);
-            this.panel2.Controls.Add(this.txtSlideshowURL);
             this.panel2.Controls.Add(this.label11);
             this.panel2.Controls.Add(this.label10);
             this.panel2.Controls.Add(this.label9);
             this.panel2.Controls.Add(this.label8);
-            this.panel2.Controls.Add(this.label6);
             this.panel2.Location = new System.Drawing.Point(19, 12);
             this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(417, 160);
+            this.panel2.Size = new System.Drawing.Size(417, 123);
             this.panel2.TabIndex = 43;
             // 
             // cbxSlideshowMaximize
@@ -579,9 +578,9 @@
             // txtSlideshowURL
             // 
             this.txtSlideshowURL.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtSlideshowURL.Location = new System.Drawing.Point(73, 112);
+            this.txtSlideshowURL.Location = new System.Drawing.Point(172, 191);
             this.txtSlideshowURL.Name = "txtSlideshowURL";
-            this.txtSlideshowURL.Size = new System.Drawing.Size(309, 31);
+            this.txtSlideshowURL.Size = new System.Drawing.Size(706, 31);
             this.txtSlideshowURL.TabIndex = 45;
             // 
             // label11
@@ -633,18 +632,19 @@
             this.label6.AutoSize = true;
             this.label6.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label6.ForeColor = System.Drawing.Color.Black;
-            this.label6.Location = new System.Drawing.Point(14, 115);
+            this.label6.Location = new System.Drawing.Point(2, 194);
             this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(60, 25);
+            this.label6.Size = new System.Drawing.Size(164, 25);
             this.label6.TabIndex = 44;
-            this.label6.Text = "URL:";
+            this.label6.Text = "Slideshow URL:";
+            this.label6.Click += new System.EventHandler(this.label6_Click);
             // 
             // label7
             // 
             this.label7.AutoSize = true;
             this.label7.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label7.ForeColor = System.Drawing.Color.Black;
-            this.label7.Location = new System.Drawing.Point(26, 187);
+            this.label7.Location = new System.Drawing.Point(26, 157);
             this.label7.Name = "label7";
             this.label7.Size = new System.Drawing.Size(140, 25);
             this.label7.TabIndex = 43;
@@ -665,7 +665,7 @@
             this.panel3.Controls.Add(this.label16);
             this.panel3.Location = new System.Drawing.Point(461, 12);
             this.panel3.Name = "panel3";
-            this.panel3.Size = new System.Drawing.Size(417, 160);
+            this.panel3.Size = new System.Drawing.Size(417, 123);
             this.panel3.TabIndex = 43;
             // 
             // cbxTimerMaximized
@@ -678,6 +678,7 @@
             this.cbxTimerMaximized.TabIndex = 46;
             this.cbxTimerMaximized.Text = "Maximized";
             this.cbxTimerMaximized.UseVisualStyleBackColor = true;
+            this.cbxTimerMaximized.CheckedChanged += new System.EventHandler(this.cbxTimerMaximized_CheckedChanged);
             // 
             // txtTimerHeight
             // 
@@ -773,7 +774,7 @@
             // txtAudioPlayer
             // 
             this.txtAudioPlayer.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtAudioPlayer.Location = new System.Drawing.Point(172, 184);
+            this.txtAudioPlayer.Location = new System.Drawing.Point(172, 154);
             this.txtAudioPlayer.Name = "txtAudioPlayer";
             this.txtAudioPlayer.Size = new System.Drawing.Size(706, 31);
             this.txtAudioPlayer.TabIndex = 45;
@@ -790,6 +791,16 @@
             this.label17.TabIndex = 46;
             this.label17.Text = "Slideshow Window";
             // 
+            // btnRefreshScreens
+            // 
+            this.btnRefreshScreens.Location = new System.Drawing.Point(1209, 395);
+            this.btnRefreshScreens.Name = "btnRefreshScreens";
+            this.btnRefreshScreens.Size = new System.Drawing.Size(75, 23);
+            this.btnRefreshScreens.TabIndex = 47;
+            this.btnRefreshScreens.Text = "Refresh";
+            this.btnRefreshScreens.UseVisualStyleBackColor = true;
+            this.btnRefreshScreens.Click += new System.EventHandler(this.btnRefreshScreens_Click);
+            // 
             // frmSetup
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -797,14 +808,17 @@
             this.AutoScroll = true;
             this.BackColor = System.Drawing.Color.LightBlue;
             this.ClientSize = new System.Drawing.Size(1401, 729);
+            this.Controls.Add(this.btnRefreshScreens);
             this.Controls.Add(this.label17);
             this.Controls.Add(this.label12);
             this.Controls.Add(this.label7);
             this.Controls.Add(this.panel3);
             this.Controls.Add(this.panel2);
+            this.Controls.Add(this.txtSlideshowURL);
             this.Controls.Add(this.btnNewSetupParam);
             this.Controls.Add(this.txtAudioPlayer);
             this.Controls.Add(this.btnDelete);
+            this.Controls.Add(this.label6);
             this.Controls.Add(this.sfDataGrid1);
             this.Controls.Add(this.btnFullBackupMSSQL);
             this.Controls.Add(this.ddlExportLocation);
@@ -917,5 +931,6 @@
         private System.Windows.Forms.Label label16;
         private System.Windows.Forms.TextBox txtAudioPlayer;
         private System.Windows.Forms.Label label17;
+        private System.Windows.Forms.Button btnRefreshScreens;
     }
 }

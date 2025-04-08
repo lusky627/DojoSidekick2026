@@ -115,6 +115,7 @@
             this.lblRoundMode.Size = new System.Drawing.Size(41, 13);
             this.lblRoundMode.TabIndex = 38;
             this.lblRoundMode.Text = "label12";
+            this.lblRoundMode.Visible = false;
             // 
             // btnClose
             // 
@@ -409,7 +410,6 @@
             // tmrRounds
             // 
             this.tmrRounds.Enabled = true;
-            this.tmrRounds.Interval = 1000;
             this.tmrRounds.Tick += new System.EventHandler(this.tmrRounds_Tick);
             // 
             // numCountdown
