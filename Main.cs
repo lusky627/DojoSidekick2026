@@ -56,7 +56,7 @@ namespace DojoSidekick
         private void btnSignin_Click(object sender, EventArgs e)
         {
             
-            if (Screen.PrimaryScreen.Bounds.Width > 1600)
+            if (Screen.PrimaryScreen.Bounds.Width > 2000)
                 
             {
                 Form frmSignin = new frmSignIn2();
