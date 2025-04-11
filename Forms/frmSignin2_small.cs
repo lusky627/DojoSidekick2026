@@ -170,8 +170,8 @@ namespace DojoSidekick
         private void btnExit_Click(object sender, EventArgs e)
         {
             
-            Form mainForm = new Main();
-            mainForm.ShowDialog();
+            //Form mainForm = new Main();
+            //mainForm.ShowDialog();
             this.Close();
 
         }
@@ -981,18 +981,18 @@ namespace DojoSidekick
         {
             appGlobals.roundMode = -2;  // Ready Status
             // Try to open spotify
-            try
-            {
-                if (cbxOpenSpotify.Checked)
-                {
-                    Process p = new Process();
-                    // p.StartInfo.FileName = "C:\\Users\\TheLebanonDojo\\AppData\\Roaming\\Spotify\\Spotify.exe";                
-                    //p.StartInfo.FileName = appPath + "\\Spotify\\Spotify.exe";
-                    p.StartInfo.FileName = appGlobals.audioPlayer;
-                    p.Start();
-                }
-            }
-            catch { }
+            //try
+            //{
+            //    if (cbxOpenSpotify.Checked)
+            //    {
+            //        Process p = new Process();
+            //        // p.StartInfo.FileName = "C:\\Users\\TheLebanonDojo\\AppData\\Roaming\\Spotify\\Spotify.exe";                
+            //        //p.StartInfo.FileName = appPath + "\\Spotify\\Spotify.exe";
+            //        p.StartInfo.FileName = appGlobals.audioPlayer;
+            //        p.Start();
+            //    }
+            //}
+            //catch { }
 
 
 
@@ -1060,6 +1060,13 @@ namespace DojoSidekick
         private void ddlRoundCounter_SelectedIndexChanged(object sender, EventArgs e)
         {
 
+        }
+
+        private void frmSignIn2_small_FormClosed(object sender, FormClosedEventArgs e)
+        {
+            Form mainForm = new Main();
+            mainForm.ShowDialog();
+            this.Close();
         }
     }
 }

@@ -89,7 +89,6 @@
             this.txtNextPmtPanel = new System.Windows.Forms.TextBox();
             this.txtParents = new System.Windows.Forms.TextBox();
             this.dgClassesToday = new System.Windows.Forms.DataGridView();
-            this.tblStudentsWithMemberTypesBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.adultsClassCountTextBox = new System.Windows.Forms.TextBox();
             this.kidsClassCountTextBox = new System.Windows.Forms.TextBox();
             this.dgVisitors = new System.Windows.Forms.DataGridView();
@@ -120,18 +119,18 @@
             this.lblAdultPct = new System.Windows.Forms.Label();
             this.btnStudentUP = new System.Windows.Forms.Button();
             this.btnStudentDown = new System.Windows.Forms.Button();
-            this.tblRankTableAdapter = new DojoSidekick.DojoSidekickDataTableAdapters.tblRankTableAdapter();
-            this.tblstudentsTableAdapter = new DojoSidekick.DojoSidekickDataTableAdapters.tblstudentsTableAdapter();
             this.btnNewVisitor = new System.Windows.Forms.Button();
-            this.tblStudentsWithMemberTypesTableAdapter = new DojoSidekick.DojoSidekickDataTableAdapters.tblStudentsWithMemberTypesTableAdapter();
             this.ckbxAutoClearInactiveStudents = new System.Windows.Forms.CheckBox();
             this.lblCurrentWeekday = new System.Windows.Forms.Label();
             this.pnlPrepay = new System.Windows.Forms.Panel();
             this.btnPrePayOK = new System.Windows.Forms.Button();
             this.dgPrepay = new System.Windows.Forms.DataGridView();
-            this.cbxOpenSpotify = new System.Windows.Forms.CheckBox();
             this.btnTimer = new System.Windows.Forms.Button();
             this.btnSlideshow = new System.Windows.Forms.Button();
+            this.tblStudentsWithMemberTypesBindingSource = new System.Windows.Forms.BindingSource(this.components);
+            this.tblRankTableAdapter = new DojoSidekick.DojoSidekickDataTableAdapters.tblRankTableAdapter();
+            this.tblstudentsTableAdapter = new DojoSidekick.DojoSidekickDataTableAdapters.tblstudentsTableAdapter();
+            this.tblStudentsWithMemberTypesTableAdapter = new DojoSidekick.DojoSidekickDataTableAdapters.tblStudentsWithMemberTypesTableAdapter();
             lastPromotionLabel1 = new System.Windows.Forms.Label();
             adultsClassCountLabel = new System.Windows.Forms.Label();
             kidsClassCountLabel = new System.Windows.Forms.Label();
@@ -150,7 +149,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.dgStudents)).BeginInit();
             this.pnlStudent.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgClassesToday)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.tblStudentsWithMemberTypesBindingSource)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgVisitors)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.picAdultCheck)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.picAdultX)).BeginInit();
@@ -158,6 +156,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.picKidsX)).BeginInit();
             this.pnlPrepay.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgPrepay)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tblStudentsWithMemberTypesBindingSource)).BeginInit();
             this.SuspendLayout();
             // 
             // lastPromotionLabel1
@@ -290,7 +289,7 @@
             this.dtpCurrentDate.Location = new System.Drawing.Point(1, 7);
             this.dtpCurrentDate.Margin = new System.Windows.Forms.Padding(0);
             this.dtpCurrentDate.Name = "dtpCurrentDate";
-            this.dtpCurrentDate.Size = new System.Drawing.Size(602, 68);
+            this.dtpCurrentDate.Size = new System.Drawing.Size(500, 68);
             this.dtpCurrentDate.TabIndex = 3;
             this.dtpCurrentDate.ValueChanged += new System.EventHandler(this.dtpCurrentDate_ValueChanged);
             // 
@@ -761,11 +760,6 @@
             this.dgClassesToday.TabIndex = 222;
             this.dgClassesToday.Visible = false;
             // 
-            // tblStudentsWithMemberTypesBindingSource
-            // 
-            this.tblStudentsWithMemberTypesBindingSource.DataMember = "tblStudentsWithMemberTypes";
-            this.tblStudentsWithMemberTypesBindingSource.DataSource = this.DojoSidekickData;
-            // 
             // adultsClassCountTextBox
             // 
             this.adultsClassCountTextBox.BackColor = System.Drawing.SystemColors.Control;
@@ -979,7 +973,7 @@
             this.btnExit.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnExit.Image = global::DojoSidekick.Properties.Resources.Close___48x48;
             this.btnExit.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.btnExit.Location = new System.Drawing.Point(1219, 9);
+            this.btnExit.Location = new System.Drawing.Point(1239, 14);
             this.btnExit.Name = "btnExit";
             this.btnExit.Size = new System.Drawing.Size(95, 83);
             this.btnExit.TabIndex = 2;
@@ -1038,9 +1032,9 @@
             this.btnToday.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnToday.Image = global::DojoSidekick.Properties.Resources.calendar;
             this.btnToday.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.btnToday.Location = new System.Drawing.Point(612, 9);
+            this.btnToday.Location = new System.Drawing.Point(516, 7);
             this.btnToday.Name = "btnToday";
-            this.btnToday.Size = new System.Drawing.Size(99, 68);
+            this.btnToday.Size = new System.Drawing.Size(99, 83);
             this.btnToday.TabIndex = 4;
             this.btnToday.Text = "Today";
             this.btnToday.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
@@ -1060,7 +1054,7 @@
             // 
             this.lblTime.AutoSize = true;
             this.lblTime.Font = new System.Drawing.Font("Arial Black", 72F);
-            this.lblTime.Location = new System.Drawing.Point(851, -18);
+            this.lblTime.Location = new System.Drawing.Point(868, -18);
             this.lblTime.Name = "lblTime";
             this.lblTime.Size = new System.Drawing.Size(345, 136);
             this.lblTime.TabIndex = 147;
@@ -1137,14 +1131,6 @@
             this.btnStudentDown.Visible = false;
             this.btnStudentDown.Click += new System.EventHandler(this.btnStudentDown_Click);
             // 
-            // tblRankTableAdapter
-            // 
-            this.tblRankTableAdapter.ClearBeforeFill = true;
-            // 
-            // tblstudentsTableAdapter
-            // 
-            this.tblstudentsTableAdapter.ClearBeforeFill = true;
-            // 
             // btnNewVisitor
             // 
             this.btnNewVisitor.Image = global::DojoSidekick.Properties.Resources.Add_32;
@@ -1156,10 +1142,6 @@
             this.btnNewVisitor.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
             this.btnNewVisitor.UseVisualStyleBackColor = true;
             this.btnNewVisitor.Click += new System.EventHandler(this.btnNewVisitor_Click);
-            // 
-            // tblStudentsWithMemberTypesTableAdapter
-            // 
-            this.tblStudentsWithMemberTypesTableAdapter.ClearBeforeFill = true;
             // 
             // ckbxAutoClearInactiveStudents
             // 
@@ -1218,40 +1200,50 @@
             this.dgPrepay.Size = new System.Drawing.Size(647, 399);
             this.dgPrepay.TabIndex = 228;
             // 
-            // cbxOpenSpotify
-            // 
-            this.cbxOpenSpotify.AutoSize = true;
-            this.cbxOpenSpotify.Checked = true;
-            this.cbxOpenSpotify.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.cbxOpenSpotify.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.cbxOpenSpotify.Location = new System.Drawing.Point(730, 90);
-            this.cbxOpenSpotify.Name = "cbxOpenSpotify";
-            this.cbxOpenSpotify.Size = new System.Drawing.Size(120, 24);
-            this.cbxOpenSpotify.TabIndex = 236;
-            this.cbxOpenSpotify.Text = "Open Spotify";
-            this.cbxOpenSpotify.UseVisualStyleBackColor = true;
-            // 
             // btnTimer
             // 
             this.btnTimer.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnTimer.Location = new System.Drawing.Point(717, 54);
+            this.btnTimer.Image = global::DojoSidekick.Properties.Resources.icons8_timer_48;
+            this.btnTimer.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
+            this.btnTimer.Location = new System.Drawing.Point(738, 10);
             this.btnTimer.Name = "btnTimer";
-            this.btnTimer.Size = new System.Drawing.Size(110, 44);
+            this.btnTimer.Size = new System.Drawing.Size(110, 82);
             this.btnTimer.TabIndex = 235;
             this.btnTimer.Text = "Timer";
+            this.btnTimer.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
             this.btnTimer.UseVisualStyleBackColor = true;
             this.btnTimer.Click += new System.EventHandler(this.btnTimer_Click);
             // 
             // btnSlideshow
             // 
             this.btnSlideshow.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnSlideshow.Location = new System.Drawing.Point(717, 1);
+            this.btnSlideshow.Image = global::DojoSidekick.Properties.Resources.icons8_slideshow_48;
+            this.btnSlideshow.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
+            this.btnSlideshow.Location = new System.Drawing.Point(622, 9);
             this.btnSlideshow.Name = "btnSlideshow";
-            this.btnSlideshow.Size = new System.Drawing.Size(110, 53);
+            this.btnSlideshow.Size = new System.Drawing.Size(110, 83);
             this.btnSlideshow.TabIndex = 234;
             this.btnSlideshow.Text = "Slideshow";
+            this.btnSlideshow.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
             this.btnSlideshow.UseVisualStyleBackColor = true;
             this.btnSlideshow.Click += new System.EventHandler(this.btnSlideshow_Click_1);
+            // 
+            // tblStudentsWithMemberTypesBindingSource
+            // 
+            this.tblStudentsWithMemberTypesBindingSource.DataMember = "tblStudentsWithMemberTypes";
+            this.tblStudentsWithMemberTypesBindingSource.DataSource = this.DojoSidekickData;
+            // 
+            // tblRankTableAdapter
+            // 
+            this.tblRankTableAdapter.ClearBeforeFill = true;
+            // 
+            // tblstudentsTableAdapter
+            // 
+            this.tblstudentsTableAdapter.ClearBeforeFill = true;
+            // 
+            // tblStudentsWithMemberTypesTableAdapter
+            // 
+            this.tblStudentsWithMemberTypesTableAdapter.ClearBeforeFill = true;
             // 
             // frmSignIn2_small
             // 
@@ -1261,7 +1253,6 @@
             this.BackColor = System.Drawing.SystemColors.GradientInactiveCaption;
             this.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.ClientSize = new System.Drawing.Size(1346, 711);
-            this.Controls.Add(this.cbxOpenSpotify);
             this.Controls.Add(this.btnTimer);
             this.Controls.Add(this.btnSlideshow);
             this.Controls.Add(this.dgClassesToday);
@@ -1305,6 +1296,7 @@
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Sign-in Form";
             this.WindowState = System.Windows.Forms.FormWindowState.Maximized;
+            this.FormClosed += new System.Windows.Forms.FormClosedEventHandler(this.frmSignIn2_small_FormClosed);
             this.Load += new System.EventHandler(this.frmSignin_Load);
             ((System.ComponentModel.ISupportInitialize)(this.tblStudentsBindingSource)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.DojoSidekickData)).EndInit();
@@ -1313,7 +1305,6 @@
             this.pnlStudent.ResumeLayout(false);
             this.pnlStudent.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgClassesToday)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.tblStudentsWithMemberTypesBindingSource)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgVisitors)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.picAdultCheck)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.picAdultX)).EndInit();
@@ -1322,6 +1313,7 @@
             this.pnlPrepay.ResumeLayout(false);
             this.pnlPrepay.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgPrepay)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.tblStudentsWithMemberTypesBindingSource)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -1422,7 +1414,6 @@
         private System.Windows.Forms.DataGridViewImageColumn visitorAdultIcon;
         private System.Windows.Forms.DataGridViewCheckBoxColumn VisitorKidsColumn;
         private System.Windows.Forms.DataGridViewCheckBoxColumn VisitorAdultColumn;
-        private System.Windows.Forms.CheckBox cbxOpenSpotify;
         private System.Windows.Forms.Button btnTimer;
         private System.Windows.Forms.Button btnSlideshow;
     }

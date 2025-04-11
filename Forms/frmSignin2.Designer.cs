@@ -132,7 +132,6 @@
             this.btnMoveWindow = new System.Windows.Forms.Button();
             this.btnTimer = new System.Windows.Forms.Button();
             this.tmrRounds = new System.Windows.Forms.Timer(this.components);
-            this.cbxOpenSpotify = new System.Windows.Forms.CheckBox();
             this.tblStudentsWithMemberTypesBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.tableAdapterManager = new DojoSidekick.DojoSidekickDataTableAdapters.TableAdapterManager();
             this.tblRankTableAdapter = new DojoSidekick.DojoSidekickDataTableAdapters.tblRankTableAdapter();
@@ -1037,7 +1036,7 @@
             this.btnExit.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnExit.Image = global::DojoSidekick.Properties.Resources.Close___48x48;
             this.btnExit.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.btnExit.Location = new System.Drawing.Point(1749, -4);
+            this.btnExit.Location = new System.Drawing.Point(1770, 4);
             this.btnExit.Name = "btnExit";
             this.btnExit.Size = new System.Drawing.Size(113, 88);
             this.btnExit.TabIndex = 2;
@@ -1267,18 +1266,21 @@
             // 
             // btnSlideshow
             // 
-            this.btnSlideshow.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnSlideshow.Location = new System.Drawing.Point(968, 23);
+            this.btnSlideshow.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnSlideshow.Image = global::DojoSidekick.Properties.Resources.icons8_slideshow_48;
+            this.btnSlideshow.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
+            this.btnSlideshow.Location = new System.Drawing.Point(950, 9);
             this.btnSlideshow.Name = "btnSlideshow";
-            this.btnSlideshow.Size = new System.Drawing.Size(95, 58);
+            this.btnSlideshow.Size = new System.Drawing.Size(124, 83);
             this.btnSlideshow.TabIndex = 230;
             this.btnSlideshow.Text = "Slideshow";
+            this.btnSlideshow.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
             this.btnSlideshow.UseVisualStyleBackColor = true;
             this.btnSlideshow.Click += new System.EventHandler(this.btnSlideshow_Click);
             // 
             // btnMoveWindow
             // 
-            this.btnMoveWindow.Location = new System.Drawing.Point(1348, 19);
+            this.btnMoveWindow.Location = new System.Drawing.Point(1239, 19);
             this.btnMoveWindow.Name = "btnMoveWindow";
             this.btnMoveWindow.Size = new System.Drawing.Size(76, 58);
             this.btnMoveWindow.TabIndex = 230;
@@ -1290,11 +1292,14 @@
             // btnTimer
             // 
             this.btnTimer.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnTimer.Location = new System.Drawing.Point(1070, 23);
+            this.btnTimer.Image = global::DojoSidekick.Properties.Resources.icons8_timer_48;
+            this.btnTimer.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
+            this.btnTimer.Location = new System.Drawing.Point(1080, 9);
             this.btnTimer.Name = "btnTimer";
-            this.btnTimer.Size = new System.Drawing.Size(75, 58);
+            this.btnTimer.Size = new System.Drawing.Size(124, 81);
             this.btnTimer.TabIndex = 232;
             this.btnTimer.Text = "Timer";
+            this.btnTimer.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
             this.btnTimer.UseVisualStyleBackColor = true;
             this.btnTimer.Click += new System.EventHandler(this.btnTimer_Click_1);
             // 
@@ -1303,19 +1308,6 @@
             this.tmrRounds.Enabled = true;
             this.tmrRounds.Interval = 1000;
             this.tmrRounds.Tick += new System.EventHandler(this.tmrRounds_Tick_1);
-            // 
-            // cbxOpenSpotify
-            // 
-            this.cbxOpenSpotify.AutoSize = true;
-            this.cbxOpenSpotify.Checked = true;
-            this.cbxOpenSpotify.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.cbxOpenSpotify.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.cbxOpenSpotify.Location = new System.Drawing.Point(1165, 42);
-            this.cbxOpenSpotify.Name = "cbxOpenSpotify";
-            this.cbxOpenSpotify.Size = new System.Drawing.Size(137, 28);
-            this.cbxOpenSpotify.TabIndex = 233;
-            this.cbxOpenSpotify.Text = "Open Spotify";
-            this.cbxOpenSpotify.UseVisualStyleBackColor = true;
             // 
             // tblStudentsWithMemberTypesBindingSource
             // 
@@ -1356,7 +1348,6 @@
             this.BackColor = System.Drawing.SystemColors.GradientInactiveCaption;
             this.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.ClientSize = new System.Drawing.Size(1924, 1061);
-            this.Controls.Add(this.cbxOpenSpotify);
             this.Controls.Add(this.btnTimer);
             this.Controls.Add(this.btnMoveWindow);
             this.Controls.Add(this.btnSlideshow);
@@ -1404,6 +1395,7 @@
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Sign-in Form";
             this.WindowState = System.Windows.Forms.FormWindowState.Maximized;
+            this.FormClosed += new System.Windows.Forms.FormClosedEventHandler(this.frmSignIn2_FormClosed);
             this.Load += new System.EventHandler(this.frmSignin_Load);
             ((System.ComponentModel.ISupportInitialize)(this.tblStudentsBindingSource)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.DojoSidekickData)).EndInit();
@@ -1528,6 +1520,5 @@
         private System.Windows.Forms.Button btnMoveWindow;
         private System.Windows.Forms.Button btnTimer;
         private System.Windows.Forms.Timer tmrRounds;
-        private System.Windows.Forms.CheckBox cbxOpenSpotify;
     }
 }

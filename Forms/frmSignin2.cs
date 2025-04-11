@@ -192,8 +192,7 @@ namespace DojoSidekick
         {
 
             this.Close();
-            Form frmMain = new Main();
-            frmMain.Show();
+           
         }
         private void btnToday_Click(object sender, EventArgs e)
         {
@@ -1029,18 +1028,18 @@ namespace DojoSidekick
         {
             appGlobals.roundMode = -2;  // Ready Status
             // Try to open spotify
-            try
-            {
-                if (cbxOpenSpotify.Checked)
-                {
-                    Process p = new Process();
-                    // p.StartInfo.FileName = "C:\\Users\\TheLebanonDojo\\AppData\\Roaming\\Spotify\\Spotify.exe";                
-                    //p.StartInfo.FileName = appPath + "\\Spotify\\Spotify.exe";
-                    p.StartInfo.FileName = appGlobals.audioPlayer;
-                    p.Start();
-                }
-            }
-            catch { }
+            //try
+            //{
+            //    if (cbxOpenSpotify.Checked)
+            //    {
+            //        Process p = new Process();
+            //        // p.StartInfo.FileName = "C:\\Users\\TheLebanonDojo\\AppData\\Roaming\\Spotify\\Spotify.exe";                
+            //        //p.StartInfo.FileName = appPath + "\\Spotify\\Spotify.exe";
+            //        p.StartInfo.FileName = appGlobals.audioPlayer;
+            //        p.Start();
+            //    }
+            //}
+            //catch { }
 
             
             
@@ -1173,6 +1172,12 @@ namespace DojoSidekick
         private void btnClose_Click_1(object sender, EventArgs e)
         {
 
+        }
+
+        private void frmSignIn2_FormClosed(object sender, FormClosedEventArgs e)
+        {
+            Form frmMain = new Main();
+            frmMain.Show();
         }
     }
 }

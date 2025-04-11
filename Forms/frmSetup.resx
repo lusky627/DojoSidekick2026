@@ -118,7 +118,11 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="richTextBox1.Text" xml:space="preserve">
-    <value>Mar 31, 2025 v4.0.23
+    <value>Apr 11, 2025 v4.0.24
+ - Changed close method on signing to prevent improper shutdown
+ - Added small window for timer (1920x1080)
+
+Mar 31, 2025 v4.0.23
  - Setup Panel updates
  - Fixed reset button on timer control panel
 

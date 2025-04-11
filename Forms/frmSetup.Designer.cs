@@ -73,11 +73,11 @@
             this.txtSlideshowWidth = new System.Windows.Forms.TextBox();
             this.txtSlideshowY = new System.Windows.Forms.TextBox();
             this.txtSlideshowX = new System.Windows.Forms.TextBox();
-            this.txtSlideshowURL = new System.Windows.Forms.TextBox();
             this.label11 = new System.Windows.Forms.Label();
             this.label10 = new System.Windows.Forms.Label();
             this.label9 = new System.Windows.Forms.Label();
             this.label8 = new System.Windows.Forms.Label();
+            this.txtSlideshowURL = new System.Windows.Forms.TextBox();
             this.label6 = new System.Windows.Forms.Label();
             this.label7 = new System.Windows.Forms.Label();
             this.panel3 = new System.Windows.Forms.Panel();
@@ -575,14 +575,6 @@
             this.txtSlideshowX.Text = "-3840";
             this.txtSlideshowX.Leave += new System.EventHandler(this.txtSlideshowX_Leave);
             // 
-            // txtSlideshowURL
-            // 
-            this.txtSlideshowURL.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtSlideshowURL.Location = new System.Drawing.Point(172, 191);
-            this.txtSlideshowURL.Name = "txtSlideshowURL";
-            this.txtSlideshowURL.Size = new System.Drawing.Size(706, 31);
-            this.txtSlideshowURL.TabIndex = 45;
-            // 
             // label11
             // 
             this.label11.AutoSize = true;
@@ -626,6 +618,14 @@
             this.label8.Size = new System.Drawing.Size(120, 25);
             this.label8.TabIndex = 44;
             this.label8.Text = "Location X:";
+            // 
+            // txtSlideshowURL
+            // 
+            this.txtSlideshowURL.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtSlideshowURL.Location = new System.Drawing.Point(172, 191);
+            this.txtSlideshowURL.Name = "txtSlideshowURL";
+            this.txtSlideshowURL.Size = new System.Drawing.Size(706, 31);
+            this.txtSlideshowURL.TabIndex = 45;
             // 
             // label6
             // 
