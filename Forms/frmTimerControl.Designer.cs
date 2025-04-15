@@ -410,6 +410,7 @@
             // tmrRounds
             // 
             this.tmrRounds.Enabled = true;
+            this.tmrRounds.Interval = 1000;
             this.tmrRounds.Tick += new System.EventHandler(this.tmrRounds_Tick);
             // 
             // numCountdown

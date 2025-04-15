@@ -40,11 +40,11 @@
             // lblCountdown
             // 
             this.lblCountdown.AutoSize = true;
-            this.lblCountdown.Font = new System.Drawing.Font("Arial Black", 500F, System.Drawing.FontStyle.Bold);
+            this.lblCountdown.Font = new System.Drawing.Font("Arial Black", 425F, System.Drawing.FontStyle.Bold);
             this.lblCountdown.ForeColor = System.Drawing.Color.White;
-            this.lblCountdown.Location = new System.Drawing.Point(156, 238);
+            this.lblCountdown.Location = new System.Drawing.Point(112, 141);
             this.lblCountdown.Name = "lblCountdown";
-            this.lblCountdown.Size = new System.Drawing.Size(1949, 940);
+            this.lblCountdown.Size = new System.Drawing.Size(1657, 800);
             this.lblCountdown.TabIndex = 6;
             this.lblCountdown.Text = "1:30";
             this.lblCountdown.Click += new System.EventHandler(this.lblCountdown_Click);
@@ -60,7 +60,7 @@
             this.lblStatus.AutoSize = true;
             this.lblStatus.Font = new System.Drawing.Font("Arial Black", 100F, System.Drawing.FontStyle.Bold);
             this.lblStatus.ForeColor = System.Drawing.Color.White;
-            this.lblStatus.Location = new System.Drawing.Point(3, 158);
+            this.lblStatus.Location = new System.Drawing.Point(12, 9);
             this.lblStatus.Name = "lblStatus";
             this.lblStatus.Size = new System.Drawing.Size(529, 188);
             this.lblStatus.TabIndex = 6;
@@ -72,7 +72,7 @@
             this.lblRoundMode.AutoSize = true;
             this.lblRoundMode.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblRoundMode.ForeColor = System.Drawing.Color.White;
-            this.lblRoundMode.Location = new System.Drawing.Point(11, 370);
+            this.lblRoundMode.Location = new System.Drawing.Point(20, 212);
             this.lblRoundMode.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblRoundMode.Name = "lblRoundMode";
             this.lblRoundMode.Size = new System.Drawing.Size(57, 20);
@@ -86,7 +86,7 @@
             this.txtRoundCounter.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.txtRoundCounter.Font = new System.Drawing.Font("Arial Black", 50F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtRoundCounter.ForeColor = System.Drawing.Color.White;
-            this.txtRoundCounter.Location = new System.Drawing.Point(863, 1083);
+            this.txtRoundCounter.Location = new System.Drawing.Point(718, 901);
             this.txtRoundCounter.Name = "txtRoundCounter";
             this.txtRoundCounter.Size = new System.Drawing.Size(1026, 95);
             this.txtRoundCounter.TabIndex = 9;
@@ -99,7 +99,7 @@
             this.txtRoundData.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.txtRoundData.Font = new System.Drawing.Font("Microsoft Sans Serif", 60F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtRoundData.ForeColor = System.Drawing.Color.White;
-            this.txtRoundData.Location = new System.Drawing.Point(3276, 12);
+            this.txtRoundData.Location = new System.Drawing.Point(1208, 9);
             this.txtRoundData.Name = "txtRoundData";
             this.txtRoundData.Size = new System.Drawing.Size(536, 91);
             this.txtRoundData.TabIndex = 10;
@@ -112,7 +112,7 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.AutoScroll = true;
             this.BackColor = System.Drawing.Color.Blue;
-            this.ClientSize = new System.Drawing.Size(1313, 912);
+            this.ClientSize = new System.Drawing.Size(1254, 912);
             this.Controls.Add(this.txtRoundData);
             this.Controls.Add(this.txtRoundCounter);
             this.Controls.Add(this.lblRoundMode);

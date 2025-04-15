@@ -1023,7 +1023,7 @@ namespace DojoSidekick
                     frmTimerControl frmTimerControl = new frmTimerControl();
                     frmTimerControl.Show();
                     frmTimerControl.TopMost = true;
-                    frmTimerControl.Location = new Point(1275, 0);
+                    frmTimerControl.Location = new Point(700, 0);
                     frmTimerControl.WindowState = FormWindowState.Normal;
                     //Program.ts = TimeSpan.FromSeconds(appGlobals.countdown);
                     //frmTimerControl.Controls["lblCountdown"].Text = Program.ts.ToString(@"m\:ss");
