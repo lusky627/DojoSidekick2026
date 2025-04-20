@@ -920,5 +920,10 @@ namespace DojoSidekick
         {
             getScreenInfo();
         }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            Functions.GetOpenWindows();
+        }
     }
 }   

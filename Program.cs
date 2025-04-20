@@ -14,11 +14,13 @@ using System.Threading;
 using System.Windows.Forms.DataVisualization.Charting;
 using Syncfusion.Styles;
 using System.Media;
-
+using System.Windows.Forms.VisualStyles;
+using System.Runtime.InteropServices;
+using HWND = System.IntPtr;
 
 namespace DojoSidekick
 {
-
+ 
 
 
     public static class appGlobals
@@ -77,9 +79,8 @@ namespace DojoSidekick
         public static readonly IntPtr HWND_TOP = IntPtr.Zero;
         public const int WM_SYSCOMMAND = 0x0112;
         public const int SC_CLOSE = 0xF060;
-
-
-
+        
+ 
 
 
         /// <summary>
@@ -122,6 +123,24 @@ namespace DojoSidekick
     public class Functions
 
     {
+
+        private delegate bool EnumWindowsProc(HWND hWnd, int lParam);
+
+        [DllImport("USER32.DLL")]
+        private static extern bool EnumWindows(EnumWindowsProc enumFunc, int lParam);
+
+        [DllImport("USER32.DLL")]
+        private static extern int GetWindowText(HWND hWnd, StringBuilder lpString, int nMaxCount);
+
+        [DllImport("USER32.DLL")]
+        private static extern int GetWindowTextLength(HWND hWnd);
+
+        [DllImport("USER32.DLL")]
+        private static extern bool IsWindowVisible(HWND hWnd);
+
+        [DllImport("USER32.DLL")]
+        private static extern IntPtr GetShellWindow();
+
         public static void procUpdateAttendance()
         {
 
@@ -192,12 +211,63 @@ namespace DojoSidekick
             appGlobals.currentConnection.Close();
         }
 
+        public static void navigateForm(string formName)
+        {
+           
+            
+        }
+        public static void showIfOpened(string formName)
+        {
+ 
+        }
+            
+public static bool CheckOpened(string name)
+        {
+            FormCollection fc = Application.OpenForms;
+
+            foreach (Form frm in fc)
+            {
+                if (frm.Text == name)
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
+        /// <summary>Returns a dictionary that contains the handle and title of all the open windows.</summary>
+        /// <returns>A dictionary that contains the handle and title of all the open windows.</returns>
+        public static IDictionary<HWND, string> GetOpenWindows()
+        {
+            HWND shellWindow = GetShellWindow();
+            Dictionary<HWND, string> windows = new Dictionary<HWND, string>();
+
+            EnumWindows(delegate (HWND hWnd, int lParam)
+            {
+                if (hWnd == shellWindow) return true;
+                if (!IsWindowVisible(hWnd)) return true;
+
+                int length = GetWindowTextLength(hWnd);
+                if (length == 0) return true;
+
+                StringBuilder builder = new StringBuilder(length);
+                GetWindowText(hWnd, builder, length + 1);
+
+                windows[hWnd] = builder.ToString();
+                return true;
+
+            }, 0);
+
+            return windows;
+        }
+
+
+
         public static DialogResult InputBox(string title, string promptText, ref string value)
         {
-            Form form = new Form();
-            Label label = new Label();
-            TextBox textBox = new TextBox();
-            Button buttonOk = new Button();
+            Form form           = new Form();
+            Label label         = new Label();
+            TextBox textBox     = new TextBox();
+            Button buttonOk     = new Button();
             Button buttonCancel = new Button();
 
             form.Text = title;
