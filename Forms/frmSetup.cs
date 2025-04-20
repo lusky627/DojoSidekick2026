@@ -923,7 +923,7 @@ namespace DojoSidekick
 
         private void button1_Click(object sender, EventArgs e)
         {
-            Functions.GetOpenWindows();
+            Functions.navigateForm("DojoSidekick Main");
         }
     }
 }   

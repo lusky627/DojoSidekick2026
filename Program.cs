@@ -213,12 +213,23 @@ namespace DojoSidekick
 
         public static void navigateForm(string formName)
         {
-           
-            
+            if (isFormOpened(formName))
+            {
+                Console.Write("form is open");
+            }            
         }
-        public static void showIfOpened(string formName)
+        public static bool isFormOpened(string formName)
         {
- 
+            FormCollection fc = Application.OpenForms;
+            foreach (Form frm in fc)
+            {
+                if (frm.Name == formName)
+                {
+                    return true;
+                }
+            }
+            return false;
+            
         }
             
 public static bool CheckOpened(string name)
