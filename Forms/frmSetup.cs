@@ -200,6 +200,7 @@ namespace DojoSidekick
 
         private void btnExit_Click(object sender, EventArgs e)
         {
+            Functions.navigateForm("DojoSidekick Main");
             this.Close();
         }
 
@@ -921,7 +922,7 @@ namespace DojoSidekick
             getScreenInfo();
         }
 
-        private void button1_Click(object sender, EventArgs e)
+        private void frmSetup_FormClosed(object sender, FormClosedEventArgs e)
         {
             Functions.navigateForm("DojoSidekick Main");
         }

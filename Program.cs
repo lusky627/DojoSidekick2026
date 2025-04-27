@@ -17,6 +17,7 @@ using System.Media;
 using System.Windows.Forms.VisualStyles;
 using System.Runtime.InteropServices;
 using HWND = System.IntPtr;
+using System.Diagnostics.Eventing.Reader;
 
 namespace DojoSidekick
 {
@@ -149,7 +150,7 @@ namespace DojoSidekick
         public static void loadProgramGlobals()
         {
             Program.roundChimePlayer.Stream = Properties.Resources._3BellDing;
-            Program.restChimePlayer.Stream = Properties.Resources._2BellDing;
+            Program.restChimePlayer.Stream  = Properties.Resources._2BellDing;
 
         }
         public static void loadSetupGlobals()
@@ -213,17 +214,46 @@ namespace DojoSidekick
 
         public static void navigateForm(string formName)
         {
-            if (isFormOpened(formName))
+            bool formOpened = false;
+            foreach (Form frm in Application.OpenForms)
             {
-                Console.Write("form is open");
-            }            
+                if (frm.Text == formName)
+                {
+                    frm.Activate();
+                    formOpened = true;
+                    break;
+                }
+            }
+
+            if (formOpened == false)
+            {
+                switch (formName)
+                {
+                    case "DojoSidekick Main":
+                        Form frmMain = new Main();
+                        frmMain.Show();
+                        break;
+                    case "Setup":
+                        Form frmSetup = new frmSetup();
+                        frmSetup.ShowDialog();
+                        break;
+
+                }
+            }
+            
+                
+
+            Form main = new Main();
+            main.Show();
+            
+
         }
         public static bool isFormOpened(string formName)
         {
             FormCollection fc = Application.OpenForms;
             foreach (Form frm in fc)
             {
-                if (frm.Name == formName)
+                if (frm.Text == formName)
                 {
                     return true;
                 }
@@ -232,7 +262,7 @@ namespace DojoSidekick
             
         }
             
-public static bool CheckOpened(string name)
+        public static bool CheckOpened(string name)
         {
             FormCollection fc = Application.OpenForms;
 
@@ -245,10 +275,11 @@ public static bool CheckOpened(string name)
             }
             return false;
         }
-        /// <summary>Returns a dictionary that contains the handle and title of all the open windows.</summary>
-        /// <returns>A dictionary that contains the handle and title of all the open windows.</returns>
+        
         public static IDictionary<HWND, string> GetOpenWindows()
         {
+            /// <summary>Returns a dictionary that contains the handle and title of all the open windows.</summary>
+            /// <returns>A dictionary that contains the handle and title of all the open windows.</returns>
             HWND shellWindow = GetShellWindow();
             Dictionary<HWND, string> windows = new Dictionary<HWND, string>();
 
@@ -270,8 +301,6 @@ public static bool CheckOpened(string name)
 
             return windows;
         }
-
-
 
         public static DialogResult InputBox(string title, string promptText, ref string value)
         {

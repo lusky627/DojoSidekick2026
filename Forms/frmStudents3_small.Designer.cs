@@ -2799,7 +2799,6 @@
             this.dgStudentSelector.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dgStudentSelector.Size = new System.Drawing.Size(243, 574);
             this.dgStudentSelector.TabIndex = 122;
-            this.dgStudentSelector.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgStudentSelector_CellContentClick);
             this.dgStudentSelector.RowEnter += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgStudentSelector_RowEnter);
             this.dgStudentSelector.RowLeave += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgStudentSelector_RowLeave);
             // 
@@ -3567,6 +3566,7 @@
             this.Name = "frmStudents3_small";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.Text = "Modify Students";
+            this.FormClosed += new System.Windows.Forms.FormClosedEventHandler(this.frmStudents3_small_FormClosed);
             this.Load += new System.EventHandler(this.frmStudents2_Load);
             this.panel3.ResumeLayout(false);
             this.panel3.PerformLayout();

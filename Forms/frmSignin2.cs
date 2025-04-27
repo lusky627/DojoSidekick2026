@@ -677,9 +677,9 @@ namespace DojoSidekick
         private void btnEditStudent_Click(object sender, EventArgs e)
         {
             Forms.frmStudents3_small studentForm = new Forms.frmStudents3_small();
-            string strStudentUID = txtStudentUID.Text;
-            studentForm.ShowDialog(strStudentUID);
-            refreshTables();
+            string strStudentID = studentIDTextBox.Text;
+            studentForm.ShowDialog(strStudentID, "Sign-in Form");
+            //refreshTables();
         }
         private void btnVisitor_Click(object sender, EventArgs e)
         {
@@ -1176,8 +1176,10 @@ namespace DojoSidekick
 
         private void frmSignIn2_FormClosed(object sender, FormClosedEventArgs e)
         {
-            Form frmMain = new Main();
-            frmMain.Show();
+            //Form frmMain = new Main();
+            //frmMain.Show();
+            Functions.navigateForm("DojoSidekick Main");
+            
         }
     }
 }

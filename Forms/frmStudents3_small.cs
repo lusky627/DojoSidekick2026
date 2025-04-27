@@ -17,14 +17,18 @@ namespace DojoSidekick.Forms
 
         public int btnClearRight = 780;
         public int btnTodayRight = 808;
+        public string strStudentIDFilter;
+        public string strCallingForm;
+
         public frmStudents3_small()
         {
             InitializeComponent();
             this.WindowState = FormWindowState.Maximized;
         }
-        public void ShowDialog(string strStudentUID)
+        public void ShowDialog(string strStudentID,string strCallingFormLocal)
         {
-            tblStudentsBindingSource.Filter = "studentUID = '" + strStudentUID + "'";
+            strStudentIDFilter = strStudentID; 
+            strCallingForm = strCallingFormLocal;
             this.Show();
         }
 
@@ -83,6 +87,29 @@ namespace DojoSidekick.Forms
 
             setCertificateParameters();
             this.reportViewer1.RefreshReport();
+
+            if (strStudentIDFilter != null && strStudentIDFilter != "")
+            {
+                tblStudentsBindingSource.Filter = "studentID = '" + strStudentIDFilter + "'";
+                foreach (DataGridViewRow thisRow in dgStudentSelector.Rows) 
+                {
+                    if(thisRow.Cells[0].Value.ToString() == strStudentIDFilter)
+                    {
+                        dgStudentSelector.Rows[thisRow.Index].Selected = true;
+                        tblStudentsBindingSource.Filter = "studentID = " + strStudentIDFilter;
+                        getTotals();
+                        btnRefreshAttendance_Click(sender, e);
+                        btnRefreshEvents_Click(sender, e);
+                        setCertificateParameters();
+                        this.tblStudentsByRankBindingSource.Filter = "currentRank = '" + ddlCurrentRank.Text + "'";
+
+                        this.tblAdvancePaymentBindingSource.Filter = "studentID = '" + strStudentIDFilter + "'";
+                        this.tblAdvancePaymentTableAdapter.FillStudentFormAdvancePaymentInfo(this.DojoSidekickData.tblAdvancePayment);
+
+                        break;
+                    }
+                }
+            }
 
         }
 
@@ -297,10 +324,8 @@ namespace DojoSidekick.Forms
             dgPayments.Visible = false;
 
             btnSave_Click(sender, e);
-            Form main = new Main();
-            main.ShowDialog();
-            this.Close();
-
+           
+            
 
         }
 
@@ -1261,6 +1286,11 @@ namespace DojoSidekick.Forms
             setCertificateParameters();
 
             this.reportViewer1.RefreshReport();
+        }
+
+        private void frmStudents3_small_FormClosed(object sender, FormClosedEventArgs e)
+        {
+            Functions.navigateForm(strCallingForm);
         }
     }
 }

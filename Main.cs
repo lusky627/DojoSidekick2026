@@ -25,20 +25,19 @@ namespace DojoSidekick
 
         private void btnStudent_Click(object sender, EventArgs e)
         {
-            this.Hide();
-            if (Screen.PrimaryScreen.Bounds.Width > 1600)
-            {
-                Form students3 = new Forms.frmStudents3();
-                students3.ShowDialog();
-                this.Close();
+            //this.Hide();
+            //if (Screen.PrimaryScreen.Bounds.Width > 1600)
+            //{
+            //    Form students3 = new Forms.frmStudents3();
+            //    students3.ShowDialog();
+            //    this.Close();
 
-            }
-            else
-            {
-                Form students3_small = new Forms.frmStudents3_small();
-                students3_small.ShowDialog();
-                this.Close();
-            }
+            //}
+            //else
+            //{
+            Forms.frmStudents3_small studentForm = new Forms.frmStudents3_small();
+            studentForm.ShowDialog(null, "Main");
+            //}
         }
         private void Main_Load(object sender, EventArgs e)
         {
@@ -111,9 +110,10 @@ namespace DojoSidekick
 
         private void btnSetup_Click(object sender, EventArgs e)
         {
-            Form frmSetup = new frmSetup();
-            frmSetup.ShowDialog();
-
+            //Form frmSetup = new frmSetup();
+            //frmSetup.ShowDialog();
+            Functions.navigateForm("Setup");
+            
         }
 
         private void btnClassHistory_Click(object sender, EventArgs e)

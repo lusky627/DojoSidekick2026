@@ -1174,7 +1174,7 @@
             this.pnlPrepay.Controls.Add(this.lblStatus);
             this.pnlPrepay.Location = new System.Drawing.Point(226, 110);
             this.pnlPrepay.Name = "pnlPrepay";
-            this.pnlPrepay.Size = new System.Drawing.Size(838, 582);
+            this.pnlPrepay.Size = new System.Drawing.Size(895, 582);
             this.pnlPrepay.TabIndex = 226;
             this.pnlPrepay.Visible = false;
             this.pnlPrepay.Paint += new System.Windows.Forms.PaintEventHandler(this.panel1_Paint);
@@ -1294,7 +1294,7 @@
             this.Controls.Add(this.txtStudentUID);
             this.Name = "frmSignIn2_small";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "Sign-in Form";
+            this.Text = "Small Sign-in Form";
             this.WindowState = System.Windows.Forms.FormWindowState.Maximized;
             this.FormClosed += new System.Windows.Forms.FormClosedEventHandler(this.frmSignIn2_small_FormClosed);
             this.Load += new System.EventHandler(this.frmSignin_Load);
