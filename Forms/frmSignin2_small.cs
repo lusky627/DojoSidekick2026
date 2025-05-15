@@ -666,7 +666,7 @@ namespace DojoSidekick
             string strStudentID = studentIDTextBox.Text;
             studentForm.ShowDialog(strStudentID, "Small Sign-in Form");
             refreshTables();
-            this.Close();
+            //this.Close();
         }
         private void btnVisitor_Click(object sender, EventArgs e)
         {
