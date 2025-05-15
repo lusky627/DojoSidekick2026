@@ -870,31 +870,31 @@ namespace DojoSidekick
 
         private void cbxSlideshowMaximize_CheckedChanged(object sender, EventArgs e)
         {
-            CheckBox thisCbx = sender as CheckBox;
-            Functions.setSetupParameter("slideshowMaximized", "", Convert.ToInt32(thisCbx.CheckState), 0);
-            Functions.loadSetupGlobals();
-            //populateControls();
+            //CheckBox thisCbx = sender as CheckBox;
+            //Functions.setSetupParameter("slideshowMaximized", "", Convert.ToInt32(thisCbx.CheckState), 0);
+            //Functions.loadSetupGlobals();
+            ////populateControls();
         }
 
         private void txtSlideshowX_Leave(object sender, EventArgs e)
         {
-            Functions.setSetupParameter("slideshowXLocation", "", Convert.ToInt32(txtSlideshowX.Text), 0);
-            Functions.loadSetupGlobals();
-            //populateControls();
+            //Functions.setSetupParameter("slideshowXLocation", "", Convert.ToInt32(txtSlideshowX.Text), 0);
+            //Functions.loadSetupGlobals();
+            ////populateControls();
         }
 
         private void txtSlideshowY_Leave(object sender, EventArgs e)
         {
-            Functions.setSetupParameter("slideshowYLocation", "", Convert.ToInt32(txtSlideshowY.Text), 0);
-            Functions.loadSetupGlobals();
-            populateControls();
+            //Functions.setSetupParameter("slideshowYLocation", "", Convert.ToInt32(txtSlideshowY.Text), 0);
+            //Functions.loadSetupGlobals();
+            //populateControls();
         }
 
         private void txtAudioPlayer_Leave(object sender, EventArgs e)
         {
-            Functions.setSetupParameter("audioPlayer", txtAudioPlayer.Text, 0, 0);
-            Functions.loadSetupGlobals();
-            populateControls();
+            //Functions.setSetupParameter("audioPlayer", txtAudioPlayer.Text, 0, 0);
+            //Functions.loadSetupGlobals();
+            //populateControls();
 
         }
 
@@ -905,9 +905,9 @@ namespace DojoSidekick
 
         private void cbxTimerMaximized_CheckedChanged(object sender, EventArgs e)
         {
-            CheckBox thisCbx = sender as CheckBox;
-            Functions.setSetupParameter("timerMaximized", "", Convert.ToInt32(thisCbx.CheckState), 0);
-            Functions.loadSetupGlobals();
+            //CheckBox thisCbx = sender as CheckBox;
+            //Functions.setSetupParameter("timerMaximized", "", Convert.ToInt32(thisCbx.CheckState), 0);
+            //Functions.loadSetupGlobals();
            //populateControls();
 
         }
@@ -925,6 +925,17 @@ namespace DojoSidekick
         private void frmSetup_FormClosed(object sender, FormClosedEventArgs e)
         {
             Functions.navigateForm("DojoSidekick Main");
+        }
+
+        private void btnSave_Click(object sender, EventArgs e)
+        {
+            Functions.setSetupParameter("audioPlayer", txtAudioPlayer.Text, 0, 0);
+            Functions.setSetupParameter("slideshowURL",txtSlideshowURL.Text, 0, 0);
+            Functions.setSetupParameter("slideshowYLocation", "", Convert.ToInt32(txtSlideshowY.Text), 0);
+            Functions.setSetupParameter("slideshowXLocation", "", Convert.ToInt32(txtSlideshowX.Text), 0);
+            Functions.setSetupParameter("slideshowMaximized", "", Convert.ToInt32(cbxSlideshowMaximize.CheckState), 0);
+            Functions.loadSetupGlobals();
+            populateControls();
         }
     }
 }   

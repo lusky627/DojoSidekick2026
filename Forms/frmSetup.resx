@@ -118,7 +118,12 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="richTextBox1.Text" xml:space="preserve">
-    <value>Apr 15, 2025 v4.0.25
+    <value>May 15, 2025 v4.0.26
+ - Fixed multiple form opening issue
+ - Added save button to setup window
+ - Edit student from signin form now selects current student
+
+Apr 15, 2025 v4.0.25
  - Cosmetic changes for small window layout
 
 Apr 11, 2025 v4.0.24

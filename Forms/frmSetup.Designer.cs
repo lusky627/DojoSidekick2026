@@ -94,6 +94,7 @@
             this.txtAudioPlayer = new System.Windows.Forms.TextBox();
             this.label17 = new System.Windows.Forms.Label();
             this.btnRefreshScreens = new System.Windows.Forms.Button();
+            this.btnSave = new System.Windows.Forms.Button();
             this.panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.sfDataGrid1)).BeginInit();
             this.panel2.SuspendLayout();
@@ -801,6 +802,17 @@
             this.btnRefreshScreens.UseVisualStyleBackColor = true;
             this.btnRefreshScreens.Click += new System.EventHandler(this.btnRefreshScreens_Click);
             // 
+            // btnSave
+            // 
+            this.btnSave.Image = global::DojoSidekick.Properties.Resources.Save;
+            this.btnSave.Location = new System.Drawing.Point(905, 12);
+            this.btnSave.Name = "btnSave";
+            this.btnSave.Size = new System.Drawing.Size(75, 74);
+            this.btnSave.TabIndex = 48;
+            this.btnSave.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
+            this.btnSave.UseVisualStyleBackColor = true;
+            this.btnSave.Click += new System.EventHandler(this.btnSave_Click);
+            // 
             // frmSetup
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -808,6 +820,7 @@
             this.AutoScroll = true;
             this.BackColor = System.Drawing.Color.LightBlue;
             this.ClientSize = new System.Drawing.Size(1401, 729);
+            this.Controls.Add(this.btnSave);
             this.Controls.Add(this.btnRefreshScreens);
             this.Controls.Add(this.label17);
             this.Controls.Add(this.label12);
@@ -933,5 +946,6 @@
         private System.Windows.Forms.TextBox txtAudioPlayer;
         private System.Windows.Forms.Label label17;
         private System.Windows.Forms.Button btnRefreshScreens;
+        private System.Windows.Forms.Button btnSave;
     }
 }

@@ -324,8 +324,8 @@ namespace DojoSidekick.Forms
             dgPayments.Visible = false;
 
             btnSave_Click(sender, e);
-           
-            
+
+            this.Close();
 
         }
 

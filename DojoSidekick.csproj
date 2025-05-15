@@ -37,7 +37,7 @@
     <SuiteName>Dojo Management Software</SuiteName>
     <WebPage>publish.htm</WebPage>
     <ApplicationRevision>53</ApplicationRevision>
-    <ApplicationVersion>4.0.25.%2a</ApplicationVersion>
+    <ApplicationVersion>4.0.26.%2a</ApplicationVersion>
     <UseApplicationTrust>false</UseApplicationTrust>
     <CreateDesktopShortcut>true</CreateDesktopShortcut>
     <PublishWizardCompleted>true</PublishWizardCompleted>

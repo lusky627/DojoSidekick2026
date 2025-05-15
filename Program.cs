@@ -240,12 +240,6 @@ namespace DojoSidekick
 
                 }
             }
-            
-                
-
-            Form main = new Main();
-            main.Show();
-            
 
         }
         public static bool isFormOpened(string formName)
