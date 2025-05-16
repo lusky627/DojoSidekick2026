@@ -73,6 +73,9 @@
             this.gbxMode = new System.Windows.Forms.GroupBox();
             this.btnStopwatchMode = new System.Windows.Forms.Button();
             this.btnRoundsMode = new System.Windows.Forms.Button();
+            this.btnGoNow = new System.Windows.Forms.Button();
+            this.lblNow = new System.Windows.Forms.Label();
+            this.lbl5SecDelay = new System.Windows.Forms.Label();
             this.gbTime.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.numCountdown)).BeginInit();
             this.gbRest.SuspendLayout();
@@ -110,7 +113,7 @@
             // lblRoundMode
             // 
             this.lblRoundMode.AutoSize = true;
-            this.lblRoundMode.Location = new System.Drawing.Point(24, 464);
+            this.lblRoundMode.Location = new System.Drawing.Point(21, 467);
             this.lblRoundMode.Name = "lblRoundMode";
             this.lblRoundMode.Size = new System.Drawing.Size(41, 13);
             this.lblRoundMode.TabIndex = 38;
@@ -145,7 +148,7 @@
             this.btnReset.BackColor = System.Drawing.Color.Blue;
             this.btnReset.Font = new System.Drawing.Font("Arial", 30F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnReset.ForeColor = System.Drawing.Color.White;
-            this.btnReset.Location = new System.Drawing.Point(252, 483);
+            this.btnReset.Location = new System.Drawing.Point(168, 483);
             this.btnReset.Margin = new System.Windows.Forms.Padding(2);
             this.btnReset.Name = "btnReset";
             this.btnReset.Size = new System.Drawing.Size(150, 100);
@@ -159,7 +162,7 @@
             this.btnResume.BackColor = System.Drawing.Color.Brown;
             this.btnResume.Font = new System.Drawing.Font("Arial", 24F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnResume.ForeColor = System.Drawing.Color.White;
-            this.btnResume.Location = new System.Drawing.Point(412, 483);
+            this.btnResume.Location = new System.Drawing.Point(328, 483);
             this.btnResume.Margin = new System.Windows.Forms.Padding(2);
             this.btnResume.Name = "btnResume";
             this.btnResume.Size = new System.Drawing.Size(150, 100);
@@ -174,7 +177,7 @@
             this.btnPause.BackColor = System.Drawing.Color.Crimson;
             this.btnPause.Font = new System.Drawing.Font("Arial", 30F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnPause.ForeColor = System.Drawing.Color.White;
-            this.btnPause.Location = new System.Drawing.Point(412, 483);
+            this.btnPause.Location = new System.Drawing.Point(328, 483);
             this.btnPause.Margin = new System.Windows.Forms.Padding(2);
             this.btnPause.Name = "btnPause";
             this.btnPause.Size = new System.Drawing.Size(150, 100);
@@ -187,7 +190,7 @@
             // 
             this.btnGo.BackColor = System.Drawing.Color.LawnGreen;
             this.btnGo.Font = new System.Drawing.Font("Arial", 36F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnGo.Location = new System.Drawing.Point(412, 483);
+            this.btnGo.Location = new System.Drawing.Point(328, 483);
             this.btnGo.Margin = new System.Windows.Forms.Padding(2);
             this.btnGo.Name = "btnGo";
             this.btnGo.Size = new System.Drawing.Size(150, 100);
@@ -256,7 +259,7 @@
             // 
             this.btnOpenAudio.BackColor = System.Drawing.Color.Wheat;
             this.btnOpenAudio.Font = new System.Drawing.Font("Arial", 30F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnOpenAudio.Location = new System.Drawing.Point(94, 483);
+            this.btnOpenAudio.Location = new System.Drawing.Point(10, 483);
             this.btnOpenAudio.Name = "btnOpenAudio";
             this.btnOpenAudio.Size = new System.Drawing.Size(149, 96);
             this.btnOpenAudio.TabIndex = 40;
@@ -637,11 +640,49 @@
             this.btnRoundsMode.UseVisualStyleBackColor = false;
             this.btnRoundsMode.Click += new System.EventHandler(this.btnRoundsMode_Click);
             // 
+            // btnGoNow
+            // 
+            this.btnGoNow.BackColor = System.Drawing.Color.LawnGreen;
+            this.btnGoNow.Font = new System.Drawing.Font("Arial", 36F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnGoNow.Location = new System.Drawing.Point(482, 483);
+            this.btnGoNow.Margin = new System.Windows.Forms.Padding(2);
+            this.btnGoNow.Name = "btnGoNow";
+            this.btnGoNow.Size = new System.Drawing.Size(150, 100);
+            this.btnGoNow.TabIndex = 33;
+            this.btnGoNow.Text = "GO\r\n";
+            this.btnGoNow.UseVisualStyleBackColor = false;
+            this.btnGoNow.Click += new System.EventHandler(this.btnGoNow_Click);
+            // 
+            // lblNow
+            // 
+            this.lblNow.AutoSize = true;
+            this.lblNow.BackColor = System.Drawing.Color.LawnGreen;
+            this.lblNow.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblNow.Location = new System.Drawing.Point(527, 554);
+            this.lblNow.Name = "lblNow";
+            this.lblNow.Size = new System.Drawing.Size(49, 24);
+            this.lblNow.TabIndex = 241;
+            this.lblNow.Text = "Now";
+            // 
+            // lbl5SecDelay
+            // 
+            this.lbl5SecDelay.AutoSize = true;
+            this.lbl5SecDelay.BackColor = System.Drawing.Color.LawnGreen;
+            this.lbl5SecDelay.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lbl5SecDelay.Location = new System.Drawing.Point(349, 555);
+            this.lbl5SecDelay.Name = "lbl5SecDelay";
+            this.lbl5SecDelay.Size = new System.Drawing.Size(105, 24);
+            this.lbl5SecDelay.TabIndex = 241;
+            this.lbl5SecDelay.Text = "5 sec delay";
+            // 
             // frmTimerControl
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(644, 611);
+            this.Controls.Add(this.lblRoundMode);
+            this.Controls.Add(this.lbl5SecDelay);
+            this.Controls.Add(this.lblNow);
             this.Controls.Add(this.gbxMode);
             this.Controls.Add(this.lblTime1);
             this.Controls.Add(this.txtRoundData);
@@ -651,13 +692,13 @@
             this.Controls.Add(this.gbTime);
             this.Controls.Add(this.btnOpenAudio);
             this.Controls.Add(this.txtRoundCounter);
-            this.Controls.Add(this.lblRoundMode);
             this.Controls.Add(this.btnClose);
             this.Controls.Add(this.btnReset);
             this.Controls.Add(this.ddlRoundCounter);
             this.Controls.Add(this.label10);
             this.Controls.Add(this.label9);
             this.Controls.Add(this.pnlDisplay);
+            this.Controls.Add(this.btnGoNow);
             this.Controls.Add(this.btnGo);
             this.Controls.Add(this.btnResume);
             this.Controls.Add(this.btnPause);
@@ -721,5 +762,8 @@
         private System.Windows.Forms.GroupBox gbxMode;
         private System.Windows.Forms.Button btnStopwatchMode;
         private System.Windows.Forms.Button btnRoundsMode;
+        private System.Windows.Forms.Button btnGoNow;
+        private System.Windows.Forms.Label lblNow;
+        private System.Windows.Forms.Label lbl5SecDelay;
     }
 }

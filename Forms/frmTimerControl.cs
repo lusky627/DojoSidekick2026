@@ -144,6 +144,9 @@ namespace DojoSidekick.Forms
                 tmrRounds.Start();
             }
             btnGo.Visible = false;
+            btnGoNow.Visible = false;
+            lbl5SecDelay.Visible = false;
+            lblNow.Visible = false;
             btnPause.Visible = true;
             btnResume.Visible = false;
 
@@ -199,6 +202,9 @@ namespace DojoSidekick.Forms
             
             btnResume.Visible = false;
             btnGo.Visible     = true;
+            btnGoNow.Visible = true;
+            lbl5SecDelay.Visible = true;
+            lblNow.Visible = true;
             btnPause.Visible  = false;
         }        
 
@@ -378,11 +384,35 @@ private int manageRoundCount()
             btnStopwatchMode.BackColor = Color.White;            
             manageTimeButtonGroup(ref btnTime2, 60);
             manageRestButtonGroup(ref btnRest1, 30);
-            gbTime.Enabled = true;
-            gbRest.Enabled = true;
-            ddlRoundCounter.Enabled = true;
-
             appGlobals.stopwatchMode = false;
+            enableDisableTimeRest(true);
+        }
+
+        private void enableDisableTimeRest(bool state)
+        {
+            gbTime.Enabled = state;
+            gbRest.Enabled = state;
+            ddlRoundCounter.Enabled = state;
+            btnTime1.Enabled = state;
+            btnTime2.Enabled = state;
+            btnTime3.Enabled = state;
+            btnTime4.Enabled = state;
+            btnTime5.Enabled = state;
+            btnTime6.Enabled = state;
+            btnTime7.Enabled = state;
+            btnTime8.Enabled = state;
+            btnTime9.Enabled = state;
+            btnTime10.Enabled = state;
+            btnRest1.Enabled = state;
+            btnRest2.Enabled = state;
+            btnRest3.Enabled = state;
+            btnRest4.Enabled = state;
+            btnRest5.Enabled = state;
+            btnRest6.Enabled = state;
+            btnRest7.Enabled = state;
+            btnRest8.Enabled = state;
+            btnRest9.Enabled = state;
+            btnRest10.Enabled = state;
         }
 
         private void btnStopwatchMode_Click(object sender, EventArgs e)
@@ -395,8 +425,7 @@ private int manageRoundCount()
             appGlobals.countdown = 0;
             appGlobals.stopwatchMode = true;
             txtRoundCounter.Text = "Stopwatch";
-            gbTime.Enabled = false;
-            gbRest.Enabled = false;
+            enableDisableTimeRest(false);
             ddlRoundCounter.Enabled = false;
         }
 
@@ -406,6 +435,30 @@ private int manageRoundCount()
                 appGlobals.roundMaxCount = 0;
             else
                 appGlobals.roundMaxCount = Convert.ToInt16( ddlRoundCounter.Items[ddlRoundCounter.SelectedIndex]);
+        }
+
+        private void btnGoNow_Click(object sender, EventArgs e)
+        {
+            // 0= stopped, 1=running, 2 = resting, -1 = starting, -2 = ready 4 = countdown done
+            if (appGlobals.stopwatchMode == true)
+            {
+                appGlobals.roundMode = 1;
+                tmrRounds.Enabled = true;
+                tmrRounds.Start();
+            }
+            else
+            {
+                appGlobals.roundMode = 1;                
+                tmrRounds.Enabled = true;
+                tmrRounds.Start();
+            }
+            btnGo.Visible     = false;
+            btnGoNow.Visible  = false;
+            btnGoNow.Visible = false;
+            lbl5SecDelay.Visible = false;
+            lblNow.Visible = false;
+            btnPause.Visible  = true;
+            btnResume.Visible = false;
         }
     }
 }
