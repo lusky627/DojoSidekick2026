@@ -285,7 +285,7 @@ FROM            tblstudents</CommandText>
           </TableAdapter>
           <TableAdapter BaseClass="System.ComponentModel.Component" DataAccessorModifier="AutoLayout, AnsiClass, Class, Public" DataAccessorName="tblRankTableAdapter" GeneratorDataComponentClassName="tblRankTableAdapter" Name="tblRank" UserDataComponentName="tblRankTableAdapter">
             <MainSource>
-              <DbSource ConnectionRef="DojoSidekickConnectionString (Settings)" DbObjectName="dojoSidekick.dbo.tblRank" DbObjectType="Table" FillMethodModifier="Public" FillMethodName="Fill" GenerateMethods="Both" GenerateShortCommands="true" GeneratorGetMethodName="GetData" GeneratorSourceName="Fill" GetMethodModifier="Public" GetMethodName="GetData" QueryType="Rowset" ScalarCallRetval="System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="true" UserGetMethodName="GetData" UserSourceName="Fill">
+              <DbSource ConnectionRef="DojoSidekickConnectionString (Settings)" DbObjectName="dbLebanonDojo.dbo.tblRank" DbObjectType="Table" FillMethodModifier="Public" FillMethodName="Fill" GenerateMethods="Both" GenerateShortCommands="true" GeneratorGetMethodName="GetData" GeneratorSourceName="Fill" GetMethodModifier="Public" GetMethodName="GetData" QueryType="Rowset" ScalarCallRetval="System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="true" UserGetMethodName="GetData" UserSourceName="Fill">
                 <InsertCommand>
                   <DbCommand CommandType="Text" ModifiedByUser="false">
                     <CommandText>INSERT INTO [tblRank] ([id], [kyuRank], [kyuSort], [rankDescription], [totalHrs], [backColor], [foreColor]) VALUES (@id, @kyuRank, @kyuSort, @rankDescription, @totalHrs, @backColor, @foreColor)</CommandText>
@@ -303,7 +303,8 @@ FROM            tblstudents</CommandText>
                 <SelectCommand>
                   <DbCommand CommandType="Text" ModifiedByUser="true">
                     <CommandText>SELECT        id, kyuRank, kyuSort, rankDescription, totalHrs, backColor, foreColor
-FROM            tblRank</CommandText>
+FROM            tblRank
+ORDER BY kyuSort</CommandText>
                     <Parameters />
                   </DbCommand>
                 </SelectCommand>
@@ -2072,10 +2073,10 @@ WHERE        (setupParameter = N'emailDistribution')</CommandText>
             </xs:sequence>
           </xs:complexType>
         </xs:element>
-        <xs:element name="emailDistribution" msprop:Generator_RowClassName="emailDistributionRow" msprop:Generator_RowEvHandlerName="emailDistributionRowChangeEventHandler" msprop:Generator_RowDeletedName="emailDistributionRowDeleted" msprop:Generator_RowDeletingName="emailDistributionRowDeleting" msprop:Generator_RowEvArgName="emailDistributionRowChangeEvent" msprop:Generator_TablePropName="emailDistribution" msprop:Generator_RowChangedName="emailDistributionRowChanged" msprop:Generator_UserTableName="emailDistribution" msprop:Generator_RowChangingName="emailDistributionRowChanging" msprop:Generator_TableClassName="emailDistributionDataTable" msprop:Generator_TableVarName="tableemailDistribution">
+        <xs:element name="emailDistribution" msprop:Generator_RowEvHandlerName="emailDistributionRowChangeEventHandler" msprop:Generator_RowDeletedName="emailDistributionRowDeleted" msprop:Generator_RowDeletingName="emailDistributionRowDeleting" msprop:Generator_RowEvArgName="emailDistributionRowChangeEvent" msprop:Generator_TablePropName="emailDistribution" msprop:Generator_RowChangedName="emailDistributionRowChanged" msprop:Generator_UserTableName="emailDistribution" msprop:Generator_RowChangingName="emailDistributionRowChanging" msprop:Generator_RowClassName="emailDistributionRow" msprop:Generator_TableClassName="emailDistributionDataTable" msprop:Generator_TableVarName="tableemailDistribution">
           <xs:complexType>
             <xs:sequence>
-              <xs:element name="emailDistribution" msprop:Generator_UserColumnName="emailDistribution" msprop:Generator_ColumnPropNameInTable="emailDistributionColumn" msprop:Generator_ColumnPropNameInRow="emailDistribution" msprop:Generator_ColumnVarNameInTable="columnemailDistribution" minOccurs="0">
+              <xs:element name="emailDistribution" msprop:Generator_ColumnPropNameInTable="emailDistributionColumn" msprop:Generator_ColumnPropNameInRow="emailDistribution" msprop:Generator_UserColumnName="emailDistribution" msprop:Generator_ColumnVarNameInTable="columnemailDistribution" minOccurs="0">
                 <xs:simpleType>
                   <xs:restriction base="xs:string">
                     <xs:maxLength value="255" />

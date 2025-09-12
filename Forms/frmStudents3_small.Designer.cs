@@ -307,6 +307,7 @@
             this.tblEventsTableAdapter = new DojoSidekick.DojoSidekickDataTableAdapters.tblEventsTableAdapter();
             this.tblStudentsByRankTableAdapter = new DojoSidekick.DojoSidekickDataTableAdapters.tblStudentsByRankTableAdapter();
             this.tblAdvancePaymentTableAdapter = new DojoSidekick.DojoSidekickDataTableAdapters.tblAdvancePaymentTableAdapter();
+            this.dojoSidekickData1 = new DojoSidekick.DojoSidekickData();
             label7 = new System.Windows.Forms.Label();
             label3 = new System.Windows.Forms.Label();
             statusLabel = new System.Windows.Forms.Label();
@@ -396,6 +397,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.tblStudentsByRankBindingSource)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dbLebanonDojoDataSet)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.tblEventsBindingSource)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dojoSidekickData1)).BeginInit();
             this.SuspendLayout();
             // 
             // label7
@@ -645,7 +647,7 @@
             // 
             currentRankLabel.AutoSize = true;
             currentRankLabel.Font = new System.Drawing.Font("Comic Sans MS", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            currentRankLabel.Location = new System.Drawing.Point(25, 75);
+            currentRankLabel.Location = new System.Drawing.Point(20, 75);
             currentRankLabel.Name = "currentRankLabel";
             currentRankLabel.Size = new System.Drawing.Size(155, 30);
             currentRankLabel.TabIndex = 217;
@@ -655,7 +657,7 @@
             // 
             lastPromotionLabel.AutoSize = true;
             lastPromotionLabel.Font = new System.Drawing.Font("Comic Sans MS", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            lastPromotionLabel.Location = new System.Drawing.Point(8, 124);
+            lastPromotionLabel.Location = new System.Drawing.Point(3, 124);
             lastPromotionLabel.Name = "lastPromotionLabel";
             lastPromotionLabel.Size = new System.Drawing.Size(172, 30);
             lastPromotionLabel.TabIndex = 218;
@@ -2130,6 +2132,7 @@
             this.txtLastPromotion.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             this.txtLastPromotion.TextChanged += new System.EventHandler(this.txtLastPromotion_TextChanged);
             this.txtLastPromotion.Enter += new System.EventHandler(this.txtLastPromotion_Enter);
+            this.txtLastPromotion.Leave += new System.EventHandler(this.txtLastPromotion_Leave);
             // 
             // lblSelectedTextBox
             // 
@@ -2696,7 +2699,7 @@
             this.stateTextBox.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.tblStudentsBindingSource, "State", true));
             this.stateTextBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.stateTextBox.ForeColor = System.Drawing.Color.Black;
-            this.stateTextBox.Location = new System.Drawing.Point(305, 140);
+            this.stateTextBox.Location = new System.Drawing.Point(305, 107);
             this.stateTextBox.Name = "stateTextBox";
             this.stateTextBox.Size = new System.Drawing.Size(57, 29);
             this.stateTextBox.TabIndex = 9;
@@ -2708,7 +2711,7 @@
             this.zipTextBox.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.tblStudentsBindingSource, "Zip", true));
             this.zipTextBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.zipTextBox.ForeColor = System.Drawing.Color.Black;
-            this.zipTextBox.Location = new System.Drawing.Point(374, 140);
+            this.zipTextBox.Location = new System.Drawing.Point(374, 107);
             this.zipTextBox.Name = "zipTextBox";
             this.zipTextBox.Size = new System.Drawing.Size(107, 29);
             this.zipTextBox.TabIndex = 10;
@@ -3534,6 +3537,11 @@
             // 
             this.tblAdvancePaymentTableAdapter.ClearBeforeFill = true;
             // 
+            // dojoSidekickData1
+            // 
+            this.dojoSidekickData1.DataSetName = "DojoSidekickData";
+            this.dojoSidekickData1.SchemaSerializationMode = System.Data.SchemaSerializationMode.IncludeSchema;
+            // 
             // frmStudents3_small
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -3604,6 +3612,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.tblStudentsByRankBindingSource)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.dbLebanonDojoDataSet)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.tblEventsBindingSource)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dojoSidekickData1)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -3820,5 +3829,6 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn studentUIDDataGridViewTextBoxColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn adultEventDate;
         private System.Windows.Forms.DataGridViewTextBoxColumn eventDate;
+        private DojoSidekickData dojoSidekickData1;
     }
 }

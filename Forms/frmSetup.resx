@@ -118,7 +118,14 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="richTextBox1.Text" xml:space="preserve">
-    <value>May 15, 2025 v4.0.26
+    <value>Sept 12, 2025 v4.0.28
+ - Fixed State / Zip text box
+
+June 3, 2025 v4.0.27
+ - Added sort by kyuSort to rank dropdown
+ - Moved onTextChanged on lastRankDate to onLeave
+
+May 15, 2025 v4.0.26
  - Fixed multiple form opening issue
  - Added save button to setup window
  - Edit student from signin form now selects current student

@@ -1283,14 +1283,19 @@ namespace DojoSidekick.Forms
 
         private void txtLastPromotion_TextChanged(object sender, EventArgs e)
         {
-            setCertificateParameters();
-
-            this.reportViewer1.RefreshReport();
+           
         }
 
         private void frmStudents3_small_FormClosed(object sender, FormClosedEventArgs e)
         {
             Functions.navigateForm(strCallingForm);
+        }
+
+        private void txtLastPromotion_Leave(object sender, EventArgs e)
+        {
+            setCertificateParameters();
+
+            this.reportViewer1.RefreshReport();
         }
     }
 }
