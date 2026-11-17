@@ -2,6 +2,14 @@
 {
 }
 
+namespace DojoSidekick
+{
+}
+
+namespace DojoSidekick
+{
+}
+
 partial class dbLebanonDojoDataSet
 {
 }

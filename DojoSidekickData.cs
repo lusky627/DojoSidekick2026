@@ -12,6 +12,10 @@
 
 namespace DojoSidekick.DojoSidekickDataTableAdapters
 {
+    partial class tblSetupTableAdapter
+    {
+    }
+
     partial class tblAdvancePaymentTableAdapter
     {
     }

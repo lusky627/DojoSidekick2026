@@ -91,11 +91,8 @@ namespace DojoSidekick
 
             SqlDataAdapter da = new SqlDataAdapter(cmd);
             da.Fill(dt);
-            sfDataGrid1.DataSource = dt;
-            sfDataGrid1.Columns[0].Width = 200;
-            sfDataGrid1.Columns[1].Width = 600;
-            sfDataGrid1.Columns[0].HeaderText = "Col 1";
-            sfDataGrid1.Columns[1].HeaderText = "col2";
+            dgSetupParameters.DataSource = dt;
+           
             
             appGlobals.currentConnection.Close();
             da.Dispose();
@@ -650,7 +647,7 @@ namespace DojoSidekick
                 {
                     progBar.Value = 75;
                     WebClient client = new WebClient();
-                    client.Credentials = new NetworkCredential("dojosidekick@thelebanondojo.com", "Isshinryu!1");
+                    client.Credentials = new NetworkCredential("dojosidekick@thelebanondojo.com", "Isshinryu-1956!");
                     client.UploadFile("ftp://thelebanondojo.com/SQLBackups/" + fileName, "STOR", fullFileName);
                     btnListFTPFiles_Click(sender, e);
                     MessageBox.Show("File " + fullFileName + " Upload to FTP Complete");
@@ -783,30 +780,11 @@ namespace DojoSidekick
 
         private void btnSaveSlideshowSetup_Click(object sender, EventArgs e)
         {
-            if (appGlobals.currentConnection.State == ConnectionState.Closed)
-                appGlobals.currentConnection.Open();
-
-            SqlCommand cmd = new SqlCommand("", appGlobals.currentConnection);
-
-            cmd.CommandText = "UPDATE tblSetup SET slideshowScreen = @slideshowScreen, slideShowURL = @slideShowURL";
-            cmd.ExecuteNonQuery();
-            cmd.Dispose();
-            appGlobals.currentConnection.Close();
-
-
+    
 
         }
 
-        private void sfGridSetupParams_CurrentCellEditingComplete(object sender, EventArgs e)
-        {
-
-
-        }
-
-        private void sfGridSetupParams_CurrentCellChanged(object sender, EventArgs e)
-        {
-            Console.WriteLine(e);
-            }
+       
 
         private void sfDataGrid1_CurrentCellEndEdit(object sender, CurrentCellEndEditEventArgs e)
         {
@@ -829,25 +807,7 @@ namespace DojoSidekick
 
         }
 
-        private void btnDelete_Click(object sender, EventArgs e)
-        {
-            int selRow = sfDataGrid1.SelectedIndex;
-            sfDataGrid1.View.GetPropertyAccessProvider().GetValue(sfDataGrid1.View.Records[1].Data, sfDataGrid1.Columns[1].MappingName);
-
-
-            var setupParameter = sfDataGrid1.View.GetPropertyAccessProvider().GetValue(sfDataGrid1.View.Records[selRow].Data, "setupParameter");
-            if (appGlobals.currentConnection.State == ConnectionState.Closed)
-                appGlobals.currentConnection.Open();
-            SqlCommand cmd = new SqlCommand("", appGlobals.currentConnection);
-
-            cmd.CommandText = "DELETE tblSetup WHERE setupParameter = '" + setupParameter.ToString() + "'";
-            cmd.ExecuteNonQuery();
-            cmd.Dispose();
-            appGlobals.currentConnection.Close();
-            loadSetupGrid();
-
-        }
-
+   
         private void btnNewSetupParam_Click(object sender, EventArgs e)
         {
             if (appGlobals.currentConnection.State == ConnectionState.Closed)
@@ -868,59 +828,7 @@ namespace DojoSidekick
 
         }
 
-        private void cbxSlideshowMaximize_CheckedChanged(object sender, EventArgs e)
-        {
-            //CheckBox thisCbx = sender as CheckBox;
-            //Functions.setSetupParameter("slideshowMaximized", "", Convert.ToInt32(thisCbx.CheckState), 0);
-            //Functions.loadSetupGlobals();
-            ////populateControls();
-        }
-
-        private void txtSlideshowX_Leave(object sender, EventArgs e)
-        {
-            //Functions.setSetupParameter("slideshowXLocation", "", Convert.ToInt32(txtSlideshowX.Text), 0);
-            //Functions.loadSetupGlobals();
-            ////populateControls();
-        }
-
-        private void txtSlideshowY_Leave(object sender, EventArgs e)
-        {
-            //Functions.setSetupParameter("slideshowYLocation", "", Convert.ToInt32(txtSlideshowY.Text), 0);
-            //Functions.loadSetupGlobals();
-            //populateControls();
-        }
-
-        private void txtAudioPlayer_Leave(object sender, EventArgs e)
-        {
-            //Functions.setSetupParameter("audioPlayer", txtAudioPlayer.Text, 0, 0);
-            //Functions.loadSetupGlobals();
-            //populateControls();
-
-        }
-
-        private void richTextBox1_TextChanged(object sender, EventArgs e)
-        {
-
-        }
-
-        private void cbxTimerMaximized_CheckedChanged(object sender, EventArgs e)
-        {
-            //CheckBox thisCbx = sender as CheckBox;
-            //Functions.setSetupParameter("timerMaximized", "", Convert.ToInt32(thisCbx.CheckState), 0);
-            //Functions.loadSetupGlobals();
-           //populateControls();
-
-        }
-
-        private void label6_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void btnRefreshScreens_Click(object sender, EventArgs e)
-        {
-            getScreenInfo();
-        }
+      
 
         private void frmSetup_FormClosed(object sender, FormClosedEventArgs e)
         {
@@ -934,8 +842,45 @@ namespace DojoSidekick
             Functions.setSetupParameter("slideshowYLocation", "", Convert.ToInt32(txtSlideshowY.Text), 0);
             Functions.setSetupParameter("slideshowXLocation", "", Convert.ToInt32(txtSlideshowX.Text), 0);
             Functions.setSetupParameter("slideshowMaximized", "", Convert.ToInt32(cbxSlideshowMaximize.CheckState), 0);
+            Functions.setSetupParameter("timerXLocation", "", Convert.ToInt32(txtTimerX.Text), 0);
+            Functions.setSetupParameter("timerYLocation", "", Convert.ToInt32(txtTimerY.Text), 0);
+            Functions.setSetupParameter("timerMaximized", "", Convert.ToInt32(cbxTimerMaximized.Checked),0);
+
+
+
             Functions.loadSetupGlobals();
             populateControls();
+        }
+
+
+          
+
+
+        private void tabPage2_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void tabPage1_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void panel2_Paint(object sender, PaintEventArgs e)
+        {
+
+
+
+        }
+
+        private void btnFullRestore_Click_1(object sender, EventArgs e)
+        {
+
+        }
+
+        private void dgSetupParameters_CellEndEdit(object sender, DataGridViewCellEventArgs e)
+        {
+
         }
     }
 }   

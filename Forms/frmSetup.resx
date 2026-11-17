@@ -117,8 +117,27 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <metadata name="setupParameter.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
+  <metadata name="setupValueString.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
   <data name="richTextBox1.Text" xml:space="preserve">
-    <value>Sept 12, 2025 v4.0.28
+    <value>Nov 16, 2026 v4.0.32
+ - Fixed save setup parameters
+
+Nov 12, 2026 v4.0.31
+ - Fixed layout issues on setup window
+
+July 14, 2026 v4.0.30
+ - Setup panel changes
+
+July 13, 2026 v4.0.29
+ - Fixed FTP creds login
+ - Added local OneDrive Folder
+
+Sept 12, 2025 v4.0.28
  - Fixed State / Zip text box
 
 June 3, 2025 v4.0.27
