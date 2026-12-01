@@ -74,5 +74,10 @@ namespace DojoSidekick.Forms
             lblStatus.Text    = appGlobals.roundStatus;
             lblRoundMode.Text = appGlobals.roundMode.ToString();
         }
+
+        private void frmRoundTimerDisplay_small_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }

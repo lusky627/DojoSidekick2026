@@ -1,4 +1,6 @@
+using Microsoft.ReportingServices.ReportProcessing.ReportObjectModel;
 using System;
+using System.Drawing;
 using System.Windows.Forms;
 
 
@@ -7,7 +9,6 @@ namespace DojoSidekick
 {
     public partial class Main : Form
     {
-        bool dskConfigWriteActive = false;
 
         //public string webConnString = System.Configuration.ConfigurationManager.ConnectionStrings["DojoSidekick.Properties.Settings.dbLebanonDojoConnectionStringLocal"].ConnectionString;
         public string localConnString = System.Configuration.ConfigurationManager.ConnectionStrings["DojoSidekick.Properties.Settings.dojoSidekickConnectionString"].ConnectionString;
@@ -25,19 +26,9 @@ namespace DojoSidekick
 
         private void btnStudent_Click(object sender, EventArgs e)
         {
-            //this.Hide();
-            //if (Screen.PrimaryScreen.Bounds.Width > 1600)
-            //{
-            //    Form students3 = new Forms.frmStudents3();
-            //    students3.ShowDialog();
-            //    this.Close();
-
-            //}
-            //else
-            //{
+           
             Forms.frmStudents3_small studentForm = new Forms.frmStudents3_small();
             studentForm.ShowDialog(null, "Main");
-            //}
         }
         private void Main_Load(object sender, EventArgs e)
         {
@@ -45,6 +36,16 @@ namespace DojoSidekick
             lblVersion.Text = String.Format("Software Version: {0}", version);
 
             Functions.loadSetupGlobals();
+            // Determine zoom scale percent (used in timer display)
+
+            float dpi;
+            using (Graphics g = this.CreateGraphics())
+            {
+                dpi = g.DpiX;
+            }
+
+            float scalePercent = (dpi / 96f) * 100;
+            appGlobals.displayZoomFactor = scalePercent;
 
         }
         private void toolStripMenuItem1_Click(object sender, EventArgs e)

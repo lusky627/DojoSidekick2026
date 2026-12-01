@@ -1,19 +1,23 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Data;
-using System.Linq;
-using System.Text;
-using System.Windows.Forms;
-using System.IO;
-using System.Net;
-using System.Diagnostics;
-using System.Data.SqlClient;
+﻿using Microsoft.ReportingServices.ReportProcessing.OnDemandReportObjectModel;
 using Microsoft.VisualBasic;
-using Microsoft.ReportingServices.ReportProcessing.OnDemandReportObjectModel;
+using Syncfusion.SVG.IO;
 using Syncfusion.WinForms.DataGrid;
 using Syncfusion.WinForms.DataGrid.Events;
+using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Data.SqlClient;
+using System.Data.SqlTypes;
+using System.Diagnostics;
+using System.Drawing;
+using System.IO;
+using System.Linq;
+using System.Net;
+using System.Text;
+using System.Windows.Forms;
 using System.Windows.Forms.DataVisualization.Charting;
-
+using static iText.IO.Codec.TiffWriter;
+using System.Runtime.InteropServices;
 
 namespace DojoSidekick
 {
@@ -34,7 +38,6 @@ namespace DojoSidekick
             lblExecutablePath.Text = System.IO.Path.GetDirectoryName(System.Reflection.Assembly.GetExecutingAssembly().Location);
             btnListLocalBackups_Click(sender, e);
             //lblConnectionString.Text = System.Configuration.ConfigurationManager.ConnectionStrings["DojoSidekick.Properties.Settings.dbLebanonDojoConnectionStringLocal"].ConnectionString;
-            loadAllSetup();
             getScreenInfo();
             loadSetupGrid();
             populateControls();
@@ -86,35 +89,19 @@ namespace DojoSidekick
             SqlCommand cmd = new SqlCommand("", appGlobals.currentConnection);
             if (appGlobals.currentConnection.State == ConnectionState.Closed)
                 appGlobals.currentConnection.Open();
-            cmd.CommandText = "SELECT setupParameter, setupValueString FROM tblSetup";
+            cmd.CommandText = "SELECT setupUID, setupParameter, setupValueInt, setupValueDouble, setupValueString FROM tblSetup";
             DataTable dt = new DataTable();
 
             SqlDataAdapter da = new SqlDataAdapter(cmd);
             da.Fill(dt);
-            dgSetupParameters.DataSource = dt;
-           
-            
+            //sfDgSetupParameters.Style.HeaderStyle.Font = new Syncfusion.WinForms.DataGrid.Styles.GridFontInfo(new Font ("Segoe UI", 22, FontStyle.Bold));
+            //sfDgSetupParameters.Style.HeaderStyle.TextColor = Color.Navy;
+            //sfDgSetupParameters.Style.HeaderStyle.BackColor = Color.LightGray;
+            sfDgSetupParameters.DataSource = dt;
+
+
             appGlobals.currentConnection.Close();
             da.Dispose();
-        }
-
-        private void loadAllSetup()
-        {
-
-            //SqlCommand cmd = new SqlCommand("", appGlobals.currentConnection);
-            //if (appGlobals.currentConnection.State == ConnectionState.Closed)
-            //    appGlobals.currentConnection.Open();
-
-            //cmd.CommandText = "SELECT setupParameter,setupValueString FROM tblSetup";
-            //SqlDataReader rdr = cmd.ExecuteReader();
-            //setupDataDict.Clear();
-
-            //while (rdr.Read())
-            //{
-            //    setupDataDict.Add(rdr["setupParameter"].ToString(),rdr["setupValueString"].ToString());                
-            //}
-            //rdr.Close();
-            //appGlobals.currentConnection.Close();
         }
 
 
@@ -123,10 +110,13 @@ namespace DojoSidekick
             Screen[] screens = Screen.AllScreens;
             string screenList = "";
             int screenCount = 1;
+            double scalePercent;
 
             foreach (Screen screen in screens)
             {
-                screenList += "Screen " + screenCount.ToString() + " - " + screen.Bounds.X + ","  + screen.Bounds.Y + " - " + screen.Bounds.Width + " x " + screen.Bounds.Height + "\n";
+                scalePercent = DpiHelper.GetMonitorScaling(screen);
+
+                screenList += "Screen " + screenCount.ToString() + " - " + screen.Bounds.X + ","  + screen.Bounds.Y + " - " + screen.Bounds.Width + " x " + screen.Bounds.Height + " - " +  scalePercent.ToString() + "% Scaling\n";
                 screenCount ++;
             }
             rtbScreensResult.Text = screenList;            
@@ -784,28 +774,6 @@ namespace DojoSidekick
 
         }
 
-       
-
-        private void sfDataGrid1_CurrentCellEndEdit(object sender, CurrentCellEndEditEventArgs e)
-        {
-            Console.WriteLine(e.DataRow.ToString());
-            var grid = sender as SfDataGrid;
-            var rowIndex = e.DataRow.RowIndex-1;
-            var editedValue = grid.View.GetPropertyAccessProvider().GetValue(grid.View.Records[rowIndex].Data, grid.Columns[1].MappingName);
-            var setupParameter = grid.View.GetPropertyAccessProvider().GetValue(grid.View.Records[rowIndex].Data, grid.Columns[0].MappingName);
-
-            if (appGlobals.currentConnection.State == ConnectionState.Closed)
-                appGlobals.currentConnection.Open();
-
-            SqlCommand cmd = new SqlCommand("", appGlobals.currentConnection);
-
-            cmd.CommandText = "UPDATE tblSetup SET setupValueString ='" + editedValue.ToString()   + "' WHERE setupParameter = '" + setupParameter.ToString() + "'";
-            cmd.ExecuteNonQuery();
-            cmd.Dispose();
-            appGlobals.currentConnection.Close();
-
-
-        }
 
    
         private void btnNewSetupParam_Click(object sender, EventArgs e)
@@ -881,6 +849,92 @@ namespace DojoSidekick
         private void dgSetupParameters_CellEndEdit(object sender, DataGridViewCellEventArgs e)
         {
 
+            //Console.WriteLine(e.DataRow.ToString());
+            //var grid = sender as SfDataGrid;
+            //var rowIndex = e.DataRow.RowIndex - 1;
+            //var editedValue = grid.View.GetPropertyAccessProvider().GetValue(grid.View.Records[rowIndex].Data, grid.Columns[1].MappingName);
+            //var setupParameter = grid.View.GetPropertyAccessProvider().GetValue(grid.View.Records[rowIndex].Data, grid.Columns[0].MappingName);
+
+            //if (appGlobals.currentConnection.State == ConnectionState.Closed)
+            //    appGlobals.currentConnection.Open();
+
+            //SqlCommand cmd = new SqlCommand("", appGlobals.currentConnection);
+
+            //cmd.CommandText = "UPDATE tblSetup SET setupValueString ='" + editedValue.ToString() + "' WHERE setupParameter = '" + setupParameter.ToString() + "'";
+            //cmd.ExecuteNonQuery();
+            //cmd.Dispose();
+            //appGlobals.currentConnection.Close();
+        }
+
+          private void sfDgSetupParameters_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            //int selectedIndex = sfDgSetupParameters.SelectedIndex;
+            //if (selectedIndex != -1)
+            //{
+            //    selectedIndex = sfDgSetupParameters.SelectedIndex;
+                
+            //    string valueColumn = "setupValueString";
+            //    string paramNameCol = "setupParameter";
+
+            //    var record = sfDgSetupParameters.View.Records[selectedIndex];
+            //    var paramName = sfDgSetupParameters.View
+            //          .GetPropertyAccessProvider()
+            //          .GetValue(record.Data, paramNameCol);
+               
+
+            //    var paramValue = sfDgSetupParameters.View
+            //                          .GetPropertyAccessProvider()
+            //                          .GetValue(record.Data, valueColumn);
+              
+
+            //}
+        }
+
+        private void sfDgSetupParameters_CurrentCellEndEdit(object sender, CurrentCellEndEditEventArgs e)
+        {
+            int currentCol = e.DataColumn.Index;
+
+            var rowView      = (DataRowView)e.DataRow.RowData;
+            string paramName = rowView.Row.ItemArray[1].ToString();
+            string rowguid   = rowView.Row.ItemArray[0].ToString();
+
+            string colName = rowView.Row.Table.Columns[currentCol].ToString();
+            string newValue = rowView.Row.ItemArray[currentCol].ToString();
+
+            if (appGlobals.currentConnection.State == ConnectionState.Closed)
+                appGlobals.currentConnection.Open();
+
+            SqlCommand cmd = new SqlCommand("", appGlobals.currentConnection);
+            cmd.Parameters.AddWithValue("@rowguid", rowguid);
+            cmd.Parameters.AddWithValue("@colName", colName);
+            cmd.Parameters.AddWithValue("@newValue", newValue);
+
+            cmd.CommandText = $@"UPDATE tblSetup
+                                 SET [{colName}] = @newValue
+                                 WHERE setupUID = @rowguid";
+
+          
+
+            //cmd.CommandText = $"UPDATE tblSetup SET [setupValueInt = @newValue WHERE setupUID = @rowguid";
+            //cmd.CommandText = "UPDATE tblSetup SET setupValueInt = 12345 WHERE setupUID = '5A64AA68-5064-4F5F-85ED-40B15D378404'";
+            cmd.ExecuteNonQuery();
+            cmd.Dispose();
+            appGlobals.currentConnection.Close();
+
+            loadSetupGrid();
+
+            //string stringValue = rowView.Row.ItemArray[4].ToString();
+            //int field2 = Convert.ToInt32(values[2]);
+            //string url = values[4].ToString();
+            //txtParameterValue.Text = newValue;
+            //txtParamName.Text = paramName;
+
+            
+        }
+
+        private void btnRefresh_Click(object sender, EventArgs e)
+        {
+            loadSetupGrid();
         }
     }
 }   

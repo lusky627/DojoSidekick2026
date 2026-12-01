@@ -57,11 +57,66 @@ namespace DojoSidekick
         public static string dojoName           = "The Lebanon Dojo";
         public static string slideshowURL       = "";
         public static string audioPlayer        = "";
+        public static double displayZoomFactor = 1.0;
 
     }
 
 
-    
+    public static class DpiHelper
+    {
+        [DllImport("Shcore.dll")]
+        private static extern int GetDpiForMonitor(
+            IntPtr hmonitor,
+            MonitorDpiType dpiType,
+            out uint dpiX,
+            out uint dpiY);
+
+        private enum MonitorDpiType
+        {
+            MDT_EFFECTIVE_DPI = 0,
+            MDT_ANGULAR_DPI = 1,
+            MDT_RAW_DPI = 2
+        }
+
+        public static double GetMonitorScaling(Screen screen)
+        {
+            GetDpiForMonitor(
+                screen.GetHmonitor(),
+                MonitorDpiType.MDT_EFFECTIVE_DPI,
+                out uint dpiX,
+                out uint dpiY);
+
+            return dpiX / 96.0 * 100.0;
+        }
+    }
+
+    public static class ScreenExtensions
+    {
+        [DllImport("User32.dll")]
+        private static extern IntPtr MonitorFromPoint(
+            POINT pt,
+            uint dwFlags);
+
+        private const uint MONITOR_DEFAULTTONEAREST = 2;
+
+        public static IntPtr GetHmonitor(this Screen screen)
+        {
+            return MonitorFromPoint(
+                new POINT
+                {
+                    X = screen.Bounds.Left + 1,
+                    Y = screen.Bounds.Top + 1
+                },
+                MONITOR_DEFAULTTONEAREST);
+        }
+
+        private struct POINT
+        {
+            public int X;
+            public int Y;
+        }
+    }
+
 
     static class Program
     {
@@ -98,7 +153,7 @@ namespace DojoSidekick
          
             
             bool instanceCountOne = false;
-
+            Syncfusion.Licensing.SyncfusionLicenseProvider.RegisterLicense("Ngo9BigBOggjHTQxAR8/V1JBaF5cXmRCd1p/TH5YfUNzdUVEY1ZUTXxaS1ZhSXxVd0RhUX5ZcXVXQWhbVUN9XEc=");
             using (Mutex mtex = new Mutex(true, "DojoSidekick", out instanceCountOne))
             {
                 if (instanceCountOne)
@@ -113,8 +168,8 @@ namespace DojoSidekick
                     MessageBox.Show("An application instance is already running");
                 }
             }
-            
 
+            
         }
 
        
@@ -155,6 +210,7 @@ namespace DojoSidekick
         }
         public static void loadSetupGlobals()
         {
+
             SqlCommand cmd = new SqlCommand("", appGlobals.currentConnection);
             string setupParameter = "";
 

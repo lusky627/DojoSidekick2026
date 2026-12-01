@@ -3798,10 +3798,6 @@
         private System.Windows.Forms.Button btnNewAdvancePayment;
         private System.Windows.Forms.Button btnRefreshAllStudentsAttendance;
         private System.Windows.Forms.Button btnShowPaymentInfo;
-        private System.Windows.Forms.DataGridViewTextBoxColumn studentIDDataGridViewTextBoxColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn paymentTypeDataGridViewTextBoxColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn paymentDescriptionDataGridViewTextBoxColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn statusDataGridViewTextBoxColumn1;
         private System.Windows.Forms.DataGridView dgPayments;
         private System.Windows.Forms.Button btnRefreshPayments;
         private System.Windows.Forms.Button btnDeletePayment;

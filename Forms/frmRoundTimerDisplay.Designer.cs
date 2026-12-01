@@ -112,13 +112,14 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.AutoScroll = true;
             this.BackColor = System.Drawing.Color.Blue;
-            this.ClientSize = new System.Drawing.Size(1924, 1061);
+            this.ClientSize = new System.Drawing.Size(2369, 1309);
             this.Controls.Add(this.txtRoundData);
             this.Controls.Add(this.txtRoundCounter);
             this.Controls.Add(this.lblRoundMode);
             this.Controls.Add(this.lblStatus);
             this.Controls.Add(this.lblCountdown);
             this.Name = "frmRoundTimerDisplay";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.Manual;
             this.Text = "Round Timer Display";
             this.ResumeLayout(false);
             this.PerformLayout();

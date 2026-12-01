@@ -1005,8 +1005,12 @@ namespace DojoSidekick
                 appGlobals.countdown = appGlobals.countdownReset;
                 appGlobals.restSecs = 30;
 
-                frmRoundTimerDisplay_small frmRoundTimer = new frmRoundTimerDisplay_small();
+                //frmRoundTimerDisplay_small frmRoundTimer = new frmRoundTimerDisplay_small();
+                frmRoundTimerDisplay frmRoundTimer = new frmRoundTimerDisplay();
+
                 frmRoundTimer.Show();
+                Debug.Print(appGlobals.timerXLocation + " x " + appGlobals.timerYLocation);
+
                 frmRoundTimer.Location = new Point(appGlobals.timerXLocation, appGlobals.timerYLocation);
                 if (appGlobals.timerMaximized == true)
                     frmRoundTimer.WindowState = FormWindowState.Maximized;

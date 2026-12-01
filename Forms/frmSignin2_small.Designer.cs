@@ -1335,8 +1335,6 @@
         private System.Windows.Forms.TextBox txtStudentName;
         private System.Windows.Forms.TextBox txtAdultHrs;
         private System.Windows.Forms.TextBox txtKidsHrs;
-        //private dbLebanonDojoDataSetTableAdapters.tblStudentsTableAdapter tblStudentsTableAdapter;
-        private DojoSidekickDataTableAdapters.TableAdapterManager tableAdapterManager;
         private System.Windows.Forms.TextBox currentRankTextBox;
         private System.Windows.Forms.TextBox currentRank_TextTextBox;
         private System.Windows.Forms.TextBox textBox2;
